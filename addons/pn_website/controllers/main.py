@@ -93,7 +93,14 @@ class PnWebsiteBooking(http.Controller):
         quote = request.env["pn.booking"]._web_quote(start, end, n_adults)
         return request.make_json_response(quote)
 
-    @http.route("/reserver/submit", type="http", auth="public", methods=["POST"])
+    @http.route(
+        "/reserver/submit",
+        type="http",
+        auth="public",
+        methods=["POST"],
+        website=True,
+        sitemap=False,
+    )
     def submit(self, **post):  # pylint: disable=too-many-return-statements
         if not _is_open():
             raise NotFound()
