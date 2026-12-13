@@ -1,0 +1,320 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* pn_website
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_res_company__pn_registration_number
+msgid "Tourist accommodation registration number"
+msgstr "Numéro d'enregistrement du meublé de tourisme"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_res_company__pn_registration_number
+msgid ""
+"Number given by the town hall for a furnished tourist accommodation. It is "
+"shown in the legal notice."
+msgstr ""
+"Numéro délivré par la mairie pour un meublé de tourisme. Il figure dans les "
+"mentions légales."
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_about
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "About"
+msgstr "À propos"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_activities
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Activities"
+msgstr "Activités"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_studio
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Artist residency"
+msgstr "Résidence d'artistes"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_booking
+msgid "Book"
+msgstr "Réserver"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Book your stay"
+msgstr "Réservez votre séjour"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A bright house facing the cathedral of Sées, for a few days in the heart of Normandy."
+msgstr "Une maison lumineuse face à la cathédrale de Sées, pour quelques jours au cœur de la Normandie."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The house"
+msgstr "La maison"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Maison Joly welcomes up to seven guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot."
+msgstr "La Maison Joly accueille jusqu'à sept voyageurs et un bébé dans trois chambres. Elle dispose d'une cuisine équipée, d'un jardin, de la fibre, de jeux de société et d'un lit bébé."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées."
+msgstr "C'est un meublé de tourisme classé trois étoiles, à quelques pas de la cathédrale et des commerces de Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Around Sées"
+msgstr "Autour de Sées"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Between the Parc naturel régional Normandie-Maine, the Haras national du Pin and the Suisse Normande, there is plenty to see within an hour of the house."
+msgstr "Entre le Parc naturel régional Normandie-Maine, le Haras national du Pin et la Suisse Normande, il y a beaucoup à voir à moins d'une heure de la maison."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Discover the activities"
+msgstr "Découvrir les activités"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Book directly"
+msgstr "Réserver en direct"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Choose your dates, see the price and pay a 30% deposit by card. The balance is paid before your arrival. Holiday vouchers (chèques-vacances ANCV) are accepted: contact us."
+msgstr "Choisissez vos dates, voyez le prix et réglez un acompte de 30 % par carte. Le solde se règle avant votre arrivée. Les chèques-vacances ANCV sont acceptés : contactez-nous."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "See availability"
+msgstr "Voir les disponibilités"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Sées is a small cathedral city in the Orne, on the edge of the Parc naturel régional Normandie-Maine. It is reached in a few minutes from the A28 and the A88."
+msgstr "Sées est une petite ville cathédrale de l'Orne, aux portes du Parc naturel régional Normandie-Maine. On l'atteint en quelques minutes depuis l'A28 et l'A88."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Linen can be provided on request."
+msgstr "La maison compte trois chambres, une cuisine équipée, un jardin, la fibre, des jeux de société et un lit bébé. Le linge peut être fourni sur demande."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "We are happy to help you plan your stay: ask us for our favourite places."
+msgstr "Nous vous aidons volontiers à préparer votre séjour : demandez-nous nos adresses préférées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "In Sées, start with the Gothic cathedral and the basilica, then walk to the abbey church and the town parks."
+msgstr "À Sées, commencez par la cathédrale gothique et la basilique, puis rejoignez l'abbatiale et les parcs de la ville."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away."
+msgstr "Plus loin, le Parc naturel régional Normandie-Maine propose randonnées et balades à vélo. Les familles apprécient le Parc RustiK et les amoureux des chevaux le Haras national du Pin. La Suisse Normande est à environ une heure."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project."
+msgstr "La maison accueille aussi les musiciens : un studio d'enregistrement « plug & play » est disponible sur place, avec son équipement, pour un séjour consacré à votre projet."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Contact us to prepare your residency"
+msgstr "Contactez-nous pour préparer votre résidence"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Frequently asked questions"
+msgstr "Questions fréquentes"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How many people can the house sleep?"
+msgstr "Combien de personnes la maison peut-elle accueillir ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Seven guests and a baby, in three bedrooms."
+msgstr "Sept voyageurs et un bébé, dans trois chambres."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How do I book and pay?"
+msgstr "Comment réserver et payer ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Choose your dates on the booking page and pay a 30% deposit by card. The balance is due before your arrival."
+msgstr "Choisissez vos dates sur la page de réservation et réglez un acompte de 30 % par carte. Le solde est dû avant votre arrivée."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Do you accept holiday vouchers?"
+msgstr "Acceptez-vous les chèques-vacances ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Yes, chèques-vacances ANCV are accepted. Contact us to arrange the payment."
+msgstr "Oui, les chèques-vacances ANCV sont acceptés. Contactez-nous pour organiser le paiement."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Is the tourist tax included?"
+msgstr "La taxe de séjour est-elle comprise ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "It is added to the price per adult and per night, and paid to the municipality. Minors are exempt."
+msgstr "Elle s'ajoute au prix, par adulte et par nuit, et est reversée à la commune. Les mineurs en sont exonérés."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How do I reach the house?"
+msgstr "Comment venir à la maison ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Sées is a few minutes from the A28 and the A88. The access details are sent to you before your arrival."
+msgstr "Sées est à quelques minutes de l'A28 et de l'A88. Les informations d'accès vous sont envoyées avant votre arrivée."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Legal notice"
+msgstr "Mentions légales"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "The site is hosted in the European Union."
+msgstr "Le site est hébergé dans l'Union européenne."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Rental terms"
+msgstr "Conditions de location"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Booking and payment"
+msgstr "Réservation et paiement"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "A booking is confirmed when the 30% deposit is paid. The balance is paid before the arrival. Prices are in euros, the tourist tax is added per adult and per night."
+msgstr "Une réservation est confirmée au paiement de l'acompte de 30 %. Le solde est réglé avant l'arrivée. Les prix sont en euros, la taxe de séjour s'ajoute par adulte et par nuit."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Cancellation"
+msgstr "Annulation"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "The cancellation conditions are those displayed at the time of booking and in the confirmation e-mail."
+msgstr "Les conditions d'annulation sont celles affichées lors de la réservation et dans l'e-mail de confirmation."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Stay"
+msgstr "Séjour"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "The house is rented for up to seven guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance."
+msgstr "La maison est louée pour sept voyageurs au plus et un bébé. Les heures d'arrivée et de départ figurent dans l'e-mail d'arrivée. Les animaux, les fêtes et de fumer à l'intérieur ne sont pas permis, sauf accord préalable."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Disputes"
+msgstr "Litiges"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "These terms are governed by French law. In case of dispute, you can contact a consumer mediator before going to court."
+msgstr "Les présentes conditions sont soumises au droit français. En cas de litige, vous pouvez saisir un médiateur de la consommation avant toute action en justice."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Privacy and cookies"
+msgstr "Confidentialité et cookies"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Data we collect"
+msgstr "Données collectées"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "To handle your booking we keep your name, e-mail address, phone number and the details of your stay. Payments are processed by Stripe: we never see your card number."
+msgstr "Pour traiter votre réservation, nous conservons votre nom, votre adresse e-mail, votre téléphone et les détails de votre séjour. Les paiements sont traités par Stripe : nous ne voyons jamais votre numéro de carte."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Use and retention"
+msgstr "Usage et conservation"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Your data is used only to manage your stay, to meet our accounting obligations and to contact you about your booking. It is kept for the legal retention periods and never sold."
+msgstr "Vos données servent uniquement à gérer votre séjour, à respecter nos obligations comptables et à vous contacter au sujet de votre réservation. Elles sont conservées pour les durées légales et jamais vendues."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Your rights"
+msgstr "Vos droits"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "You can ask to access, correct or delete your data by writing to us through the contact page."
+msgstr "Vous pouvez demander l'accès, la correction ou la suppression de vos données en nous écrivant par la page de contact."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Cookies"
+msgstr "Cookies"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "This site only uses technical cookies needed for its operation. It has no advertising or audience tracking."
+msgstr "Ce site n'utilise que les cookies techniques nécessaires à son fonctionnement. Il n'a ni publicité ni mesure d'audience."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Online booking opens soon. Meanwhile you can book through one of our partner platforms, or contact us for a direct booking."
+msgstr "La réservation en ligne ouvre bientôt. En attendant, vous pouvez réserver sur l'une de nos plateformes partenaires, ou nous contacter pour une réservation en direct."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Contact us"
+msgstr "Contactez-nous"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Furnished tourist accommodation facing the cathedral of Sées."
+msgstr "Meublé de tourisme face à la cathédrale de Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "FAQ"
+msgstr "FAQ"
