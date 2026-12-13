@@ -146,7 +146,9 @@ class TestChannelSync(TransactionCase):
 
     def test_resync_keeps_the_ignored_flag(self):
         self._sync(self.airbnb, "airbnb.ics")
-        event = self.airbnb.event_ids.filtered(lambda e: e.uid == "airbnb-1@example.test")
+        event = self.airbnb.event_ids.filtered(
+            lambda e: e.uid == "airbnb-1@example.test"
+        )
         event.is_ignored = True
         self._sync(self.airbnb, "airbnb_changed.ics")
         self.assertTrue(event.is_ignored)
