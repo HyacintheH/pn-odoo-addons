@@ -179,25 +179,117 @@
     <!-- Booking: the online form comes later, until then the platforms -->
     <template id="booking" name="Book">
         <t t-call="website.layout">
+            <t t-set="booking_open" t-value="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'" />
+            <t t-set="booking_error" t-value="request.httprequest.args.get('error')" />
             <div id="wrap" class="oe_structure">
                 <section class="pt48 pb48">
                     <div class="container">
                         <h1>Book your stay</h1>
-                        <p>Online booking opens soon. Meanwhile you can book through one of our partner platforms, or contact us for a direct booking.</p>
-                        <ul>
-                            <li>
-                                <a href="http://airbnb.fr/h/maisonjoly" rel="noopener">Airbnb</a>
-                            </li>
-                            <li>
-                                <a href="https://www.booking.com/hotel/fr/maison-chaleureuse-avec-jardin-sees.fr.html" rel="noopener">Booking.com</a>
-                            </li>
-                            <li>
-                                <a href="https://www.abritel.fr/location-vacances/p2498093" rel="noopener">Abritel</a>
-                            </li>
-                        </ul>
-                        <p>
-                            <a class="btn btn-primary" href="/contactus">Contact us</a>
-                        </p>
+                        <t t-if="booking_open">
+                            <div t-if="booking_error == 'unavailable'" class="alert alert-danger">These dates are no longer available. Please choose other dates.</div>
+                            <div t-elif="booking_error == 'dates'" class="alert alert-danger">Please check your dates.</div>
+                            <div t-elif="booking_error == 'nights'" class="alert alert-danger">The minimum stay is two nights.</div>
+                            <div t-elif="booking_error == 'guests'" class="alert alert-danger">The house sleeps seven guests at most, with at least one adult.</div>
+                            <div t-elif="booking_error == 'invalid'" class="alert alert-danger">Please enter your name and a valid e-mail address.</div>
+                            <div t-elif="booking_error == 'terms'" class="alert alert-danger">Please accept the rental terms.</div>
+                            <div t-elif="booking_error == 'pending'" class="alert alert-warning">A booking is already waiting for its payment with this e-mail address. Please finish it or try again in an hour.</div>
+                            <div t-elif="booking_error" class="alert alert-danger">Your request could not be processed. Please try again or contact us.</div>
+                            <p>Choose your dates and pay a 30% deposit by card to confirm your stay. Your dates are kept for one hour while you pay.</p>
+                            <form id="pn_booking_form" action="/reserver/submit" method="post" class="row g-3">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                                <div class="col-md-3">
+                                    <label for="pn_date_from" class="form-label">Arrival</label>
+                                    <input id="pn_date_from" type="date" name="date_from" class="form-control" required="required" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="pn_date_to" class="form-label">Departure</label>
+                                    <input id="pn_date_to" type="date" name="date_to" class="form-control" required="required" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="pn_adults" class="form-label">Adults</label>
+                                    <input id="pn_adults" type="number" name="adults" class="form-control" value="2" min="1" max="7" required="required" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="pn_children" class="form-label">Children</label>
+                                    <input id="pn_children" type="number" name="children" class="form-control" value="0" min="0" max="6" />
+                                </div>
+                                <div class="d-none">
+                                    <span id="pn_msg_dates">Please check your dates.</span>
+                                    <span id="pn_msg_nights">The minimum stay is two nights.</span>
+                                    <span id="pn_msg_guests">The house sleeps seven guests at most, with at least one adult.</span>
+                                    <span id="pn_msg_unavailable">These dates are not available.</span>
+                                    <span id="pn_msg_price">{nights} nights at {night_price} EUR + {cleaning} EUR cleaning + {tourist_tax} EUR tourist tax = {total} EUR. Deposit today: {deposit} EUR.</span>
+                                </div>
+                                <div class="col-12">
+                                    <div id="pn_quote" class="alert alert-info" aria-live="polite">Choose your dates to see the price.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="pn_name" class="form-label">Your name</label>
+                                    <input id="pn_name" type="text" name="name" class="form-control" required="required" maxlength="100" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="pn_email" class="form-label">Your e-mail</label>
+                                    <input id="pn_email" type="email" name="email" class="form-control" required="required" maxlength="100" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="pn_phone" class="form-label">Your phone (optional)</label>
+                                    <input id="pn_phone" type="tel" name="phone" class="form-control" maxlength="40" />
+                                </div>
+                                <div style="position:absolute;left:-9999px;" aria-hidden="true">
+                                    <input type="text" name="website_url" tabindex="-1" autocomplete="off" />
+                                </div>
+                                <div class="col-12 form-check ms-2">
+                                    <input id="pn_terms" type="checkbox" name="terms" value="1" class="form-check-input" required="required" />
+                                    <label for="pn_terms" class="form-check-label">I accept the <a href="/conditions-de-location" target="_blank">rental terms</a>.</label>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg">Continue to payment</button>
+                                </div>
+                            </form>
+                            <script type="text/javascript">
+(function () {
+    var form = document.getElementById("pn_booking_form");
+    if (!form) { return; }
+    var box = document.getElementById("pn_quote");
+    function message(name) { return document.getElementById("pn_msg_" + name).textContent; }
+    var today = new Date().toISOString().slice(0, 10);
+    form.date_from.min = today;
+    form.date_to.min = today;
+    function update() {
+        if (!form.date_from.value || !form.date_to.value) { return; }
+        var params = new URLSearchParams({
+            date_from: form.date_from.value, date_to: form.date_to.value,
+            adults: form.adults.value, children: form.children.value
+        });
+        fetch("/pn/quote?" + params).then(function (r) { return r.json(); }).then(function (q) {
+            box.className = q.error ? "alert alert-warning" : "alert alert-info";
+            if (q.error) { box.textContent = message(q.error); return; }
+            box.textContent = message("price").replace(/\{(\w+)\}/g, function (m, key) { return q[key]; });
+        });
+    }
+    ["date_from", "date_to", "adults", "children"].forEach(function (n) {
+        form[n].addEventListener("change", update);
+    });
+})();
+                            </script>
+                        </t>
+                        <t t-else="">
+                            <p>Online booking opens soon. Meanwhile you can book through one of our partner platforms, or contact us for a direct booking.</p>
+                            <ul>
+                                <li>
+                                    <a href="http://airbnb.fr/h/maisonjoly" rel="noopener">Airbnb</a>
+                                </li>
+                                <li>
+                                    <a href="https://www.booking.com/hotel/fr/maison-chaleureuse-avec-jardin-sees.fr.html" rel="noopener">Booking.com</a>
+                                </li>
+                                <li>
+                                    <a href="https://www.abritel.fr/location-vacances/p2498093" rel="noopener">Abritel</a>
+                                </li>
+                            </ul>
+                            <p>
+                                <a class="btn btn-primary" href="/contactus">Contact us</a>
+                            </p>
+                        </t>
                     </div>
                 </section>
             </div>

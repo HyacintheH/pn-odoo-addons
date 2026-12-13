@@ -318,3 +318,118 @@ msgstr "Meublé de tourisme face à la cathédrale de Sées."
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
 msgid "FAQ"
 msgstr "FAQ"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "These dates are no longer available. Please choose other dates."
+msgstr "Ces dates ne sont plus disponibles. Veuillez choisir d'autres dates."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please check your dates."
+msgstr "Veuillez vérifier vos dates."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "The minimum stay is two nights."
+msgstr "Le séjour minimum est de deux nuits."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "The house sleeps seven guests at most, with at least one adult."
+msgstr "La maison accueille sept voyageurs au plus, dont au moins un adulte."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please enter your name and a valid e-mail address."
+msgstr "Veuillez saisir votre nom et une adresse e-mail valide."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please accept the rental terms."
+msgstr "Veuillez accepter les conditions de location."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "A booking is already waiting for its payment with this e-mail address. Please finish it or try again in an hour."
+msgstr "Une réservation attend déjà son paiement avec cette adresse e-mail. Terminez-la ou réessayez dans une heure."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your request could not be processed. Please try again or contact us."
+msgstr "Votre demande n'a pas pu être traitée. Réessayez ou contactez-nous."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates and pay a 30% deposit by card to confirm your stay. Your dates are kept for one hour while you pay."
+msgstr "Choisissez vos dates et réglez un acompte de 30 % par carte pour confirmer votre séjour. Vos dates sont gardées une heure pendant le paiement."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Arrival"
+msgstr "Arrivée"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Departure"
+msgstr "Départ"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Adults"
+msgstr "Adultes"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Children"
+msgstr "Enfants"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your name"
+msgstr "Votre nom"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your e-mail"
+msgstr "Votre e-mail"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your phone (optional)"
+msgstr "Votre téléphone (facultatif)"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Continue to payment"
+msgstr "Continuer vers le paiement"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "These dates are not available."
+msgstr "Ces dates ne sont pas disponibles."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "{nights} nights at {night_price} EUR + {cleaning} EUR cleaning + {tourist_tax} EUR tourist tax = {total} EUR. Deposit today: {deposit} EUR."
+msgstr "{nights} nuits à {night_price} € + {cleaning} € de ménage + {tourist_tax} € de taxe de séjour = {total} €. Acompte à régler aujourd'hui : {deposit} €."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates to see the price."
+msgstr "Choisissez vos dates pour voir le prix."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "I accept the <a href=\"/conditions-de-location\" target=\"_blank\">rental terms</a>."
+msgstr "J'accepte les <a href=\"/conditions-de-location\" target=\"_blank\">conditions de location</a>."
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_pn_booking__hold_until
+msgid "Hold Until"
+msgstr "Dates gardées jusqu'à"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_pn_booking__hold_until
+msgid "A booking made on the website keeps its dates until then; if the deposit is not paid by then the dates are released."
+msgstr "Une réservation faite sur le site garde ses dates jusque-là ; sans acompte à cette heure, les dates sont libérées."

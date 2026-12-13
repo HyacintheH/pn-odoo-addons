@@ -9,6 +9,7 @@
     "depends": ["website", "pn_booking"],
     "data": [
         "data/website_data.xml",
+        "data/ir_cron.xml",
         "views/res_company_views.xml",
         "views/pages.xml",
     ],
