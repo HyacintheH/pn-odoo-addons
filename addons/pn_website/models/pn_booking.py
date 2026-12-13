@@ -1,0 +1,55 @@
+from datetime import timedelta
+
+from odoo import api, fields, models
+from odoo.addons.pn_booking.models.pn_booking import DEPOSIT_PERCENT
+
+HOLD_HOURS = 1
+
+
+class PnBooking(models.Model):
+    _inherit = "pn.booking"
+
+    hold_until = fields.Datetime(
+        copy=False,
+        help="A booking made on the website keeps its dates until then; "
+        "if the deposit is not paid by then the dates are released.",
+    )
+
+    @api.model
+    def _web_quote(self, date_from, date_to, adults):
+        """Price of a stay as shown on the website."""
+        nights = (date_to - date_from).days
+        night_price = self._default_price_night()
+        cleaning = self.env.ref("pn_base.product_cleaning_fee").product_variant_id
+        tax = self.env.ref("pn_base.product_tourist_tax").product_variant_id
+        lodging = nights * night_price
+        tourist_tax = adults * nights * tax.lst_price
+        total = lodging + cleaning.lst_price + tourist_tax
+        return {
+            "nights": nights,
+            "night_price": night_price,
+            "lodging": lodging,
+            "cleaning": cleaning.lst_price,
+            "tourist_tax": tourist_tax,
+            "total": total,
+            "deposit": round(total * DEPOSIT_PERCENT, 2),
+        }
+
+    def _hold(self):
+        until = fields.Datetime.now() + timedelta(hours=HOLD_HOURS)
+        self.write({"hold_until": until})
+
+    @api.model
+    def _cron_release_holds(self):
+        """Release the dates of the website bookings whose deposit is unpaid."""
+        expired = self.search(
+            [("state", "=", "option"), ("hold_until", "<", fields.Datetime.now())]
+        )
+        for booking in expired:
+            orders = booking.sale_order_id.filtered(
+                lambda order: order.state in ("draft", "sent")
+            )
+            if orders:
+                orders.with_context(disable_cancel_warning=True).action_cancel()
+            booking.action_cancel()
+            booking.hold_until = False

@@ -191,6 +191,19 @@ class PnBooking(models.Model):
             elif event:
                 event.write({"state": "cancelled"})
 
+    @api.model
+    def _conflicting_events(self, date_from, date_to, exclude_event=None):
+        """Active stays, whatever their source, that overlap these dates."""
+        domain = [
+            ("state", "=", "active"),
+            ("is_ignored", "=", False),
+            ("date_from", "<", date_to),
+            ("date_to", ">", date_from),
+        ]
+        if exclude_event:
+            domain.append(("id", "!=", exclude_event.id))
+        return self.env["pn.channel.event"].sudo().search(domain)
+
     def _check_availability(self):
         """Refuse a stay that overlaps another one, whatever its source."""
         for booking in self:
@@ -199,15 +212,9 @@ class PnBooking(models.Model):
                 "SELECT id FROM pn_channel WHERE id = %s FOR UPDATE",
                 [booking.channel_id.id],
             )
-            domain = [
-                ("state", "=", "active"),
-                ("is_ignored", "=", False),
-                ("date_from", "<", booking.date_to),
-                ("date_to", ">", booking.date_from),
-            ]
-            if booking.event_id:
-                domain.append(("id", "!=", booking.event_id.id))
-            conflicts = self.env["pn.channel.event"].sudo().search(domain)
+            conflicts = self._conflicting_events(
+                booking.date_from, booking.date_to, exclude_event=booking.event_id
+            )
             if conflicts:
                 raise UserError(
                     self.env._(
