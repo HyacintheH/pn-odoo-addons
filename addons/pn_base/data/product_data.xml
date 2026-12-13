@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Services with a zero price and no tax: prices are entered in the interface,
+    and the company is not subject to VAT (franchise en base, art. 293 B CGI).
+    noupdate: later edits made in the interface are never overwritten.
+-->
+<odoo noupdate="1">
+    <!-- Sales -->
+    <record id="product_night" model="product.template">
+        <field name="name">Nuitée</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="True" />
+        <field name="purchase_ok" eval="False" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+    </record>
+    <record id="product_cleaning_fee" model="product.template">
+        <field name="name">Frais de ménage</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="True" />
+        <field name="purchase_ok" eval="False" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+        <field name="description_sale">Forfait par séjour.</field>
+    </record>
+    <record id="product_tourist_tax" model="product.template">
+        <field name="name">Taxe de séjour</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="True" />
+        <field name="purchase_ok" eval="False" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+        <field
+            name="description_sale"
+        >Par personne et par nuit, collectée pour le compte de la commune.</field>
+    </record>
+    <record id="product_linen" model="product.template">
+        <field name="name">Linge de maison</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="True" />
+        <field name="purchase_ok" eval="False" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+        <field name="description_sale">Par personne.</field>
+    </record>
+    <!-- Purchases -->
+    <record id="product_cleaning_service" model="product.template">
+        <field name="name">Prestation de ménage</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_expenses" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False" />
+        <field name="purchase_ok" eval="True" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+    </record>
+    <record id="product_laundry" model="product.template">
+        <field name="name">Blanchisserie</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_expenses" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False" />
+        <field name="purchase_ok" eval="True" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+    </record>
+    <record id="product_energy" model="product.template">
+        <field name="name">Énergie</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_expenses" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False" />
+        <field name="purchase_ok" eval="True" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+    </record>
+    <record id="product_supplies" model="product.template">
+        <field name="name">Fournitures</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_expenses" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="False" />
+        <field name="purchase_ok" eval="True" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+    </record>
+</odoo>
