@@ -135,3 +135,19 @@ class TestChannelSync(TransactionCase):
         self.env["pn.channel.event"]._detect_overlaps()
         self.assertEqual(len(self._alerts()), 1)
         self.assertTrue(block.has_overlap)
+
+    def test_ignored_event_is_not_reported_as_overlap(self):
+        self._make_event(self.airbnb, date(2098, 11, 1), date(2098, 11, 5))
+        closure = self._make_event(self.booking, date(2098, 11, 3), date(2098, 11, 20))
+        closure.is_ignored = True
+        self.env["pn.channel.event"]._detect_overlaps()
+        self.assertFalse(self._alerts())
+        self.assertFalse(closure.has_overlap)
+
+    def test_resync_keeps_the_ignored_flag(self):
+        self._sync(self.airbnb, "airbnb.ics")
+        event = self.airbnb.event_ids.filtered(lambda e: e.uid == "airbnb-1@example.test")
+        event.is_ignored = True
+        self._sync(self.airbnb, "airbnb_changed.ics")
+        self.assertTrue(event.is_ignored)
+        self.assertEqual(event.date_from, date(2098, 3, 6))

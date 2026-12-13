@@ -243,3 +243,21 @@ msgid ""
 msgstr ""
 "Le flux est vide alors que %(count)s séjours à venir sont connus : rien n'a "
 "été modifié."
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__is_ignored
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_event_view_search
+msgid "Ignored"
+msgstr "Ignoré"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,help:pn_channel_ical.field_pn_channel_event__is_ignored
+msgid ""
+"Keep the event visible, but neither publish it to the other platforms nor "
+"report overlaps with it. Use it for platform closures that are not real "
+"stays. A new synchronisation never resets it."
+msgstr ""
+"Garde le séjour visible, mais ne le publie pas vers les autres plateformes "
+"et ne signale aucun chevauchement avec lui. À utiliser pour les fermetures "
+"de plateforme qui ne sont pas de vrais séjours. Une nouvelle synchronisation "
+"ne le remet jamais à zéro."
