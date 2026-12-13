@@ -1,0 +1,13 @@
+Une fiche **réservation** pour tous les séjours, quelle que soit la source
+(Airbnb, Booking, Abritel ou Direct). Elle remplace le fichier de suivi Excel.
+
+- **Plateformes** : chaque séjour importé par `pn_channel_ical` crée une
+  réservation « À compléter » (voyageur, montants, heures de ménage). Un séjour
+  annulé par la plateforme annule la réservation.
+- **Direct** : devis (nuitées, ménage, taxe de séjour des adultes), acompte de
+  30 %, facture et e-mails (confirmation, solde à J-30, arrivée à J-2). Les
+  dates confirmées sont publiées vers les plateformes par le canal « Direct ».
+- **Disponibilité** : une réservation directe est refusée si ses dates
+  chevauchent un autre séjour. Un départ et une arrivée le même jour sont permis.
+- **Analyse** : tableau croisé par mois et par source (nuits, brut, net, taxe de
+  séjour, gain).

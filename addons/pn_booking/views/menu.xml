@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_pn_bookings"
+        name="Bookings"
+        parent="pn_channel_ical.menu_pn_root"
+        action="pn_booking_action"
+        sequence="5"
+    />
+    <menuitem
+        id="menu_pn_analysis"
+        name="Analysis"
+        parent="pn_channel_ical.menu_pn_root"
+        action="pn_booking_analysis_action"
+        sequence="30"
+    />
+</odoo>

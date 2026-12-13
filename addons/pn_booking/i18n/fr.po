@@ -1,0 +1,253 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* pn_booking
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pn_booking
+#: model:ir.ui.menu,name:pn_booking.menu_pn_bookings
+#: model:ir.actions.act_window,name:pn_booking.pn_booking_action
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_calendar
+msgid "Bookings"
+msgstr "Réservations"
+
+#. module: pn_booking
+#: model:ir.ui.menu,name:pn_booking.menu_pn_analysis
+#: model:ir.actions.act_window,name:pn_booking.pn_booking_analysis_action
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_pivot
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_graph
+msgid "Analysis"
+msgstr "Analyse"
+
+#. module: pn_booking
+#: model:ir.model.fields.selection,name:pn_booking.selection__pn_booking__state__to_complete
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_search
+msgid "To complete"
+msgstr "À compléter"
+
+#. module: pn_booking
+#: model:ir.model.fields.selection,name:pn_booking.selection__pn_booking__state__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: pn_booking
+#: model:ir.model.fields.selection,name:pn_booking.selection__pn_booking__state__option
+msgid "Quote sent"
+msgstr "Devis envoyé"
+
+#. module: pn_booking
+#: model:ir.model.fields.selection,name:pn_booking.selection__pn_booking__state__confirmed
+msgid "Confirmed"
+msgstr "Confirmée"
+
+#. module: pn_booking
+#: model:ir.model.fields.selection,name:pn_booking.selection__pn_booking__state__cancelled
+msgid "Cancelled"
+msgstr "Annulée"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__channel_id
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_search
+msgid "Source"
+msgstr "Source"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__partner_id
+msgid "Guest"
+msgstr "Voyageur"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__date_from
+msgid "Arrival"
+msgstr "Arrivée"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__date_to
+msgid "Departure"
+msgstr "Départ"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__nights
+msgid "Nights"
+msgstr "Nuits"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__adults
+msgid "Adults"
+msgstr "Adultes"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__children
+msgid "Children"
+msgstr "Enfants"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__state
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__price_night
+msgid "Price night"
+msgstr "Prix de la nuit"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__amount_gross
+msgid "Gross amount"
+msgstr "Montant brut"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__amount_net
+msgid "Net amount"
+msgstr "Montant net"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__commission
+msgid "Commission"
+msgstr "Commission"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__transaction_fee
+msgid "Transaction fee"
+msgstr "Frais de transaction"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__tourist_tax
+msgid "Tourist tax"
+msgstr "Taxe de séjour"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__payment_date
+msgid "Payment date"
+msgstr "Date de paiement"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__cleaning_hours
+msgid "Cleaning hours"
+msgstr "Heures de ménage"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__cleaning_cost
+msgid "Cleaning cost"
+msgstr "Coût du ménage"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__profit
+msgid "Profit"
+msgstr "Gain"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__sale_order_id
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_form
+msgid "Quote"
+msgstr "Devis"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__balance_paid
+msgid "Balance paid"
+msgstr "Solde réglé"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__event_id
+msgid "Occupancy"
+msgstr "Occupation"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_form
+msgid "Amounts"
+msgstr "Montants"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_form
+msgid "Create the quote"
+msgstr "Créer le devis"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_form
+msgid "Send the quote"
+msgstr "Envoyer le devis"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_form
+msgid "Confirm (deposit received)"
+msgstr "Confirmer (acompte reçu)"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_form
+msgid "Balance received"
+msgstr "Solde reçu"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_form
+msgid "Back to draft"
+msgstr "Remettre en brouillon"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_search
+msgid "Upcoming"
+msgstr "À venir"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_search
+msgid "Not cancelled"
+msgstr "Non annulées"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_booking_view_search
+msgid "Arrival month"
+msgstr "Mois d'arrivée"
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "%s night"
+msgstr "%s nuit"
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "%s nights"
+msgstr "%s nuits"
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "These dates are not available: %s."
+msgstr "Ces dates ne sont pas disponibles : %s."
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "Select the guest first."
+msgstr "Choisir d'abord le voyageur."
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "This booking already has a quote."
+msgstr "Cette réservation a déjà un devis."
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "The departure must be after the arrival."
+msgstr "Le départ doit être après l'arrivée."
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "The guest numbers cannot be negative."
+msgstr "Les nombres de voyageurs ne peuvent pas être négatifs."
