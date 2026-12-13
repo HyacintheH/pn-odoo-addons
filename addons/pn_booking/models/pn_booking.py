@@ -1,0 +1,356 @@
+from datetime import timedelta
+
+from odoo import Command, api, fields, models
+from odoo.exceptions import UserError
+
+CLEANING_RATE_PARAM = "pn_booking.cleaning_hourly_rate"
+DEFAULT_CLEANING_RATE = 15.0
+DEPOSIT_PERCENT = 0.3
+BALANCE_REMINDER_DAYS = 30
+ARRIVAL_MAIL_DAYS = 2
+
+
+class PnBooking(models.Model):
+    _name = "pn.booking"
+    _description = "Booking"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _order = "date_from desc, id desc"
+
+    name = fields.Char(default="New", copy=False, readonly=True)
+    channel_id = fields.Many2one(
+        "pn.channel",
+        string="Source",
+        required=True,
+        index=True,
+        default=lambda self: self.env.ref(
+            "pn_booking.channel_direct", raise_if_not_found=False
+        ),
+    )
+    is_direct = fields.Boolean(compute="_compute_is_direct")
+    event_id = fields.Many2one(
+        "pn.channel.event", string="Occupancy", copy=False, ondelete="set null"
+    )
+    partner_id = fields.Many2one("res.partner", string="Guest", tracking=True)
+    date_from = fields.Date(string="Arrival", required=True, tracking=True)
+    date_to = fields.Date(string="Departure", required=True, tracking=True)
+    nights = fields.Integer(compute="_compute_nights", store=True)
+    adults = fields.Integer(default=2)
+    children = fields.Integer()
+    state = fields.Selection(
+        [
+            ("to_complete", "To complete"),
+            ("draft", "Draft"),
+            ("option", "Quote sent"),
+            ("confirmed", "Confirmed"),
+            ("cancelled", "Cancelled"),
+        ],
+        default="draft",
+        required=True,
+        tracking=True,
+        index=True,
+    )
+    currency_id = fields.Many2one(
+        "res.currency", default=lambda self: self.env.company.currency_id
+    )
+    price_night = fields.Monetary(
+        default=lambda self: self._default_price_night(),
+        help="Price of one night. Change it for a negotiated price.",
+    )
+    amount_gross = fields.Monetary(
+        string="Gross amount", help="Amount to declare, tourist tax excluded."
+    )
+    amount_net = fields.Monetary(
+        string="Net amount", help="Amount received after the platform fees."
+    )
+    commission = fields.Monetary()
+    transaction_fee = fields.Monetary()
+    tourist_tax = fields.Monetary()
+    payment_date = fields.Date()
+    cleaning_hours = fields.Float(default=6.0)
+    cleaning_cost = fields.Monetary(compute="_compute_cleaning_cost", store=True)
+    profit = fields.Monetary(compute="_compute_profit", store=True)
+    sale_order_id = fields.Many2one("sale.order", string="Quote", copy=False)
+    balance_paid = fields.Boolean(copy=False)
+    confirmation_sent = fields.Boolean(copy=False)
+    balance_reminder_sent = fields.Boolean(copy=False)
+    arrival_mail_sent = fields.Boolean(copy=False)
+
+    _dates_check = models.Constraint(
+        "CHECK(date_to > date_from)", "The departure must be after the arrival."
+    )
+    _guests_check = models.Constraint(
+        "CHECK(adults >= 0 AND children >= 0)", "The guest numbers cannot be negative."
+    )
+
+    @api.model
+    def _default_price_night(self):
+        product = self.env.ref("pn_base.product_night", raise_if_not_found=False)
+        return product.list_price if product else 0.0
+
+    @api.model
+    def _cleaning_rate(self):
+        value = self.env["ir.config_parameter"].sudo().get_param(CLEANING_RATE_PARAM)
+        try:
+            return float(value) if value else DEFAULT_CLEANING_RATE
+        except ValueError:
+            return DEFAULT_CLEANING_RATE
+
+    @api.depends("channel_id")
+    def _compute_is_direct(self):
+        direct = self.env.ref("pn_booking.channel_direct", raise_if_not_found=False)
+        for booking in self:
+            booking.is_direct = bool(direct) and booking.channel_id == direct
+
+    @api.depends("date_from", "date_to")
+    def _compute_nights(self):
+        for booking in self:
+            if booking.date_from and booking.date_to:
+                booking.nights = (booking.date_to - booking.date_from).days
+            else:
+                booking.nights = 0
+
+    @api.depends("cleaning_hours")
+    def _compute_cleaning_cost(self):
+        rate = self._cleaning_rate()
+        for booking in self:
+            booking.cleaning_cost = booking.cleaning_hours * rate
+
+    @api.depends("amount_net", "cleaning_cost")
+    def _compute_profit(self):
+        for booking in self:
+            booking.profit = booking.amount_net - booking.cleaning_cost
+
+    @api.depends("name", "channel_id.name", "partner_id.name", "nights")
+    def _compute_display_name(self):
+        for booking in self:
+            if booking.nights > 1:
+                duration = self.env._("%s nights", booking.nights)
+            else:
+                duration = self.env._("%s night", booking.nights)
+            parts = [booking.name, booking.channel_id.name, booking.partner_id.name]
+            parts.append(duration)
+            booking.display_name = " - ".join(part for part in parts if part)
+
+    def _is_blank(self):
+        """True for an imported booking nobody has completed."""
+        self.ensure_one()
+        return (
+            self.state == "to_complete"
+            and not self.partner_id
+            and not self.amount_gross
+            and not self.amount_net
+        )
+
+    # ORM
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get("name") or vals["name"] == "New":
+                vals["name"] = self.env["ir.sequence"].next_by_code("pn.booking")
+        bookings = super().create(vals_list)
+        bookings._sync_event()
+        return bookings
+
+    def write(self, vals):
+        result = super().write(vals)
+        if not self.env.context.get("pn_booking_no_sync") and (
+            {"date_from", "date_to", "state"} & vals.keys()
+        ):
+            self._sync_event()
+        return result
+
+    def unlink(self):
+        self.filtered("is_direct").event_id.with_context(pn_booking_no_sync=True).write(
+            {"state": "cancelled"}
+        )
+        return super().unlink()
+
+    # Occupancy
+
+    def _sync_event(self):
+        """Publish the dates of a quoted or confirmed direct booking."""
+        for booking in self.filtered("is_direct"):
+            event = booking.event_id.with_context(pn_booking_no_sync=True)
+            if booking.state in ("option", "confirmed"):
+                vals = {
+                    "date_from": booking.date_from,
+                    "date_to": booking.date_to,
+                    "summary": booking.name,
+                    "state": "active",
+                }
+                if event:
+                    event.write(vals)
+                else:
+                    event = (
+                        self.env["pn.channel.event"]
+                        .with_context(pn_booking_no_sync=True)
+                        .create({"channel_id": booking.channel_id.id, **vals})
+                    )
+                    booking.with_context(pn_booking_no_sync=True).event_id = event
+            elif event:
+                event.write({"state": "cancelled"})
+
+    def _check_availability(self):
+        """Refuse a stay that overlaps another one, whatever its source."""
+        for booking in self:
+            # Serialise the concurrent confirmations of the direct bookings.
+            self.env.cr.execute(
+                "SELECT id FROM pn_channel WHERE id = %s FOR UPDATE",
+                [booking.channel_id.id],
+            )
+            domain = [
+                ("state", "=", "active"),
+                ("is_ignored", "=", False),
+                ("date_from", "<", booking.date_to),
+                ("date_to", ">", booking.date_from),
+            ]
+            if booking.event_id:
+                domain.append(("id", "!=", booking.event_id.id))
+            conflicts = self.env["pn.channel.event"].sudo().search(domain)
+            if conflicts:
+                raise UserError(
+                    self.env._(
+                        "These dates are not available: %s.",
+                        ", ".join(
+                            f"{event.display_name} ({event.date_from} → "
+                            f"{event.date_to})"
+                            for event in conflicts
+                        ),
+                    )
+                )
+
+    # Quote
+
+    def action_create_quote(self):
+        self.ensure_one()
+        if not self.partner_id:
+            raise UserError(self.env._("Select the guest first."))
+        if self.sale_order_id:
+            raise UserError(self.env._("This booking already has a quote."))
+        night = self.env.ref("pn_base.product_night").product_variant_id
+        cleaning = self.env.ref("pn_base.product_cleaning_fee").product_variant_id
+        tax = self.env.ref("pn_base.product_tourist_tax").product_variant_id
+        lines = [
+            Command.create(
+                {
+                    "product_id": night.id,
+                    "product_uom_qty": self.nights,
+                    "price_unit": self.price_night,
+                }
+            ),
+            Command.create({"product_id": cleaning.id, "product_uom_qty": 1}),
+        ]
+        taxed_persons = self.adults * self.nights
+        if taxed_persons:
+            lines.append(
+                Command.create({"product_id": tax.id, "product_uom_qty": taxed_persons})
+            )
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner_id.id,
+                "origin": self.name,
+                "require_payment": True,
+                "prepayment_percent": DEPOSIT_PERCENT,
+                "order_line": lines,
+            }
+        )
+        self.write(
+            {
+                "sale_order_id": order.id,
+                "amount_gross": self.nights * self.price_night + cleaning.lst_price,
+                "tourist_tax": taxed_persons * tax.lst_price,
+            }
+        )
+        return self._open_quote()
+
+    def _open_quote(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "sale.order",
+            "res_id": self.sale_order_id.id,
+            "view_mode": "form",
+        }
+
+    def action_open_quote(self):
+        return self._open_quote()
+
+    # Workflow
+
+    def action_set_option(self):
+        """Hold the dates and send the quote."""
+        self.ensure_one()
+        self._check_availability()
+        self.state = "option"
+        order = self.sale_order_id
+        if order and order.state in ("draft", "sent"):
+            return order.action_quotation_send()
+        return True
+
+    def action_confirm(self):
+        """Confirm the booking, once the deposit is paid or the stay is completed."""
+        todo = self.filtered(lambda booking: booking.state != "confirmed")
+        todo.filtered("is_direct")._check_availability()
+        todo.write({"state": "confirmed"})
+        for booking in todo.filtered("is_direct"):
+            booking._send_template("pn_booking.mail_template_confirmation")
+            booking.confirmation_sent = True
+        orders = todo.sale_order_id.filtered(lambda o: o.state in ("draft", "sent"))
+        if orders:
+            orders.action_confirm()
+        return True
+
+    def action_cancel(self):
+        self.write({"state": "cancelled"})
+        return True
+
+    def action_draft(self):
+        self.write({"state": "draft"})
+        return True
+
+    def action_balance_paid(self):
+        self.write({"balance_paid": True})
+        return True
+
+    # E-mails
+
+    def _send_template(self, xmlid):
+        self.ensure_one()
+        if not self.partner_id.email:
+            return False
+        template = self.env.ref(xmlid)
+        template.send_mail(self.id)
+        return True
+
+    @api.model
+    def _cron_send_reminders(self):
+        """Balance reminder 30 days before the arrival, access details 2 days."""
+        today = fields.Date.context_today(self)
+        direct = self.env.ref("pn_booking.channel_direct")
+        base = [
+            ("channel_id", "=", direct.id),
+            ("state", "=", "confirmed"),
+            ("date_from", ">=", today),
+        ]
+        balance = self.search(
+            base
+            + [
+                ("balance_paid", "=", False),
+                ("balance_reminder_sent", "=", False),
+                ("date_from", "<=", today + timedelta(days=BALANCE_REMINDER_DAYS)),
+            ]
+        )
+        for booking in balance:
+            if booking._send_template("pn_booking.mail_template_balance"):
+                booking.balance_reminder_sent = True
+        arrival = self.search(
+            base
+            + [
+                ("arrival_mail_sent", "=", False),
+                ("date_from", "<=", today + timedelta(days=ARRIVAL_MAIL_DAYS)),
+            ]
+        )
+        for booking in arrival:
+            if booking._send_template("pn_booking.mail_template_arrival"):
+                booking.arrival_mail_sent = True
