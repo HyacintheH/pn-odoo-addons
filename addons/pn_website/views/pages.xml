@@ -203,6 +203,42 @@
             </div>
         </t>
     </template>
+    <!-- Footer: legal links instead of the Odoo placeholder text -->
+    <template id="footer_custom_pn" inherit_id="website.footer_custom" name="Pause Normande footer">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="oe_structure oe_structure_solo">
+                <section class="s_text_block pt32 pb16">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 pt16 pb16">
+                                <h5>Pause Normande</h5>
+                                <p>Furnished tourist accommodation facing the cathedral of Sées.</p>
+                            </div>
+                            <div class="col-lg-6 pt16 pb16">
+                                <ul class="list-unstyled">
+                                    <li>
+                                        <a href="/faq">FAQ</a>
+                                    </li>
+                                    <li>
+                                        <a href="/contactus">Contact us</a>
+                                    </li>
+                                    <li>
+                                        <a href="/mentions-legales">Legal notice</a>
+                                    </li>
+                                    <li>
+                                        <a href="/conditions-de-location">Rental terms</a>
+                                    </li>
+                                    <li>
+                                        <a href="/confidentialite">Privacy and cookies</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
     <!-- Page records -->
     <record id="page_about" model="website.page">
         <field name="url">/a-propos</field>

@@ -196,6 +196,7 @@ msgstr "Sées est à quelques minutes de l'A28 et de l'A88. Les informations d'a
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.legal
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
 msgid "Legal notice"
 msgstr "Mentions légales"
 
@@ -206,6 +207,7 @@ msgstr "Le site est hébergé dans l'Union européenne."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.terms
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
 msgid "Rental terms"
 msgstr "Conditions de location"
 
@@ -251,6 +253,7 @@ msgstr "Les présentes conditions sont soumises au droit français. En cas de li
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.privacy
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
 msgid "Privacy and cookies"
 msgstr "Confidentialité et cookies"
 
@@ -302,5 +305,17 @@ msgstr "La réservation en ligne ouvre bientôt. En attendant, vous pouvez rése
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
 msgid "Contact us"
 msgstr "Contactez-nous"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Furnished tourist accommodation facing the cathedral of Sées."
+msgstr "Meublé de tourisme face à la cathédrale de Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "FAQ"
+msgstr "FAQ"
+

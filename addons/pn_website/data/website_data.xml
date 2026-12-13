@@ -4,35 +4,35 @@
     <record id="menu_about" model="website.menu">
         <field name="name">About</field>
         <field name="url">/a-propos</field>
-        <field name="parent_id" ref="website.main_menu" />
+        <field name="parent_id" eval="obj().env.ref('website.default_website').menu_id.id" />
         <field name="website_id" ref="website.default_website" />
         <field name="sequence" eval="20" />
     </record>
     <record id="menu_activities" model="website.menu">
         <field name="name">Activities</field>
         <field name="url">/activites</field>
-        <field name="parent_id" ref="website.main_menu" />
+        <field name="parent_id" eval="obj().env.ref('website.default_website').menu_id.id" />
         <field name="website_id" ref="website.default_website" />
         <field name="sequence" eval="30" />
     </record>
     <record id="menu_studio" model="website.menu">
         <field name="name">Artist residency</field>
         <field name="url">/studio-enregistrement-musique-normandie</field>
-        <field name="parent_id" ref="website.main_menu" />
+        <field name="parent_id" eval="obj().env.ref('website.default_website').menu_id.id" />
         <field name="website_id" ref="website.default_website" />
         <field name="sequence" eval="40" />
     </record>
     <record id="menu_faq" model="website.menu">
         <field name="name">FAQ</field>
         <field name="url">/faq</field>
-        <field name="parent_id" ref="website.main_menu" />
+        <field name="parent_id" eval="obj().env.ref('website.default_website').menu_id.id" />
         <field name="website_id" ref="website.default_website" />
         <field name="sequence" eval="50" />
     </record>
     <record id="menu_booking" model="website.menu">
         <field name="name">Book</field>
         <field name="url">/reserver</field>
-        <field name="parent_id" ref="website.main_menu" />
+        <field name="parent_id" eval="obj().env.ref('website.default_website').menu_id.id" />
         <field name="website_id" ref="website.default_website" />
         <field name="sequence" eval="60" />
     </record>

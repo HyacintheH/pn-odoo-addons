@@ -47,3 +47,8 @@ class TestWebsite(HttpCase):
 
     def test_sitemap(self):
         self.assertEqual(self.url_open("/sitemap.xml").status_code, 200)
+
+    def test_footer_links_to_the_legal_pages(self):
+        body = self.url_open("/").text
+        for path in ("/mentions-legales", "/conditions-de-location", "/confidentialite"):
+            self.assertIn(f'href="{path}"', body)
