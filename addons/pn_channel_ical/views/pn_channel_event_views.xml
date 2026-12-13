@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pn_channel_event_view_list" model="ir.ui.view">
+        <field name="name">pn.channel.event.list</field>
+        <field name="model">pn.channel.event</field>
+        <field name="arch" type="xml">
+            <list
+                decoration-danger="has_overlap"
+                decoration-muted="state == 'cancelled'"
+            >
+                <field name="channel_id" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="nights" />
+                <field name="summary" />
+                <field name="state" />
+                <field name="has_overlap" column_invisible="1" />
+            </list>
+        </field>
+    </record>
+    <record id="pn_channel_event_view_form" model="ir.ui.view">
+        <field name="name">pn.channel.event.form</field>
+        <field name="model">pn.channel.event</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="channel_is_manual" invisible="1" />
+                    <group>
+                        <group>
+                            <field name="channel_id" readonly="not channel_is_manual" />
+                            <field name="date_from" readonly="not channel_is_manual" />
+                            <field name="date_to" readonly="not channel_is_manual" />
+                            <field name="nights" />
+                        </group>
+                        <group>
+                            <field name="summary" readonly="not channel_is_manual" />
+                            <field name="state" readonly="not channel_is_manual" />
+                            <field name="has_overlap" />
+                            <field name="uid" readonly="1" groups="base.group_system" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="pn_channel_event_view_calendar" model="ir.ui.view">
+        <field name="name">pn.channel.event.calendar</field>
+        <field name="model">pn.channel.event</field>
+        <field name="arch" type="xml">
+            <calendar
+                string="Occupancy"
+                date_start="date_from"
+                date_stop="date_to"
+                color="channel_id"
+                mode="month"
+                quick_create="0"
+                event_open_popup="1"
+            >
+                <field name="channel_id" filters="1" />
+                <field name="summary" />
+            </calendar>
+        </field>
+    </record>
+    <record id="pn_channel_event_view_search" model="ir.ui.view">
+        <field name="name">pn.channel.event.search</field>
+        <field name="model">pn.channel.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="channel_id" />
+                <field name="summary" />
+                <filter
+                    name="upcoming"
+                    string="Upcoming"
+                    domain="[('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"
+                />
+                <filter
+                    name="active"
+                    string="Active"
+                    domain="[('state', '=', 'active')]"
+                />
+                <group>
+                    <filter
+                        name="group_channel"
+                        string="Channel"
+                        context="{'group_by': 'channel_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="pn_channel_event_action" model="ir.actions.act_window">
+        <field name="name">Occupancy</field>
+        <field name="res_model">pn.channel.event</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+    <record id="pn_channel_event_owner_action" model="ir.actions.act_window">
+        <field name="name">Owner stays and works</field>
+        <field name="res_model">pn.channel.event</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="domain">[('channel_id.is_manual', '=', True)]</field>
+        <field
+            name="context"
+            eval="{'default_channel_id': ref('pn_channel_ical.channel_owners'), 'search_default_upcoming': 1}"
+        />
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    The platform feeds are entered in the interface: the import URLs are
+    secrets and never belong in the repository.
+-->
+<odoo noupdate="1">
+    <record id="channel_airbnb" model="pn.channel">
+        <field name="name">Airbnb</field>
+        <field name="sequence">10</field>
+        <field name="color">1</field>
+    </record>
+    <record id="channel_booking" model="pn.channel">
+        <field name="name">Booking</field>
+        <field name="sequence">20</field>
+        <field name="color">4</field>
+    </record>
+    <record id="channel_abritel" model="pn.channel">
+        <field name="name">Abritel</field>
+        <field name="sequence">30</field>
+        <field name="color">9</field>
+    </record>
+    <record id="channel_owners" model="pn.channel">
+        <field name="name">Propriétaires</field>
+        <field name="sequence">40</field>
+        <field name="color">5</field>
+        <field name="is_manual" eval="True" />
+    </record>
+</odoo>
