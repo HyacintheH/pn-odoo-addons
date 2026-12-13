@@ -20,3 +20,9 @@ Dépôt **public** : aucune donnée personnelle, aucune information d'infrastruc
 ## Licence
 
 [AGPL-3.0](LICENSE) ou ultérieure.
+
+## Intégration continue
+
+- `pre-commit` et `test` s'exécutent sur chaque PR ; `image` publie `ghcr.io/hyacintheh/pn-odoo` (paquet public) à chaque push sur `main`.
+- Dependabot met à jour l'image, les dépendances Python et les actions GitHub, mais ignore les versions majeures d'Odoo (le projet reste en 19.0).
+- `main` est protégée : PR obligatoire avec `pre-commit` et `test` verts.
