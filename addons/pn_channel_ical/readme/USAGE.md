@@ -19,3 +19,10 @@ Un flux soudain vide alors que des séjours à venir sont connus est refusé
 elles pendant une à deux semaines pendant qu'Odoo importe seulement. Comparer
 le calendrier d'Odoo avec celui des plateformes, puis remplacer sur chaque
 plateforme les imports des autres plateformes par l'adresse d'export du canal.
+
+**Fermetures qui ne sont pas des séjours** : une plateforme peut exporter des
+dates fermées (par exemple au-delà de son horizon de réservation). Dans la
+liste Occupation, activer la colonne « Ignoré » sur ces lignes : elles restent
+visibles mais ne sont ni publiées vers les autres plateformes, ni comptées
+dans les alertes de chevauchement. Une nouvelle synchronisation ne retire pas
+cette case.

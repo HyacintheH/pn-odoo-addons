@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <list
                 decoration-danger="has_overlap"
-                decoration-muted="state == 'cancelled'"
+                decoration-muted="state == 'cancelled' or is_ignored"
             >
                 <field name="channel_id" />
                 <field name="date_from" />
@@ -14,6 +14,7 @@
                 <field name="nights" />
                 <field name="summary" />
                 <field name="state" />
+                <field name="is_ignored" widget="boolean_toggle" />
                 <field name="has_overlap" column_invisible="1" />
             </list>
         </field>
@@ -35,6 +36,7 @@
                         <group>
                             <field name="summary" readonly="not channel_is_manual" />
                             <field name="state" readonly="not channel_is_manual" />
+                            <field name="is_ignored" />
                             <field name="has_overlap" />
                             <field name="uid" readonly="1" groups="base.group_system" />
                         </group>
@@ -77,6 +79,11 @@
                     name="active"
                     string="Active"
                     domain="[('state', '=', 'active')]"
+                />
+                <filter
+                    name="ignored"
+                    string="Ignored"
+                    domain="[('is_ignored', '=', True)]"
                 />
                 <group>
                     <filter

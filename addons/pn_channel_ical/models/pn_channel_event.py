@@ -32,6 +32,12 @@ class PnChannelEvent(models.Model):
         default="active",
         required=True,
     )
+    is_ignored = fields.Boolean(
+        string="Ignored",
+        help="Keep the event visible, but neither publish it to the other "
+        "platforms nor report overlaps with it. Use it for platform closures "
+        "that are not real stays. A new synchronisation never resets it.",
+    )
     nights = fields.Integer(compute="_compute_nights")
     has_overlap = fields.Boolean(compute="_compute_has_overlap")
     overlap_ack_ids = fields.Many2many(
@@ -60,7 +66,11 @@ class PnChannelEvent(models.Model):
 
     def _compute_has_overlap(self):
         for event in self:
-            event.has_overlap = bool(event.state == "active" and event._overlapping())
+            event.has_overlap = bool(
+                event.state == "active"
+                and not event.is_ignored
+                and event._overlapping()
+            )
 
     def _overlapping(self):
         """Active events of other channels that overlap this one."""
@@ -68,6 +78,7 @@ class PnChannelEvent(models.Model):
         return self.search(
             [
                 ("state", "=", "active"),
+                ("is_ignored", "=", False),
                 ("channel_id", "!=", self.channel_id.id),
                 ("date_from", "<", self.date_to),
                 ("date_to", ">", self.date_from),
@@ -96,7 +107,12 @@ class PnChannelEvent(models.Model):
         """Warn once about each pair of upcoming stays that overlap."""
         today = fields.Date.context_today(self)
         events = self.sudo().search(
-            [("state", "=", "active"), ("date_to", ">", today)], order="date_from, id"
+            [
+                ("state", "=", "active"),
+                ("is_ignored", "=", False),
+                ("date_to", ">", today),
+            ],
+            order="date_from, id",
         )
         for index, first in enumerate(events):
             for second in events[index + 1 :]:

@@ -210,6 +210,7 @@ class PnChannel(models.Model):
             .search(
                 [
                     ("state", "=", "active"),
+                    ("is_ignored", "=", False),
                     ("date_to", ">=", today),
                     ("channel_id", "!=", self.id),
                     ("channel_id.active", "=", True),

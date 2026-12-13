@@ -39,6 +39,14 @@ class TestIcalExport(HttpCase):
         events.create(
             {
                 "channel_id": cls.booking.id,
+                "date_from": date(2098, 7, 1),
+                "date_to": date(2098, 7, 3),
+                "is_ignored": True,
+            }
+        )
+        events.create(
+            {
+                "channel_id": cls.booking.id,
                 "date_from": date(2098, 6, 1),
                 "date_to": date(2098, 6, 3),
                 "state": "cancelled",
@@ -57,6 +65,7 @@ class TestIcalExport(HttpCase):
         self.assertIn("DTSTART;VALUE=DATE:20980401", body)  # Booking
         self.assertIn("DTSTART;VALUE=DATE:20980501", body)  # owners
         self.assertNotIn("DTSTART;VALUE=DATE:20980601", body)  # cancelled
+        self.assertNotIn("DTSTART;VALUE=DATE:20980701", body)  # ignored
 
     def test_feed_does_not_leak_guest_data(self):
         body = self._get(self.airbnb.export_token).text
