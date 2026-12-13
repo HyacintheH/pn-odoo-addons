@@ -30,6 +30,7 @@ class TestBookingFlow(HttpCase):
         return response.json()
 
     def _post(self, **overrides):
+        self.authenticate(None, None)
         data = {
             "csrf_token": Request.csrf_token(self),
             "date_from": str(self._day(60)),
@@ -56,7 +57,9 @@ class TestBookingFlow(HttpCase):
         )
         body = self.url_open("/pn/availability")
         data = body.json()
-        self.assertIn({"from": str(self._day(100)), "to": str(self._day(105))}, data["busy"])
+        self.assertIn(
+            {"from": str(self._day(100)), "to": str(self._day(105))}, data["busy"]
+        )
         self.assertNotIn("someone", body.text)
         self.assertNotIn("Airbnb", body.text)
 
@@ -115,7 +118,9 @@ class TestBookingFlow(HttpCase):
         response = self._post()
         self.assertEqual(response.status_code, 303)
         self.assertIn("/my/orders/", response.headers["Location"])
-        booking = self.env["pn.booking"].search([("partner_id.email", "=", "guest@example.test")])
+        booking = self.env["pn.booking"].search(
+            [("partner_id.email", "=", "guest@example.test")]
+        )
         self.assertEqual(len(booking), 1)
         self.assertEqual(booking.state, "option")
         self.assertTrue(booking.hold_until)
@@ -136,7 +141,9 @@ class TestBookingFlow(HttpCase):
         other = self._post(email="other@example.test")
         self.assertIn("error=unavailable", other.headers["Location"])
         self.assertEqual(
-            self.env["pn.booking"].search_count([("partner_id.email", "=", "other@example.test")]),
+            self.env["pn.booking"].search_count(
+                [("partner_id.email", "=", "other@example.test")]
+            ),
             0,
         )
 
@@ -150,11 +157,17 @@ class TestBookingFlow(HttpCase):
             with self.subTest(code=code):
                 response = self._post(**overrides)
                 self.assertIn(f"error={code}", response.headers["Location"])
-        self.assertFalse(self.env["pn.booking"].search([("partner_id.email", "=", "guest@example.test")]))
+        self.assertFalse(
+            self.env["pn.booking"].search(
+                [("partner_id.email", "=", "guest@example.test")]
+            )
+        )
 
     def test_unpaid_hold_is_released(self):
         self._post()
-        booking = self.env["pn.booking"].search([("partner_id.email", "=", "guest@example.test")])
+        booking = self.env["pn.booking"].search(
+            [("partner_id.email", "=", "guest@example.test")]
+        )
         booking.hold_until = fields.Datetime.now() - timedelta(minutes=1)
         self.env["pn.booking"]._cron_release_holds()
         self.assertEqual(booking.state, "cancelled")
@@ -164,7 +177,9 @@ class TestBookingFlow(HttpCase):
 
     def test_paid_booking_is_not_released(self):
         self._post()
-        booking = self.env["pn.booking"].search([("partner_id.email", "=", "guest@example.test")])
+        booking = self.env["pn.booking"].search(
+            [("partner_id.email", "=", "guest@example.test")]
+        )
         booking.sale_order_id.action_confirm()
         booking.hold_until = fields.Datetime.now() - timedelta(minutes=1)
         self.env["pn.booking"]._cron_release_holds()

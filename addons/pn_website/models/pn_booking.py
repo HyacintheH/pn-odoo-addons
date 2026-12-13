@@ -18,10 +18,12 @@ class PnBooking(models.Model):
     @api.model
     def _web_quote(self, date_from, date_to, adults):
         """Price of a stay as shown on the website."""
+        # The visitors are anonymous, the prices are not theirs to read.
+        booking = self.sudo()
         nights = (date_to - date_from).days
-        night_price = self._default_price_night()
-        cleaning = self.env.ref("pn_base.product_cleaning_fee").product_variant_id
-        tax = self.env.ref("pn_base.product_tourist_tax").product_variant_id
+        night_price = booking._default_price_night()
+        cleaning = booking.env.ref("pn_base.product_cleaning_fee").product_variant_id
+        tax = booking.env.ref("pn_base.product_tourist_tax").product_variant_id
         lodging = nights * night_price
         tourist_tax = adults * nights * tax.lst_price
         total = lodging + cleaning.lst_price + tourist_tax

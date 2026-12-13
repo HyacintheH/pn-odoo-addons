@@ -94,13 +94,19 @@ class PnWebsiteBooking(http.Controller):
         return request.make_json_response(quote)
 
     @http.route("/reserver/submit", type="http", auth="public", methods=["POST"])
-    def submit(self, **post):
+    def submit(self, **post):  # pylint: disable=too-many-return-statements
         if not _is_open():
             raise NotFound()
         if post.get("website_url"):  # honeypot, hidden from people
             return request.redirect("/reserver?error=spam")
-        start, end = _parse_date(post.get("date_from")), _parse_date(post.get("date_to"))
-        adults, children = self._int(post.get("adults")), self._int(post.get("children"))
+        start, end = (
+            _parse_date(post.get("date_from")),
+            _parse_date(post.get("date_to")),
+        )
+        adults, children = (
+            self._int(post.get("adults")),
+            self._int(post.get("children")),
+        )
         name = (post.get("name") or "").strip()
         email = (post.get("email") or "").strip().lower()
         if not name or not EMAIL_RE.match(email):
@@ -116,8 +122,10 @@ class PnWebsiteBooking(http.Controller):
         )
         if pending:
             return request.redirect("/reserver?error=pending")
-        partner = request.env["res.partner"].sudo().search(
-            [("email_normalized", "=", email)], limit=1
+        partner = (
+            request.env["res.partner"]
+            .sudo()
+            .search([("email_normalized", "=", email)], limit=1)
         )
         if not partner:
             partner = (
