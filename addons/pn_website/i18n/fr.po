@@ -66,8 +66,8 @@ msgstr "La maison"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
-msgid "Maison Joly welcomes up to seven guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot."
-msgstr "La Maison Joly accueille jusqu'à sept voyageurs et un bébé dans trois chambres. Elle dispose d'une cuisine équipée, d'un jardin, de la fibre, de jeux de société et d'un lit bébé."
+msgid "Maison Joly welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot."
+msgstr "La Maison Joly accueille jusqu'à six voyageurs et un bébé dans trois chambres. Elle dispose d'une cuisine équipée, d'un jardin, de la fibre, de jeux de société et d'un lit bébé."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
@@ -151,8 +151,8 @@ msgstr "Combien de personnes la maison peut-elle accueillir ?"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
-msgid "Seven guests and a baby, in three bedrooms."
-msgstr "Sept voyageurs et un bébé, dans trois chambres."
+msgid "Six guests and a baby, in three bedrooms."
+msgstr "Six voyageurs et un bébé, dans trois chambres."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
@@ -238,8 +238,8 @@ msgstr "Séjour"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.terms
-msgid "The house is rented for up to seven guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance."
-msgstr "La maison est louée pour sept voyageurs au plus et un bébé. Les heures d'arrivée et de départ figurent dans l'e-mail d'arrivée. Les animaux, les fêtes et de fumer à l'intérieur ne sont pas permis, sauf accord préalable."
+msgid "The house is rented for up to six guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance."
+msgstr "La maison est louée pour six voyageurs au plus et un bébé. Les heures d'arrivée et de départ figurent dans l'e-mail d'arrivée. Les animaux, les fêtes et de fumer à l'intérieur ne sont pas permis, sauf accord préalable."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.terms
@@ -336,8 +336,8 @@ msgstr "Le séjour minimum est de deux nuits."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
-msgid "The house sleeps seven guests at most, with at least one adult."
-msgstr "La maison accueille sept voyageurs au plus, dont au moins un adulte."
+msgid "The house sleeps six guests at most, with at least one adult."
+msgstr "La maison accueille six voyageurs au plus, dont au moins un adulte."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
@@ -433,3 +433,80 @@ msgstr "Dates gardées jusqu'à"
 #: model:ir.model.fields,help:pn_website.field_pn_booking__hold_until
 msgid "A booking made on the website keeps its dates until then; if the deposit is not paid by then the dates are released."
 msgstr "Une réservation faite sur le site garde ses dates jusque-là ; sans acompte à cette heure, les dates sont libérées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Three bedrooms"
+msgstr "Trois chambres"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Fitted kitchen"
+msgstr "Cuisine équipée"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Garden"
+msgstr "Jardin"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Fibre internet"
+msgstr "Internet par la fibre"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The fitted kitchen"
+msgstr "La cuisine équipée"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "A bedroom"
+msgstr "Une chambre"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Another bedroom"
+msgstr "Une autre chambre"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The cathedral of Sées seen from the park"
+msgstr "La cathédrale de Sées vue depuis le parc"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "An old street of Sées"
+msgstr "Une vieille rue de Sées"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The forest"
+msgstr "La forêt"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The Haras national du Pin"
+msgstr "Le Haras national du Pin"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Horse lovers should not miss the Haras national du Pin, the 'Versailles of the horse'."
+msgstr "Les amoureux des chevaux ne manqueront pas le Haras national du Pin, le « Versailles du cheval »."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio desk"
+msgstr "Le bureau du studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Guitar and armchair"
+msgstr "Guitare et fauteuil"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio lounge corner"
+msgstr "Le coin salon du studio"

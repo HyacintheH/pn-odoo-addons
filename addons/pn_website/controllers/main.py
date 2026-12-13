@@ -40,7 +40,7 @@ class PnWebsiteBooking(http.Controller):
             return "dates"
         if (date_to - date_from).days < _param("min_nights", 2):
             return "nights"
-        if adults < 1 or children < 0 or adults + children > _param("max_guests", 7):
+        if adults < 1 or children < 0 or adults + children > _param("max_guests", 6):
             return "guests"
         if Booking._conflicting_events(date_from, date_to):
             return "unavailable"
@@ -77,7 +77,7 @@ class PnWebsiteBooking(http.Controller):
                     {"from": str(e.date_from), "to": str(e.date_to)} for e in events
                 ],
                 "min_nights": _param("min_nights", 2),
-                "max_guests": _param("max_guests", 7),
+                "max_guests": _param("max_guests", 6),
             }
         )
 

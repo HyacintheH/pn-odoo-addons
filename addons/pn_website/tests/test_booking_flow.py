@@ -90,7 +90,7 @@ class TestBookingFlow(HttpCase):
         )
         cases = {
             "nights": (self._day(60), self._day(61), 2, 0),
-            "guests": (self._day(60), self._day(63), 5, 3),
+            "guests": (self._day(60), self._day(63), 4, 3),
             "no adult": (self._day(60), self._day(63), 0, 2),
             "unavailable": (self._day(102), self._day(106), 2, 0),
             "dates": (self._day(-5), self._day(-2), 2, 0),

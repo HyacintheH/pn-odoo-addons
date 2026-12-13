@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-    Page texts are data, not code: they are loaded once (noupdate) and then
-    edited in the website builder. No personal data here: the legal pages read
-    the company record.
+    Page texts are data, not code. During the design phase they are updated
+    with the module; once the pages are final, the website builder takes over
+    (its edits are stored as website-specific copies of these views).
+    No personal data here: the legal pages read the company record.
 -->
-<odoo noupdate="1">
+<odoo>
+    <!-- Cosmetic clean-up of the default Odoo front end -->
+    <template id="no_brand_promotion" inherit_id="website.layout" name="No Odoo promotion">
+        <xpath expr="//t[@t-call='web.brand_promotion']" position="replace" />
+    </template>
+    <record id="portal.user_sign_in" model="ir.ui.view">
+        <field name="active" eval="False" />
+    </record>
     <!-- Home -->
     <template id="homepage" inherit_id="website.homepage" name="Pause Normande home">
         <xpath expr="//div[@id='wrap']" position="replace">
             <div id="wrap" class="oe_structure">
-                <section class="s_cover pt96 pb96 o_cc o_cc2">
+                <section class="pn-hero" style="background-image: url('/pn_website/static/src/img/hero-garden.jpg');">
                     <div class="container">
                         <h1>Pause Normande</h1>
                         <p class="lead">A bright house facing the cathedral of Sées, for a few days in the heart of Normandy.</p>
@@ -18,33 +26,80 @@
                         </p>
                     </div>
                 </section>
-                <section class="pt48 pb48">
+                <section class="pt48 pb32">
                     <div class="container">
-                        <h2>The house</h2>
-                        <p>Maison Joly welcomes up to seven guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot.</p>
-                        <p>It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées.</p>
+                        <div class="row">
+                            <div class="col-6 col-md-3 pn-feature">
+                                <i class="fa fa-bed" role="img" aria-hidden="true" />
+                                <p>Three bedrooms</p>
+                            </div>
+                            <div class="col-6 col-md-3 pn-feature">
+                                <i class="fa fa-cutlery" role="img" aria-hidden="true" />
+                                <p>Fitted kitchen</p>
+                            </div>
+                            <div class="col-6 col-md-3 pn-feature">
+                                <i class="fa fa-tree" role="img" aria-hidden="true" />
+                                <p>Garden</p>
+                            </div>
+                            <div class="col-6 col-md-3 pn-feature">
+                                <i class="fa fa-wifi" role="img" aria-hidden="true" />
+                                <p>Fibre internet</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="pt32 pb48">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 pb16">
+                                <h2 class="pn-section-title">The house</h2>
+                                <p>Maison Joly welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot.</p>
+                                <p>It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées.</p>
+                            </div>
+                            <div class="col-lg-6 pb16">
+                                <img class="pn-photo" src="/pn_website/static/src/img/kitchen.jpg" alt="The fitted kitchen" loading="lazy" />
+                            </div>
+                        </div>
+                        <div class="row pn-gallery pt16">
+                            <div class="col-md-4 pb16">
+                                <img src="/pn_website/static/src/img/bedroom-1.jpg" alt="A bedroom" loading="lazy" />
+                            </div>
+                            <div class="col-md-4 pb16">
+                                <img src="/pn_website/static/src/img/bedroom-2.jpg" alt="Another bedroom" loading="lazy" />
+                            </div>
+                            <div class="col-md-4 pb16">
+                                <img src="/pn_website/static/src/img/cathedral.jpg" alt="The cathedral of Sées seen from the park" loading="lazy" />
+                            </div>
+                        </div>
                     </div>
                 </section>
                 <section class="pt48 pb48 o_cc o_cc2">
                     <div class="container">
-                        <h2>Around Sées</h2>
-                        <p>Between the Parc naturel régional Normandie-Maine, the Haras national du Pin and the Suisse Normande, there is plenty to see within an hour of the house.</p>
-                        <p>
-                            <a href="/activites">Discover the activities</a>
-                        </p>
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 order-lg-2 pb16">
+                                <h2 class="pn-section-title">Around Sées</h2>
+                                <p>Between the Parc naturel régional Normandie-Maine, the Haras national du Pin and the Suisse Normande, there is plenty to see within an hour of the house.</p>
+                                <p>
+                                    <a href="/activites">Discover the activities</a>
+                                </p>
+                            </div>
+                            <div class="col-lg-6 order-lg-1 pb16">
+                                <img class="pn-photo" src="/pn_website/static/src/img/street.jpg" alt="An old street of Sées" loading="lazy" />
+                            </div>
+                        </div>
                     </div>
                 </section>
-                <section class="pt48 pb48">
+                <section class="pn-band pt48 pb48 text-center">
                     <div class="container">
                         <h2>Book directly</h2>
                         <p>Choose your dates, see the price and pay a 30% deposit by card. The balance is paid before your arrival. Holiday vouchers (chèques-vacances ANCV) are accepted: contact us.</p>
                         <p>
-                            <a class="btn btn-secondary" href="/reserver">See availability</a>
+                            <a class="btn btn-primary btn-lg" href="/reserver">See availability</a>
                         </p>
                     </div>
                 </section>
                 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Pause Normande", "description": "Furnished tourist accommodation facing the cathedral of Sées, Normandy.", "address": {"@type": "PostalAddress", "addressLocality": "Sées", "addressRegion": "Normandie", "addressCountry": "FR"}, "numberOfRooms": 3, "starRating": {"@type": "Rating", "ratingValue": 3}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Garden", "value": true}]}
+{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Pause Normande", "description": "Furnished tourist accommodation facing the cathedral of Sées, Normandy.", "image": "/pn_website/static/src/img/hero-garden.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Sées", "addressRegion": "Normandie", "addressCountry": "FR"}, "numberOfRooms": 3, "occupancy": {"@type": "QuantitativeValue", "maxValue": 6}, "starRating": {"@type": "Rating", "ratingValue": 3}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Garden", "value": true}]}
                 </script>
             </div>
         </xpath>
@@ -53,12 +108,23 @@
     <template id="about" name="About">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="pt48 pb48">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/cathedral.jpg');">
                     <div class="container">
                         <h1>About</h1>
-                        <p>Sées is a small cathedral city in the Orne, on the edge of the Parc naturel régional Normandie-Maine. It is reached in a few minutes from the A28 and the A88.</p>
-                        <p>The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Linen can be provided on request.</p>
-                        <p>We are happy to help you plan your stay: ask us for our favourite places.</p>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-7 pb16">
+                                <p>Sées is a small cathedral city in the Orne, on the edge of the Parc naturel régional Normandie-Maine. It is reached in a few minutes from the A28 and the A88.</p>
+                                <p>The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Linen can be provided on request.</p>
+                                <p>We are happy to help you plan your stay: ask us for our favourite places.</p>
+                            </div>
+                            <div class="col-lg-5 pb16">
+                                <img class="pn-photo" src="/pn_website/static/src/img/bedroom-1.jpg" alt="A bedroom" loading="lazy" />
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -68,11 +134,39 @@
     <template id="activities" name="Activities">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="pt48 pb48">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/suisse-normande.jpg');">
                     <div class="container">
                         <h1>Activities</h1>
-                        <p>In Sées, start with the Gothic cathedral and the basilica, then walk to the abbey church and the town parks.</p>
-                        <p>Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away.</p>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-4 pb16">
+                                <div class="card pn-card h-100">
+                                    <img class="card-img-top" src="/pn_website/static/src/img/street.jpg" alt="An old street of Sées" loading="lazy" />
+                                    <div class="card-body">
+                                        <p>In Sées, start with the Gothic cathedral and the basilica, then walk to the abbey church and the town parks.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 pb16">
+                                <div class="card pn-card h-100">
+                                    <img class="card-img-top" src="/pn_website/static/src/img/forest.jpg" alt="The forest" loading="lazy" />
+                                    <div class="card-body">
+                                        <p>Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 pb16">
+                                <div class="card pn-card h-100">
+                                    <img class="card-img-top" src="/pn_website/static/src/img/haras.jpg" alt="The Haras national du Pin" loading="lazy" />
+                                    <div class="card-body">
+                                        <p>Horse lovers should not miss the Haras national du Pin, the 'Versailles of the horse'.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -82,10 +176,25 @@
     <template id="studio" name="Artist residency">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="pt48 pb48">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/studio-1.jpg');">
                     <div class="container">
                         <h1>Artist residency</h1>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
                         <p>The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project.</p>
+                        <div class="row pn-gallery pt16 pb16">
+                            <div class="col-md-4 pb16">
+                                <img src="/pn_website/static/src/img/studio-2.jpg" alt="The studio desk" loading="lazy" />
+                            </div>
+                            <div class="col-md-4 pb16">
+                                <img src="/pn_website/static/src/img/studio-guitar.jpg" alt="Guitar and armchair" loading="lazy" />
+                            </div>
+                            <div class="col-md-4 pb16">
+                                <img src="/pn_website/static/src/img/studio-corner.jpg" alt="The studio lounge corner" loading="lazy" />
+                            </div>
+                        </div>
                         <p>
                             <a class="btn btn-primary" href="/contactus">Contact us to prepare your residency</a>
                         </p>
@@ -102,7 +211,7 @@
                     <div class="container">
                         <h1>Frequently asked questions</h1>
                         <h3>How many people can the house sleep?</h3>
-                        <p>Seven guests and a baby, in three bedrooms.</p>
+                        <p>Six guests and a baby, in three bedrooms.</p>
                         <h3>How do I book and pay?</h3>
                         <p>Choose your dates on the booking page and pay a 30% deposit by card. The balance is due before your arrival.</p>
                         <h3>Do you accept holiday vouchers?</h3>
@@ -148,7 +257,7 @@
                         <h3>Cancellation</h3>
                         <p>The cancellation conditions are those displayed at the time of booking and in the confirmation e-mail.</p>
                         <h3>Stay</h3>
-                        <p>The house is rented for up to seven guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance.</p>
+                        <p>The house is rented for up to six guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance.</p>
                         <h3>Disputes</h3>
                         <p>These terms are governed by French law. In case of dispute, you can contact a consumer mediator before going to court.</p>
                     </div>
@@ -189,7 +298,7 @@
                             <div t-if="booking_error == 'unavailable'" class="alert alert-danger">These dates are no longer available. Please choose other dates.</div>
                             <div t-elif="booking_error == 'dates'" class="alert alert-danger">Please check your dates.</div>
                             <div t-elif="booking_error == 'nights'" class="alert alert-danger">The minimum stay is two nights.</div>
-                            <div t-elif="booking_error == 'guests'" class="alert alert-danger">The house sleeps seven guests at most, with at least one adult.</div>
+                            <div t-elif="booking_error == 'guests'" class="alert alert-danger">The house sleeps six guests at most, with at least one adult.</div>
                             <div t-elif="booking_error == 'invalid'" class="alert alert-danger">Please enter your name and a valid e-mail address.</div>
                             <div t-elif="booking_error == 'terms'" class="alert alert-danger">Please accept the rental terms.</div>
                             <div t-elif="booking_error == 'pending'" class="alert alert-warning">A booking is already waiting for its payment with this e-mail address. Please finish it or try again in an hour.</div>
@@ -207,16 +316,16 @@
                                 </div>
                                 <div class="col-md-3">
                                     <label for="pn_adults" class="form-label">Adults</label>
-                                    <input id="pn_adults" type="number" name="adults" class="form-control" value="2" min="1" max="7" required="required" />
+                                    <input id="pn_adults" type="number" name="adults" class="form-control" value="2" min="1" max="6" required="required" />
                                 </div>
                                 <div class="col-md-3">
                                     <label for="pn_children" class="form-label">Children</label>
-                                    <input id="pn_children" type="number" name="children" class="form-control" value="0" min="0" max="6" />
+                                    <input id="pn_children" type="number" name="children" class="form-control" value="0" min="0" max="5" />
                                 </div>
                                 <div class="d-none">
                                     <span id="pn_msg_dates">Please check your dates.</span>
                                     <span id="pn_msg_nights">The minimum stay is two nights.</span>
-                                    <span id="pn_msg_guests">The house sleeps seven guests at most, with at least one adult.</span>
+                                    <span id="pn_msg_guests">The house sleeps six guests at most, with at least one adult.</span>
                                     <span id="pn_msg_unavailable">These dates are not available.</span>
                                     <span id="pn_msg_price">{nights} nights at {night_price} EUR + {cleaning} EUR cleaning + {tourist_tax} EUR tourist tax = {total} EUR. Deposit today: {deposit} EUR.</span>
                                 </div>
