@@ -47,7 +47,7 @@ class TestPnBase(TransactionCase):
                 self.assertFalse(self._product(xmlid).sale_ok)
                 self.assertTrue(self._product(xmlid).purchase_ok)
 
-    def test_quote_has_no_vat(self):
+    def _create_order(self):
         partner = self.env["res.partner"].create({"name": "Test guest"})
         lines = [
             (self._product("product_night"), 2, 100.0),
@@ -71,7 +71,26 @@ class TestPnBase(TransactionCase):
                 ],
             }
         )
+        return order
+
+    def test_quote_has_no_vat(self):
+        order = self._create_order()
         self.assertEqual(order.amount_tax, 0)
         self.assertAlmostEqual(order.amount_total, 252.0)
         order.action_confirm()
         self.assertEqual(order.state, "sale")
+
+    def test_invoice_has_no_vat(self):
+        order = self._create_order()
+        order.action_confirm()
+        wizard = (
+            self.env["sale.advance.payment.inv"]
+            .with_context(active_model="sale.order", active_ids=order.ids)
+            .create({"advance_payment_method": "delivered"})
+        )
+        wizard.create_invoices()
+        invoice = order.invoice_ids
+        self.assertEqual(len(invoice), 1)
+        self.assertFalse(invoice.invoice_line_ids.tax_ids)
+        self.assertEqual(invoice.amount_tax, 0)
+        self.assertAlmostEqual(invoice.amount_total, 252.0)
