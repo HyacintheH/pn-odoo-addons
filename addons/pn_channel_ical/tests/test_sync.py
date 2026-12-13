@@ -153,3 +153,15 @@ class TestChannelSync(TransactionCase):
         self._sync(self.airbnb, "airbnb_changed.ics")
         self.assertTrue(event.is_ignored)
         self.assertEqual(event.date_from, date(2098, 3, 6))
+
+    def test_display_name_shows_channel_and_nights(self):
+        event = self._make_event(self.airbnb, date(2098, 5, 1), date(2098, 5, 4))
+        self.assertEqual(event.display_name, "Airbnb - 3 nights")
+        event.date_to = date(2098, 5, 2)
+        self.assertEqual(event.display_name, "Airbnb - 1 night")
+
+    def test_display_name_of_manual_event_includes_summary(self):
+        owners = self.env["pn.channel"].search([("is_manual", "=", True)], limit=1)
+        event = self._make_event(owners, date(2098, 5, 1), date(2098, 5, 3))
+        event.summary = "Works"
+        self.assertEqual(event.display_name, f"{owners.name} - Works - 2 nights")

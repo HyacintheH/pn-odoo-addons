@@ -261,3 +261,15 @@ msgstr ""
 "et ne signale aucun chevauchement avec lui. À utiliser pour les fermetures "
 "de plateforme qui ne sont pas de vrais séjours. Une nouvelle synchronisation "
 "ne le remet jamais à zéro."
+
+#. module: pn_channel_ical
+#. odoo-python
+#: code:addons/pn_channel_ical/models/pn_channel_event.py:0
+msgid "%s night"
+msgstr "%s nuit"
+
+#. module: pn_channel_ical
+#. odoo-python
+#: code:addons/pn_channel_ical/models/pn_channel_event.py:0
+msgid "%s nights"
+msgstr "%s nuits"
