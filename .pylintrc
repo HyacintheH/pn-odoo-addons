@@ -1,0 +1,14 @@
+[MASTER]
+load-plugins=pylint_odoo
+score=n
+
+[MESSAGES CONTROL]
+# Keep the Odoo checks. Generic docstring and import checks add noise here:
+# manifests are bare dicts and Odoo is not installed in the pre-commit environment.
+disable=missing-module-docstring,
+        missing-class-docstring,
+        missing-function-docstring,
+        pointless-statement,
+        import-error,
+        manifest-required-author,
+        missing-readme

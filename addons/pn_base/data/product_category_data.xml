@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="product_category_rental" model="product.category">
+        <field name="name">Location</field>
+    </record>
+    <record id="product_category_expenses" model="product.category">
+        <field name="name">Charges</field>
+    </record>
+</odoo>
