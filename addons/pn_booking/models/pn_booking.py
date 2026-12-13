@@ -161,9 +161,9 @@ class PnBooking(models.Model):
         return result
 
     def unlink(self):
-        self.filtered("is_direct").event_id.with_context(
-            pn_booking_no_sync=True
-        ).write({"state": "cancelled"})
+        self.filtered("is_direct").event_id.with_context(pn_booking_no_sync=True).write(
+            {"state": "cancelled"}
+        )
         return super().unlink()
 
     # Occupancy
@@ -182,9 +182,11 @@ class PnBooking(models.Model):
                 if event:
                     event.write(vals)
                 else:
-                    event = self.env["pn.channel.event"].with_context(
-                        pn_booking_no_sync=True
-                    ).create({"channel_id": booking.channel_id.id, **vals})
+                    event = (
+                        self.env["pn.channel.event"]
+                        .with_context(pn_booking_no_sync=True)
+                        .create({"channel_id": booking.channel_id.id, **vals})
+                    )
                     booking.with_context(pn_booking_no_sync=True).event_id = event
             elif event:
                 event.write({"state": "cancelled"})
@@ -242,9 +244,7 @@ class PnBooking(models.Model):
         taxed_persons = self.adults * self.nights
         if taxed_persons:
             lines.append(
-                Command.create(
-                    {"product_id": tax.id, "product_uom_qty": taxed_persons}
-                )
+                Command.create({"product_id": tax.id, "product_uom_qty": taxed_persons})
             )
         order = self.env["sale.order"].create(
             {
@@ -297,7 +297,8 @@ class PnBooking(models.Model):
             booking._send_template("pn_booking.mail_template_confirmation")
             booking.confirmation_sent = True
         orders = todo.sale_order_id.filtered(lambda o: o.state in ("draft", "sent"))
-        orders.action_confirm()
+        if orders:
+            orders.action_confirm()
         return True
 
     def action_cancel(self):

@@ -9,7 +9,9 @@ class SaleOrder(models.Model):
     def action_confirm(self):
         result = super().action_confirm()
         # A deposit paid on the portal confirms the order: confirm the booking.
-        self.pn_booking_ids.filtered(
+        bookings = self.pn_booking_ids.filtered(
             lambda booking: booking.state in ("draft", "option")
-        ).action_confirm()
+        )
+        if bookings:
+            bookings.action_confirm()
         return result
