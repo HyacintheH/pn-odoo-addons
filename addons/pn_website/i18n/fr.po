@@ -318,4 +318,3 @@ msgstr "Meublé de tourisme face à la cathédrale de Sées."
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
 msgid "FAQ"
 msgstr "FAQ"
-

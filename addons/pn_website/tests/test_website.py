@@ -50,5 +50,9 @@ class TestWebsite(HttpCase):
 
     def test_footer_links_to_the_legal_pages(self):
         body = self.url_open("/").text
-        for path in ("/mentions-legales", "/conditions-de-location", "/confidentialite"):
+        for path in (
+            "/mentions-legales",
+            "/conditions-de-location",
+            "/confidentialite",
+        ):
             self.assertIn(f'href="{path}"', body)
