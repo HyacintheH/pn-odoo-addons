@@ -1,0 +1,4 @@
+[lint.per-file-ignores]
+# Odoo manifests are a bare dict literal; __init__ files import submodules.
+"__manifest__.py" = ["B018"]
+"__init__.py" = ["F401"]
