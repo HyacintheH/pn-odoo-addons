@@ -1,5 +1,5 @@
 # Base image pinned by digest, updated by Dependabot.
-FROM odoo:19.0@sha256:bbd1adfd309c51fe0f37bb5393cd7af7daf4b0618abffefea7809659a33d73a0
+FROM odoo:20.0@sha256:d6055b1c76fab523e9e441c8ce89d8392c634a18f28f604ad4b4d89c9dcff11b
 
 USER root
 COPY requirements.txt /tmp/requirements.txt
