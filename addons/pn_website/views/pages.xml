@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Page texts are data, not code: they are loaded once (noupdate) and then
+    edited in the website builder. No personal data here: the legal pages read
+    the company record.
+-->
+<odoo noupdate="1">
+    <!-- Home -->
+    <template id="homepage" inherit_id="website.homepage" name="Pause Normande home">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure">
+                <section class="s_cover pt96 pb96 o_cc o_cc2">
+                    <div class="container">
+                        <h1>Pause Normande</h1>
+                        <p class="lead">A bright house facing the cathedral of Sées, for a few days in the heart of Normandy.</p>
+                        <p>
+                            <a class="btn btn-primary btn-lg" href="/reserver">Book your stay</a>
+                        </p>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h2>The house</h2>
+                        <p>Maison Joly welcomes up to seven guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot.</p>
+                        <p>It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées.</p>
+                    </div>
+                </section>
+                <section class="pt48 pb48 o_cc o_cc2">
+                    <div class="container">
+                        <h2>Around Sées</h2>
+                        <p>Between the Parc naturel régional Normandie-Maine, the Haras national du Pin and the Suisse Normande, there is plenty to see within an hour of the house.</p>
+                        <p>
+                            <a href="/activites">Discover the activities</a>
+                        </p>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h2>Book directly</h2>
+                        <p>Choose your dates, see the price and pay a 30% deposit by card. The balance is paid before your arrival. Holiday vouchers (chèques-vacances ANCV) are accepted: contact us.</p>
+                        <p>
+                            <a class="btn btn-secondary" href="/reserver">See availability</a>
+                        </p>
+                    </div>
+                </section>
+                <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Pause Normande", "description": "Furnished tourist accommodation facing the cathedral of Sées, Normandy.", "address": {"@type": "PostalAddress", "addressLocality": "Sées", "addressRegion": "Normandie", "addressCountry": "FR"}, "numberOfRooms": 3, "starRating": {"@type": "Rating", "ratingValue": 3}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Garden", "value": true}]}
+                </script>
+            </div>
+        </xpath>
+    </template>
+    <!-- About -->
+    <template id="about" name="About">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h1>About</h1>
+                        <p>Sées is a small cathedral city in the Orne, on the edge of the Parc naturel régional Normandie-Maine. It is reached in a few minutes from the A28 and the A88.</p>
+                        <p>The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Linen can be provided on request.</p>
+                        <p>We are happy to help you plan your stay: ask us for our favourite places.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Activities -->
+    <template id="activities" name="Activities">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h1>Activities</h1>
+                        <p>In Sées, start with the Gothic cathedral and the basilica, then walk to the abbey church and the town parks.</p>
+                        <p>Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Recording studio -->
+    <template id="studio" name="Artist residency">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h1>Artist residency</h1>
+                        <p>The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project.</p>
+                        <p>
+                            <a class="btn btn-primary" href="/contactus">Contact us to prepare your residency</a>
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- FAQ -->
+    <template id="faq" name="FAQ">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h1>Frequently asked questions</h1>
+                        <h3>How many people can the house sleep?</h3>
+                        <p>Seven guests and a baby, in three bedrooms.</p>
+                        <h3>How do I book and pay?</h3>
+                        <p>Choose your dates on the booking page and pay a 30% deposit by card. The balance is due before your arrival.</p>
+                        <h3>Do you accept holiday vouchers?</h3>
+                        <p>Yes, chèques-vacances ANCV are accepted. Contact us to arrange the payment.</p>
+                        <h3>Is the tourist tax included?</h3>
+                        <p>It is added to the price per adult and per night, and paid to the municipality. Minors are exempt.</p>
+                        <h3>How do I reach the house?</h3>
+                        <p>Sées is a few minutes from the A28 and the A88. The access details are sent to you before your arrival.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Legal notice -->
+    <template id="legal" name="Legal notice">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h1>Legal notice</h1>
+                        <p>
+                            This site is published by <strong t-out="res_company.name" />, <span t-out="res_company.street" /> <span t-out="res_company.zip" /> <span t-out="res_company.city" />.
+                        </p>
+                        <p t-if="res_company.company_registry">Registration number: <span t-out="res_company.company_registry" />.</p>
+                        <p t-if="res_company.vat">VAT number: <span t-out="res_company.vat" />.</p>
+                        <p t-if="res_company.pn_registration_number">Tourist accommodation registration number: <span t-out="res_company.pn_registration_number" />.</p>
+                        <p t-if="res_company.email">Contact: <span t-out="res_company.email" />.</p>
+                        <p>The site is hosted in the European Union.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Rental terms -->
+    <template id="terms" name="Rental terms">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h1>Rental terms</h1>
+                        <h3>Booking and payment</h3>
+                        <p>A booking is confirmed when the 30% deposit is paid. The balance is paid before the arrival. Prices are in euros, the tourist tax is added per adult and per night.</p>
+                        <h3>Cancellation</h3>
+                        <p>The cancellation conditions are those displayed at the time of booking and in the confirmation e-mail.</p>
+                        <h3>Stay</h3>
+                        <p>The house is rented for up to seven guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance.</p>
+                        <h3>Disputes</h3>
+                        <p>These terms are governed by French law. In case of dispute, you can contact a consumer mediator before going to court.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Privacy -->
+    <template id="privacy" name="Privacy and cookies">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h1>Privacy and cookies</h1>
+                        <h3>Data we collect</h3>
+                        <p>To handle your booking we keep your name, e-mail address, phone number and the details of your stay. Payments are processed by Stripe: we never see your card number.</p>
+                        <h3>Use and retention</h3>
+                        <p>Your data is used only to manage your stay, to meet our accounting obligations and to contact you about your booking. It is kept for the legal retention periods and never sold.</p>
+                        <h3>Your rights</h3>
+                        <p>You can ask to access, correct or delete your data by writing to us through the contact page.</p>
+                        <h3>Cookies</h3>
+                        <p>This site only uses technical cookies needed for its operation. It has no advertising or audience tracking.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Booking: the online form comes later, until then the platforms -->
+    <template id="booking" name="Book">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h1>Book your stay</h1>
+                        <p>Online booking opens soon. Meanwhile you can book through one of our partner platforms, or contact us for a direct booking.</p>
+                        <ul>
+                            <li>
+                                <a href="http://airbnb.fr/h/maisonjoly" rel="noopener">Airbnb</a>
+                            </li>
+                            <li>
+                                <a href="https://www.booking.com/hotel/fr/maison-chaleureuse-avec-jardin-sees.fr.html" rel="noopener">Booking.com</a>
+                            </li>
+                            <li>
+                                <a href="https://www.abritel.fr/location-vacances/p2498093" rel="noopener">Abritel</a>
+                            </li>
+                        </ul>
+                        <p>
+                            <a class="btn btn-primary" href="/contactus">Contact us</a>
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Page records -->
+    <record id="page_about" model="website.page">
+        <field name="url">/a-propos</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="about" />
+    </record>
+    <record id="page_activities" model="website.page">
+        <field name="url">/activites</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="activities" />
+    </record>
+    <record id="page_studio" model="website.page">
+        <field name="url">/studio-enregistrement-musique-normandie</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="studio" />
+    </record>
+    <record id="page_booking" model="website.page">
+        <field name="url">/reserver</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="booking" />
+    </record>
+    <record id="page_faq" model="website.page">
+        <field name="url">/faq</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="faq" />
+    </record>
+    <record id="page_legal" model="website.page">
+        <field name="url">/mentions-legales</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="legal" />
+    </record>
+    <record id="page_terms" model="website.page">
+        <field name="url">/conditions-de-location</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="terms" />
+    </record>
+    <record id="page_privacy" model="website.page">
+        <field name="url">/confidentialite</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="privacy" />
+    </record>
+</odoo>

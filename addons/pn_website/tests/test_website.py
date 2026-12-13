@@ -1,0 +1,49 @@
+from odoo.tests import HttpCase, tagged
+
+PAGES = [
+    "/",
+    "/a-propos",
+    "/activites",
+    "/studio-enregistrement-musique-normandie",
+    "/faq",
+    "/reserver",
+    "/mentions-legales",
+    "/conditions-de-location",
+    "/confidentialite",
+]
+
+
+@tagged("post_install", "-at_install")
+class TestWebsite(HttpCase):
+    def test_pages_are_public(self):
+        for path in PAGES:
+            with self.subTest(path=path):
+                response = self.url_open(path)
+                self.assertEqual(response.status_code, 200)
+
+    def test_old_contact_page_redirects(self):
+        response = self.url_open("/contact", allow_redirects=False)
+        self.assertEqual(response.status_code, 301)
+        self.assertTrue(response.headers["Location"].endswith("/contactus"))
+
+    def test_home_has_structured_data(self):
+        body = self.url_open("/").text
+        self.assertIn("LodgingBusiness", body)
+
+    def test_legal_notice_reads_the_company(self):
+        company = self.env.company
+        company.write({"name": "Test Company", "pn_registration_number": "TEST-123"})
+        body = self.url_open("/mentions-legales").text
+        self.assertIn("Test Company", body)
+        self.assertIn("TEST-123", body)
+
+    def test_menu_has_the_sections(self):
+        body = self.url_open("/").text
+        for path in ("/a-propos", "/activites", "/faq", "/reserver"):
+            self.assertIn(f'href="{path}"', body)
+
+    def test_cookie_notice_is_on(self):
+        self.assertTrue(self.env.ref("website.default_website").cookies_bar)
+
+    def test_sitemap(self):
+        self.assertEqual(self.url_open("/sitemap.xml").status_code, 200)
