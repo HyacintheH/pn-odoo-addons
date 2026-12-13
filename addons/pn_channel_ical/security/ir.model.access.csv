@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pn_channel_user,pn.channel user,model_pn_channel,base.group_user,1,0,0,0
+access_pn_channel_system,pn.channel system,model_pn_channel,base.group_system,1,1,1,1
+access_pn_channel_event_user,pn.channel.event user,model_pn_channel_event,base.group_user,1,0,0,0
+access_pn_channel_event_system,pn.channel.event system,model_pn_channel_event,base.group_system,1,1,1,1

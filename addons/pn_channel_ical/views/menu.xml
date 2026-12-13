@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_pn_root"
+        name="Rental"
+        sequence="30"
+        groups="base.group_user"
+    />
+    <menuitem
+        id="menu_pn_occupancy"
+        name="Occupancy"
+        parent="menu_pn_root"
+        action="pn_channel_event_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_pn_owner_stays"
+        name="Owner stays and works"
+        parent="menu_pn_root"
+        action="pn_channel_event_owner_action"
+        sequence="20"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_pn_config"
+        name="Configuration"
+        parent="menu_pn_root"
+        sequence="90"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_pn_channels"
+        name="Channels"
+        parent="menu_pn_config"
+        action="pn_channel_action"
+        sequence="10"
+    />
+</odoo>

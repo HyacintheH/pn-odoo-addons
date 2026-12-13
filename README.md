@@ -5,7 +5,7 @@ Modules Odoo 19 Community pour la gestion d'une location courte durée.
 | Module | Rôle | État |
 |---|---|---|
 | `pn_base` | Socle fonctionnel : articles de location et d'achat, modules de vente, facturation, achat et RH | disponible (installé en production) |
-| `pn_channel_ical` | Synchronisation iCal avec les plateformes de réservation | prévu |
+| `pn_channel_ical` | Synchronisation iCal avec les plateformes de réservation (import, export, alerte de double réservation) | en cours (phase 3) |
 | `pn_booking` | Disponibilités, tarifs et réservation en ligne | prévu |
 | `pn_cesu` | Rapport mensuel des heures (CESU) | envisagé |
 

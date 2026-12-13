@@ -1,0 +1,245 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* pn_channel_ical
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pn_channel_ical
+#: model:ir.ui.menu,name:pn_channel_ical.menu_pn_root
+msgid "Rental"
+msgstr "Location"
+
+#. module: pn_channel_ical
+#: model:ir.actions.act_window,name:pn_channel_ical.pn_channel_event_action
+#: model:ir.ui.menu,name:pn_channel_ical.menu_pn_occupancy
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_event_view_calendar
+msgid "Occupancy"
+msgstr "Occupation"
+
+#. module: pn_channel_ical
+#: model:ir.actions.act_window,name:pn_channel_ical.pn_channel_event_owner_action
+#: model:ir.ui.menu,name:pn_channel_ical.menu_pn_owner_stays
+msgid "Owner stays and works"
+msgstr "Séjours propriétaires et travaux"
+
+#. module: pn_channel_ical
+#: model:ir.ui.menu,name:pn_channel_ical.menu_pn_config
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: pn_channel_ical
+#: model:ir.actions.act_window,name:pn_channel_ical.pn_channel_action
+#: model:ir.ui.menu,name:pn_channel_ical.menu_pn_channels
+msgid "Channels"
+msgstr "Canaux"
+
+#. module: pn_channel_ical
+#: model:ir.model,name:pn_channel_ical.model_pn_channel
+msgid "Booking channel"
+msgstr "Canal de réservation"
+
+#. module: pn_channel_ical
+#: model:ir.model,name:pn_channel_ical.model_pn_channel_event
+msgid "Stay or block on a channel"
+msgstr "Séjour ou blocage sur un canal"
+
+#. module: pn_channel_ical
+#: model:ir.cron,cron_name:pn_channel_ical.cron_sync_channels
+msgid "iCal: synchronise the booking channels"
+msgstr "iCal : synchroniser les canaux de réservation"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel__is_manual
+msgid "Manual"
+msgstr "Manuel"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,help:pn_channel_ical.field_pn_channel__is_manual
+msgid ""
+"Stays are entered by hand (owner stays, works) and the channel is never "
+"synchronised."
+msgstr ""
+"Les séjours sont saisis à la main (séjours propriétaires, travaux) et le "
+"canal n'est jamais synchronisé."
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel__import_url
+msgid "Import URL"
+msgstr "URL d'import"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,help:pn_channel_ical.field_pn_channel__import_url
+msgid "iCal feed published by the platform."
+msgstr "Flux iCal publié par la plateforme."
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel__export_token
+msgid "Export token"
+msgstr "Jeton d'export"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel__export_url
+msgid "Export URL"
+msgstr "URL d'export"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,help:pn_channel_ical.field_pn_channel__export_url
+msgid ""
+"Address to give to the platform so that it imports the other calendars."
+msgstr ""
+"Adresse à donner à la plateforme pour qu'elle importe les autres calendriers."
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel__last_sync_date
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_view_form
+msgid "Last synchronisation"
+msgstr "Dernière synchronisation"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel__last_sync_status
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__state
+msgid "Status"
+msgstr "État"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel__last_sync_message
+msgid "Message"
+msgstr "Message"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel__failure_count
+msgid "Consecutive failures"
+msgstr "Échecs consécutifs"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields.selection,name:pn_channel_ical.selection__pn_channel__last_sync_status__never
+msgid "Never"
+msgstr "Jamais"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields.selection,name:pn_channel_ical.selection__pn_channel__last_sync_status__error
+msgid "Error"
+msgstr "Erreur"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__channel_id
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_event_view_search
+msgid "Channel"
+msgstr "Canal"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__date_from
+msgid "Arrival"
+msgstr "Arrivée"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__date_to
+msgid "Departure"
+msgstr "Départ"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,help:pn_channel_ical.field_pn_channel_event__date_to
+msgid "Departure day: the night of this day is not occupied."
+msgstr "Jour de départ : la nuit de ce jour n'est pas occupée."
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__summary
+msgid "Summary"
+msgstr "Résumé"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,help:pn_channel_ical.field_pn_channel_event__summary
+msgid "Text sent by the platform. It is never exported."
+msgstr "Texte envoyé par la plateforme. Il n'est jamais exporté."
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__nights
+msgid "Nights"
+msgstr "Nuits"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__has_overlap
+msgid "Overlap"
+msgstr "Chevauchement"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields.selection,name:pn_channel_ical.selection__pn_channel_event__state__active
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_event_view_search
+msgid "Active"
+msgstr "Actif"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields.selection,name:pn_channel_ical.selection__pn_channel_event__state__cancelled
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: pn_channel_ical
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_event_view_search
+msgid "Upcoming"
+msgstr "À venir"
+
+#. module: pn_channel_ical
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_view_form
+msgid "Synchronise now"
+msgstr "Synchroniser maintenant"
+
+#. module: pn_channel_ical
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_view_form
+msgid "Regenerate export address"
+msgstr "Régénérer l'adresse d'export"
+
+#. module: pn_channel_ical
+#: model_terms:ir.ui.view,arch_db:pn_channel_ical.pn_channel_view_form
+msgid "The platform will have to be given the new address. Continue?"
+msgstr "Il faudra donner la nouvelle adresse à la plateforme. Continuer ?"
+
+#. module: pn_channel_ical
+#. odoo-python
+#: code:addons/pn_channel_ical/models/pn_channel_event.py:0
+msgid "Double booking detected"
+msgstr "Double réservation détectée"
+
+#. module: pn_channel_ical
+#. odoo-python
+#: code:addons/pn_channel_ical/models/pn_channel_event.py:0
+msgid ""
+"%(first)s (%(first_from)s to %(first_to)s) overlaps %(second)s "
+"(%(second_from)s to %(second_to)s)."
+msgstr ""
+"%(first)s (du %(first_from)s au %(first_to)s) chevauche %(second)s "
+"(du %(second_from)s au %(second_to)s)."
+
+#. module: pn_channel_ical
+#. odoo-python
+#: code:addons/pn_channel_ical/models/pn_channel.py:0
+msgid "Calendar synchronisation keeps failing"
+msgstr "La synchronisation du calendrier échoue"
+
+#. module: pn_channel_ical
+#. odoo-python
+#: code:addons/pn_channel_ical/models/pn_channel.py:0
+msgid "The import URL must start with https://"
+msgstr "L'adresse d'import doit commencer par https://"
+
+#. module: pn_channel_ical
+#. odoo-python
+#: code:addons/pn_channel_ical/models/pn_channel.py:0
+msgid "The feed is larger than 2 MB."
+msgstr "Le flux dépasse 2 Mo."
+
+#. module: pn_channel_ical
+#. odoo-python
+#: code:addons/pn_channel_ical/models/pn_channel.py:0
+msgid ""
+"The feed is empty but %(count)s upcoming stays are known: nothing was "
+"changed."
+msgstr ""
+"Le flux est vide alors que %(count)s séjours à venir sont connus : rien n'a "
+"été modifié."
