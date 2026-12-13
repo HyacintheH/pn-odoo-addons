@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data and secrets
+.env
+.env.*
+*.dump
+*.sql
+filestore/
+odoo.local.conf
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

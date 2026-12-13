@@ -1,0 +1,4 @@
+*
+!requirements.txt
+!addons/
+**/__pycache__

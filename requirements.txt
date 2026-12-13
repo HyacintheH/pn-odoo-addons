@@ -1,0 +1,3 @@
+# OCA addons, installed in the image from PyPI.
+odoo-addon-auditlog==19.0.*
+odoo-addon-web-environment-ribbon==19.0.*
