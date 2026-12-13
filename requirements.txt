@@ -2,4 +2,4 @@
 odoo-addon-auditlog==19.0.*
 odoo-addon-web-environment-ribbon==19.0.*
 # iCal parsing for pn_channel_ical.
-icalendar>=6,<8
+icalendar>=7.3.3,<8
