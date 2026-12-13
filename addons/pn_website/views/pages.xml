@@ -7,9 +7,9 @@
 -->
 <odoo>
     <!-- Cosmetic clean-up of the default Odoo front end -->
-    <record id="website.brand_promotion" model="ir.ui.view">
-        <field name="active" eval="False" />
-    </record>
+    <template id="no_brand_promotion" inherit_id="website.layout" name="No Odoo promotion">
+        <xpath expr="//t[@t-call='web.brand_promotion']" position="replace" />
+    </template>
     <record id="portal.user_sign_in" model="ir.ui.view">
         <field name="active" eval="False" />
     </record>
