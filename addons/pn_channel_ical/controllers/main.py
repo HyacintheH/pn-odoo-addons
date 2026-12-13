@@ -1,3 +1,4 @@
+from werkzeug.exceptions import NotFound
 from odoo import http
 from odoo.http import request
 
@@ -24,7 +25,7 @@ class PnIcalController(http.Controller):
             )
         )
         if not channel:
-            return request.not_found()
+            raise NotFound()
         return request.make_response(
             channel._export_ics(),
             headers=[
