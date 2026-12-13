@@ -19,6 +19,4 @@
         "data/product_category_data.xml",
         "data/product_data.xml",
     ],
-    "installable": True,
-    "application": False,
 }
