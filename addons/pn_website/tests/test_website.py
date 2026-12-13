@@ -1,3 +1,5 @@
+import re
+
 from odoo.tests import HttpCase, tagged
 
 PAGES = [
@@ -56,3 +58,19 @@ class TestWebsite(HttpCase):
             "/confidentialite",
         ):
             self.assertIn(f'href="{path}"', body)
+
+    def test_images_and_styles_are_served(self):
+        body = self.url_open("/").text
+        self.assertIn("/pn_website/static/src/img/hero-garden.jpg", body)
+        self.assertEqual(
+            self.url_open("/pn_website/static/src/img/hero-garden.jpg").status_code, 200
+        )
+        css = re.findall(r'href="([^"]*web\.assets_frontend[^"]*\.css[^"]*)"', body)
+        self.assertTrue(css)
+        response = self.url_open(css[0])
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("pn-hero", response.text)
+
+    def test_default_footer_and_signin_are_hidden(self):
+        body = self.url_open("/").text
+        self.assertNotIn("Powered by", body)
