@@ -1,8 +1,7 @@
 from datetime import date
 
-from odoo.tests import TransactionCase, tagged
-
 from odoo.addons.pn_channel_ical.models.ical_parser import build_ics, parse_ics
+from odoo.tests import TransactionCase, tagged
 
 from .common import read_fixture
 

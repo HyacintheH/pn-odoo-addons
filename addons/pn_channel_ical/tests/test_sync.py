@@ -2,10 +2,8 @@ from datetime import date
 from unittest.mock import patch
 
 import requests
-
-from odoo.tests import TransactionCase, tagged
-
 from odoo.addons.pn_channel_ical.models.pn_channel import PnChannel
+from odoo.tests import TransactionCase, tagged
 
 from .common import read_fixture
 

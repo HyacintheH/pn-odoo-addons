@@ -1,7 +1,6 @@
 import uuid
 
 from markupsafe import escape
-
 from odoo import api, fields, models
 
 
@@ -88,7 +87,9 @@ class PnChannelEvent(models.Model):
 
     @api.model
     def _notified_user(self):
-        return self.env.ref("base.user_admin", raise_if_not_found=False) or self.env.user
+        return (
+            self.env.ref("base.user_admin", raise_if_not_found=False) or self.env.user
+        )
 
     @api.model
     def _detect_overlaps(self):

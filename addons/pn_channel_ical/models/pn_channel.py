@@ -2,7 +2,6 @@ import logging
 import secrets
 
 import requests
-
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -53,8 +52,7 @@ class PnChannel(models.Model):
         string="Export URL",
         compute="_compute_export_url",
         groups="base.group_system",
-        help="Address to give to the platform so that it imports the other "
-        "calendars.",
+        help="Address to give to the platform so that it imports the other calendars.",
     )
     last_sync_date = fields.Datetime(string="Last synchronisation", readonly=True)
     last_sync_status = fields.Selection(
@@ -73,9 +71,7 @@ class PnChannel(models.Model):
 
     @api.depends("export_token")
     def _compute_export_url(self):
-        base_url = (
-            self.env["ir.config_parameter"].sudo().get_param("web.base.url", "")
-        )
+        base_url = self.env["ir.config_parameter"].sudo().get_param("web.base.url", "")
         for channel in self:
             if channel.export_token and not channel.is_manual:
                 channel.export_url = f"{base_url}/pn/ical/{channel.export_token}.ics"
@@ -94,9 +90,7 @@ class PnChannel(models.Model):
 
     @api.model
     def _cron_sync(self):
-        channels = self.search(
-            [("is_manual", "=", False), ("import_url", "!=", False)]
-        )
+        channels = self.search([("is_manual", "=", False), ("import_url", "!=", False)])
         channels._sync()
         self.env["pn.channel.event"]._detect_overlaps()
 
@@ -108,7 +102,7 @@ class PnChannel(models.Model):
                     today = fields.Date.context_today(channel)
                     stays = parse_ics(content, today)
                     channel._apply_stays(stays, today)
-            except Exception as exc:  # pylint: disable=broad-except
+            except Exception as exc:  # noqa: BLE001  # pylint: disable=broad-except
                 _logger.warning("iCal sync failed for channel %s: %s", channel.id, exc)
                 channel._register_failure(exc)
             else:
@@ -223,7 +217,10 @@ class PnChannel(models.Model):
                 order="date_from, id",
             )
         )
-        return [(f"pn-{event.id}@pn-channel-ical", event.date_from, event.date_to) for event in events]
+        return [
+            (f"pn-{event.id}@pn-channel-ical", event.date_from, event.date_to)
+            for event in events
+        ]
 
     def _export_ics(self):
         self.ensure_one()

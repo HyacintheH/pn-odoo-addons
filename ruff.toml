@@ -2,3 +2,5 @@
 # Odoo manifests are a bare dict literal; __init__ files import submodules.
 "__manifest__.py" = ["B018"]
 "__init__.py" = ["F401"]
+# Odoo declares _inherit and similar attributes as plain class-level lists.
+"**/models/*.py" = ["RUF012"]
