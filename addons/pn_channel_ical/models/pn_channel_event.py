@@ -64,6 +64,19 @@ class PnChannelEvent(models.Model):
             else:
                 event.nights = 0
 
+    @api.depends("channel_id.name", "channel_is_manual", "summary", "nights")
+    def _compute_display_name(self):
+        for event in self:
+            if event.nights > 1:
+                duration = self.env._("%s nights", event.nights)
+            else:
+                duration = self.env._("%s night", event.nights)
+            parts = [event.channel_id.name or ""]
+            if event.channel_is_manual and event.summary:
+                parts.append(event.summary)
+            parts.append(duration)
+            event.display_name = " - ".join(parts)
+
     def _compute_has_overlap(self):
         for event in self:
             event.has_overlap = bool(
