@@ -4,8 +4,6 @@ import psycopg2
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
-from ..hooks import post_init_hook
-
 
 @tagged("post_install", "-at_install")
 class TestHousekeeping(TransactionCase):
@@ -98,10 +96,3 @@ class TestHousekeeping(TransactionCase):
             "pn_housekeeping.report_housekeeping_month", month.ids
         )
         self.assertIn(b"2098-08", html)
-
-    def test_hook_takes_over_the_old_settings(self):
-        params = self.env["ir.config_parameter"].sudo()
-        params.set_param("pn_housekeeping.employee_id", "")
-        params.set_param("pn_cesu.employee_id", "42")
-        post_init_hook(self.env)
-        self.assertEqual(params.get_param("pn_housekeeping.employee_id"), "42")

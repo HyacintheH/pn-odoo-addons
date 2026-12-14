@@ -7,8 +7,8 @@ Modules Odoo 19 Community pour la gestion d'une location courte durée.
 | `pn_base` | Socle fonctionnel : articles de location et d'achat, modules de vente, facturation, achat et RH | disponible (installé en production) |
 | `pn_channel_ical` | Synchronisation iCal avec les plateformes de réservation (import, export, alerte de double réservation) | en cours (phase 3) |
 | `pn_booking` | Réservations de toutes les sources, devis et acompte, suivi des montants (remplace le fichier Excel) | en production (phase 4) |
-| `pn_cesu` | Heures de ménage de la concierge (présences par séjour), mois CESU, facture fournisseur et récapitulatif | en développement (phase 6) |
-| `pn_fin_dashboard` | Pilotage financier : CA, achats, marge, croissance, encours, concentration des clients et fournisseurs (tableau de bord et analyse) | en développement (phase 7) |
+| `pn_housekeeping` | Heures de ménage de la concierge (présences par séjour), mois de ménage, facture fournisseur et récapitulatif | en production (phase 6) |
+| `pn_fin_dashboard` | Pilotage financier : CA, achats, marge, croissance, encours, concentration des clients et fournisseurs (tableau de bord et analyse) | en production (phase 7) |
 | `pn_website` | Site web : pages en français et en anglais, mentions légales, référencement | en cours (phase 5) |
 
 ## Contenu
