@@ -404,3 +404,145 @@ msgstr "client(s),"
 #: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
 msgid "supplier(s)"
 msgstr "fournisseur(s)"
+
+#. module: pn_fin_dashboard
+#. odoo-python
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Full year"
+msgstr "Année complète"
+
+#. module: pn_fin_dashboard
+#. odoo-python
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Next 6 months"
+msgstr "6 prochains mois"
+
+#. module: pn_fin_dashboard
+#: model:ir.model.fields,field_description:pn_fin_dashboard.field_pn_fin_report__is_forecast
+msgid "Is Forecast"
+msgstr "Prévisionnel"
+
+#. module: pn_fin_dashboard
+#: model_terms:ir.ui.view,arch_db:pn_fin_dashboard.pn_fin_report_view_search
+msgid "Realised"
+msgstr "Réalisé"
+
+#. module: pn_fin_dashboard
+#: model_terms:ir.ui.view,arch_db:pn_fin_dashboard.pn_fin_report_view_search
+msgid "Forecast"
+msgstr "Prévisionnel"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.js:0
+msgid "Forecast sales"
+msgstr "Ventes prévisionnelles"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.js:0
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Forecast charges"
+msgstr "Charges prévisionnelles"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Forecast revenue"
+msgstr "CA prévisionnel"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Stays not yet paid, estimated if unknown"
+msgstr "Séjours non encore payés, estimés si le montant est inconnu"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Estimated commissions and cleaning"
+msgstr "Commissions et ménage estimés"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Forecast margin"
+msgstr "Marge prévisionnelle"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Landing (realised + forecast)"
+msgstr "Atterrissage (réalisé + prévisionnel)"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Charges"
+msgstr "Charges"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Average price of a night"
+msgstr "Prix moyen de la nuit"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "nights sold, excl. tourist tax"
+msgstr "nuits vendues, hors taxe de séjour"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Forecast:"
+msgstr "Prévisionnel :"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Average price of a night by channel"
+msgstr "Prix moyen de la nuit par canal"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Channel"
+msgstr "Canal"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Nights"
+msgstr "Nuits"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Average price"
+msgstr "Prix moyen"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Fees per night"
+msgstr "Frais par nuit"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Net per night"
+msgstr "Net par nuit"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "To check"
+msgstr "À vérifier"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Forecast invoices"
+msgstr "Factures prévisionnelles"

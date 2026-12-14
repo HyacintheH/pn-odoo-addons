@@ -11,3 +11,7 @@ Une fiche **réservation** pour tous les séjours, quelle que soit la source
   chevauchent un autre séjour. Un départ et une arrivée le même jour sont permis.
 - **Analyse** : tableau croisé par mois et par source (nuits, brut, net, taxe de
   séjour, gain).
+- **Factures** : chaque réservation est reliée à sa facture client (et, pour une
+  plateforme, à la facture mensuelle de commission). Tant qu'un séjour n'est pas
+  facturé pour de bon, une **facture prévisionnelle** en brouillon le représente ;
+  elle suit la réservation et devient réelle quand on la valide.

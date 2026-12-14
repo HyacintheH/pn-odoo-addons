@@ -22,3 +22,15 @@ réservations, avec un fichier CSV préparé hors du dépôt (colonnes : Source,
 Arrivée, Départ, Adultes, Enfants, Brut, Net, Commission, Frais de
 transaction, Taxe de séjour, Heures de ménage). Ne jamais déposer ce fichier
 dans le dépôt : il contient des données de voyageurs.
+
+**Factures prévisionnelles**
+
+Une réservation « À compléter », « Devis envoyé » ou « Confirmée » sans facture
+réelle reçoit une facture client en brouillon (case « Prévisionnel »), datée du
+départ. Le montant vient de la réservation ; à défaut, du prix moyen de la nuit
+du canal sur 12 mois (libellé « estimation »). Pour la rendre réelle : saisir les
+montants du relevé de versement dans la réservation, puis valider la facture.
+Une facture validée n'est plus jamais modifiée automatiquement.
+Réglages par canal (Location > Configuration > Canaux) : partenaire comptable,
+taux de commission et de frais de paiement, taxe de séjour collectée ou non par
+la plateforme.

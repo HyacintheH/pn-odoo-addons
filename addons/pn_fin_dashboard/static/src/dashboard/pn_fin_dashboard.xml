@@ -88,6 +88,62 @@
                         </div>
                     </div>
                 </div>
+                <t t-set="fc" t-value="kpis.forecast" />
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100 o_pn_clickable" t-on-click="() => this.openMoves('Forecast invoices', 'forecast')">
+                            <div class="card-body">
+                                <div class="text-muted">Forecast revenue</div>
+                                <div class="fs-3 fw-bold" t-out="money(fc.sales)" />
+                                <div class="small text-muted">Stays not yet paid, estimated if unknown</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted">Forecast charges</div>
+                                <div class="fs-3 fw-bold" t-out="money(fc.purchases)" />
+                                <div class="small text-muted">Estimated commissions and cleaning</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted">Forecast margin</div>
+                                <div class="fs-3 fw-bold" t-out="money(fc.margin)" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted">Landing (realised + forecast)</div>
+                                <div class="fs-3 fw-bold" t-out="money(fc.landing_margin)" />
+                                <div class="small text-muted">Revenue <t t-out="money(fc.landing_sales)" /></div>
+                                <div class="small text-muted">Charges <t t-out="money(fc.landing_purchases)" /></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted">Average price of a night</div>
+                                <div class="fs-3 fw-bold" t-out="kpis.adr === null ? '-' : money(kpis.adr)" />
+                                <span class="badge" t-att-class="badgeClass(kpis.adr_growth)">
+                                    <t t-out="percent(kpis.adr_growth)" /> vs last year
+                                </span>
+                                <div class="small text-muted mt-1">
+                                    <t t-out="kpis.adr_nights" /> <span>nights sold, excl. tourist tax</span>
+                                </div>
+                                <div class="small text-muted">
+                                    <span>Forecast:</span> <t t-out="kpis.adr_forecast === null ? '-' : money(kpis.adr_forecast)" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="alert alert-info py-2">
                     Platform commissions are not deducted from the sales until they are recorded as expenses.
                 </div>
@@ -113,6 +169,36 @@
                                 <div class="o_pn_chart"><canvas t-ref="yoyChart" /></div>
                             </div>
                         </div>
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5>Average price of a night by channel</h5>
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Channel</th>
+                                    <th class="text-end">Nights</th>
+                                    <th class="text-end">Revenue</th>
+                                    <th class="text-end">Average price</th>
+                                    <th class="text-end">Fees per night</th>
+                                    <th class="text-end">Net per night</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.adr_channels" t-as="row" t-key="row_index">
+                                    <td>
+                                        <t t-out="row.channel" />
+                                        <span t-if="row.to_check" class="badge text-bg-warning ms-1">To check</span>
+                                    </td>
+                                    <td class="text-end" t-out="row.nights" />
+                                    <td class="text-end" t-out="money(row.revenue)" />
+                                    <td class="text-end" t-out="money(row.adr)" />
+                                    <td class="text-end" t-out="row.charges_per_night === null ? '-' : money(row.charges_per_night)" />
+                                    <td class="text-end" t-out="row.net_per_night === null ? '-' : money(row.net_per_night)" />
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
                 <div class="row g-3">

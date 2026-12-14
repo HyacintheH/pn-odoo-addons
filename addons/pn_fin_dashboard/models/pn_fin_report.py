@@ -24,6 +24,10 @@ class PnFinReport(models.Model):
         ],
         readonly=True,
     )
+    is_forecast = fields.Boolean(
+        readonly=True,
+        help="Draft invoice standing for a stay not yet paid.",
+    )
     currency_id = fields.Many2one("res.currency", readonly=True)
     amount = fields.Monetary(
         currency_field="currency_id",
@@ -52,6 +56,7 @@ class PnFinReport(models.Model):
                                     THEN 'tourist_tax' ELSE 'sale' END
                            ELSE 'purchase'
                        END AS kind,
+                       am.pn_forecast AS is_forecast,
                        cmp.currency_id AS currency_id,
                        CASE
                            WHEN am.move_type IN ('out_invoice', 'out_refund')
@@ -69,7 +74,8 @@ class PnFinReport(models.Model):
                       AND name = 'product_tourist_tax'
                       AND model = 'product.template'
                 ) tt ON TRUE
-                WHERE am.state = 'posted'
+                WHERE (am.state = 'posted'
+                       OR (am.state = 'draft' AND am.pn_forecast))
                   AND am.move_type IN
                       ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')
                   AND aml.display_type = 'product'

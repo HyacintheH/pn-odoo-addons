@@ -46,6 +46,7 @@ class PnFinDashboard(models.AbstractModel):
 
     def _period_domain(self, date_from, date_to):
         return self._company_domain() + [
+            ("is_forecast", "=", False),
             ("date", ">=", date_from),
             ("date", "<=", date_to),
         ]
@@ -71,6 +72,13 @@ class PnFinDashboard(models.AbstractModel):
         return [
             ("move_type", "in", types),
             ("state", "=", "posted"),
+            ("invoice_date", ">=", date_from),
+            ("invoice_date", "<=", date_to),
+        ] + self._company_domain()
+
+    def _forecast_domain(self, date_from, date_to):
+        return [
+            ("pn_forecast", "=", True),
             ("invoice_date", ">=", date_from),
             ("invoice_date", "<=", date_to),
         ] + self._company_domain()
@@ -146,31 +154,37 @@ class PnFinDashboard(models.AbstractModel):
         start = date_to.replace(day=1) - relativedelta(months=11)
         end = date_to + relativedelta(day=31)
         rows = self.env["pn.fin.report"]._read_group(
-            self._company_domain() + [("date", ">=", start), ("date", "<=", end)],
+            self._company_domain()
+            + [("is_forecast", "=", False), ("date", ">=", start), ("date", "<=", end)],
             ["date:month", "kind"],
             ["amount:sum"],
         )
+        forecast = self._forecast_by_month(start, end)
         by_month = {}
         for month, kind, amount in rows:
             by_month.setdefault(month, {"sale": 0.0, "purchase": 0.0})
             if kind in ("sale", "purchase"):
                 by_month[month][kind] = amount
-        result = []
-        for index in range(12):
-            month = start + relativedelta(months=index)
-            sales = by_month.get(month, {}).get("sale", 0.0)
-            purchases = by_month.get(month, {}).get("purchase", 0.0)
-            margin = sales - purchases
-            result.append(
-                {
-                    "month": month.strftime("%Y-%m"),
-                    "sales": sales,
-                    "purchases": purchases,
-                    "margin": margin,
-                    "rate": round(margin / sales * 100, 2) if sales else None,
-                }
-            )
-        return result
+        months = [start + relativedelta(months=index) for index in range(12)]
+        return [
+            self._month_row(month, by_month.get(month, {}), forecast.get(month, {}))
+            for month in months
+        ]
+
+    @staticmethod
+    def _month_row(month, realised, expected):
+        sales = realised.get("sale", 0.0)
+        purchases = realised.get("purchase", 0.0)
+        margin = sales - purchases
+        return {
+            "month": month.strftime("%Y-%m"),
+            "sales": sales,
+            "purchases": purchases,
+            "forecast_sales": expected.get("sales", 0.0),
+            "forecast_purchases": expected.get("purchases", 0.0),
+            "margin": margin,
+            "rate": round(margin / sales * 100, 2) if sales else None,
+        }
 
     def _yoy(self, date_to):
         year = date_to.year
@@ -178,6 +192,7 @@ class PnFinDashboard(models.AbstractModel):
             self._company_domain()
             + [
                 ("kind", "=", "sale"),
+                ("is_forecast", "=", False),
                 ("date", ">=", date(year - 1, 1, 1)),
                 ("date", "<=", date(year, 12, 31)),
             ],
@@ -190,6 +205,134 @@ class PnFinDashboard(models.AbstractModel):
             "current": [sales.get(date(year, m, 1), 0.0) for m in range(1, 13)],
             "previous": [sales.get(date(year - 1, m, 1), 0.0) for m in range(1, 13)],
         }
+
+    # Forecast
+
+    def _forecast_bookings(self, date_from, date_to):
+        """Bookings whose forecast invoice is dated in the period, with revenue."""
+        rows = self.env["pn.fin.report"]._read_group(
+            self._company_domain()
+            + [
+                ("is_forecast", "=", True),
+                ("kind", "=", "sale"),
+                ("date", ">=", date_from),
+                ("date", "<=", date_to),
+            ],
+            ["move_id"],
+            ["amount:sum"],
+        )
+        revenue = {move.id: amount for move, amount in rows}
+        bookings = (
+            self.env["pn.booking"].sudo().search([("invoice_id", "in", list(revenue))])
+        )
+        return [(booking, revenue[booking.invoice_id.id]) for booking in bookings]
+
+    def _forecast_charges(self, booking, revenue):
+        """Estimated commission, payment fee and cleaning of a forecast stay."""
+        channel = booking.channel_id
+        rate = channel.commission_rate + channel.payment_fee_rate
+        return revenue * rate / 100 + booking.cleaning_cost
+
+    def _forecast_by_month(self, date_from, date_to):
+        months = {}
+        for booking, revenue in self._forecast_bookings(date_from, date_to):
+            month = booking.invoice_id.invoice_date.replace(day=1)
+            entry = months.setdefault(month, {"sales": 0.0, "purchases": 0.0})
+            entry["sales"] += revenue
+            entry["purchases"] += self._forecast_charges(booking, revenue)
+        return months
+
+    def _forecast(self, date_from, date_to, realised_sales, realised_purchases):
+        sales = purchases = nights = 0.0
+        for booking, revenue in self._forecast_bookings(date_from, date_to):
+            sales += revenue
+            purchases += self._forecast_charges(booking, revenue)
+            nights += booking.nights
+        return {
+            "sales": sales,
+            "purchases": purchases,
+            "margin": sales - purchases,
+            "nights": nights,
+            "adr": sales / nights if nights else None,
+            "landing_sales": realised_sales + sales,
+            "landing_purchases": realised_purchases + purchases,
+            "landing_margin": realised_sales + sales - realised_purchases - purchases,
+        }
+
+    # Average price of a night
+
+    def _adr(self, date_from, date_to):
+        """Average price of a night, excluding the tourist tax, by channel.
+
+        Confirmed stays departing in the period, owner stays and stays
+        without amount left out.
+        """
+        owners = self.env.ref(
+            "pn_channel_ical.channel_owners", raise_if_not_found=False
+        )
+        domain = [
+            ("state", "=", "confirmed"),
+            ("date_to", ">=", date_from),
+            ("date_to", "<=", date_to),
+            ("amount_gross", ">", 0),
+        ]
+        if owners:
+            domain.append(("channel_id", "!=", owners.id))
+        channels = {}
+        for booking in self.env["pn.booking"].sudo().search(domain):
+            channel = booking.channel_id
+            entry = channels.setdefault(
+                channel.id,
+                {
+                    "channel": channel.name,
+                    "to_check": not channel.commission_rate and not channel.is_manual,
+                    "nights": 0,
+                    "revenue": 0.0,
+                    "known_nights": 0,
+                    "charges": 0.0,
+                    "net": 0.0,
+                },
+            )
+            entry["nights"] += booking.nights
+            entry["revenue"] += booking.amount_gross
+            if booking.amount_net:
+                entry["known_nights"] += booking.nights
+                entry["charges"] += booking.commission + booking.transaction_fee
+                entry["net"] += booking.amount_net
+        rows = []
+        for entry in channels.values():
+            nights = entry["nights"]
+            known = entry["known_nights"]
+            rows.append(
+                {
+                    "channel": entry["channel"],
+                    "to_check": entry["to_check"],
+                    "nights": nights,
+                    "revenue": entry["revenue"],
+                    "adr": entry["revenue"] / nights,
+                    "charges_per_night": entry["charges"] / known if known else None,
+                    "net_per_night": entry["net"] / known if known else None,
+                }
+            )
+        rows.sort(key=lambda row: -row["nights"])
+        nights = sum(row["nights"] for row in rows)
+        revenue = sum(row["revenue"] for row in rows)
+        return {
+            "value": revenue / nights if nights else None,
+            "nights": nights,
+            "channels": rows,
+        }
+
+    def _adr_kpis(self, date_from, date_to):
+        adr = self._adr(date_from, date_to)
+        before = self._adr(previous_year(date_from), previous_year(date_to))
+        kpis = {
+            "adr": adr["value"],
+            "adr_nights": adr["nights"],
+            "adr_previous": before["value"],
+            "adr_growth": growth(adr["value"] or 0.0, before["value"] or 0.0),
+        }
+        return kpis, adr["channels"]
 
     # Public API
 
@@ -214,6 +357,18 @@ class PnFinDashboard(models.AbstractModel):
                 self.env._("Last 12 months"),
                 month_start - relativedelta(months=11),
                 today,
+            ),
+            (
+                "full_year",
+                self.env._("Full year"),
+                date(today.year, 1, 1),
+                date(today.year, 12, 31),
+            ),
+            (
+                "next_6_months",
+                self.env._("Next 6 months"),
+                today + relativedelta(days=1),
+                today + relativedelta(months=6),
             ),
         ]
         return [
@@ -242,9 +397,10 @@ class PnFinDashboard(models.AbstractModel):
         sales = current["sale"]
         purchases = current["purchase"]
         margin = sales - purchases
-        company = self.env.company
+        forecast = self._forecast(date_from, date_to, sales, purchases)
+        adr_kpis, adr_channels = self._adr_kpis(date_from, date_to)
         return {
-            "currency": company.currency_id.name,
+            "currency": self.env.company.currency_id.name,
             "date_from": fields.Date.to_string(date_from),
             "date_to": fields.Date.to_string(date_to),
             "threshold": self._threshold(),
@@ -264,7 +420,11 @@ class PnFinDashboard(models.AbstractModel):
                 "overdue_customers": self._open_amount(SALE_TYPES, today),
                 "overdue_suppliers": self._open_amount(PURCHASE_TYPES, today),
                 "cash": self._cash(date_from, date_to),
+                "forecast": forecast,
+                "adr_forecast": forecast["adr"],
+                **adr_kpis,
             },
+            "adr_channels": adr_channels,
             "monthly": self._monthly(date_to),
             "yoy": self._yoy(date_to),
             "top_customers": self._top("sale", date_from, date_to, sales),
@@ -272,6 +432,7 @@ class PnFinDashboard(models.AbstractModel):
             "domains": {
                 "sales": self._move_domain(SALE_TYPES, date_from, date_to),
                 "purchases": self._move_domain(PURCHASE_TYPES, date_from, date_to),
+                "forecast": self._forecast_domain(date_from, date_to),
                 "receivable": self._open_domain(SALE_TYPES),
                 "payable": self._open_domain(PURCHASE_TYPES),
                 "overdue": self._open_domain(SALE_TYPES + PURCHASE_TYPES, today),

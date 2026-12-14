@@ -145,7 +145,16 @@ class TestFinDashboard(TransactionCase):
     def test_presets(self):
         keys = [preset["key"] for preset in self.service.period_presets()]
         self.assertEqual(
-            keys, ["this_month", "last_month", "this_quarter", "ytd", "last_12_months"]
+            keys,
+            [
+                "this_month",
+                "last_month",
+                "this_quarter",
+                "ytd",
+                "last_12_months",
+                "full_year",
+                "next_6_months",
+            ],
         )
 
     def test_access_is_restricted(self):
@@ -157,3 +166,122 @@ class TestFinDashboard(TransactionCase):
         self.assertTrue(self.env.ref("pn_fin_dashboard.menu_pn_fin_dashboard"))
         action = self.env.ref("pn_fin_dashboard.pn_fin_dashboard_action")
         self.assertEqual(action.tag, "pn_fin_dashboard")
+
+
+@tagged("post_install", "-at_install")
+class TestForecastAndAverage(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.service = cls.env["pn.fin.dashboard"]
+        cls.env.ref("pn_base.product_night").list_price = 100
+        cls.direct = cls.env.ref("pn_booking.channel_direct")
+        cls.airbnb = cls.env.ref("pn_channel_ical.channel_airbnb")
+        cls.platform = cls.env["res.partner"].create({"name": "Test Platform"})
+        cls.guest = cls.env["res.partner"].create({"name": "Test Guest"})
+        cls.airbnb.write(
+            {
+                "partner_id": cls.platform.id,
+                "commission_rate": 10.0,
+                "payment_fee_rate": 0.0,
+                "tourist_tax_by_platform": True,
+            }
+        )
+
+    def _booking(self, channel, start, end, **vals):
+        return self.env["pn.booking"].create(
+            {
+                "channel_id": channel.id,
+                "partner_id": self.guest.id,
+                "date_from": start,
+                "date_to": end,
+                "state": "confirmed",
+                "cleaning_hours": 0,
+                **vals,
+            }
+        )
+
+    def _data(self, date_from="2098-06-01", date_to="2098-06-30"):
+        return self.service.get_dashboard_data(date_from, date_to)
+
+    def test_forecast_is_separated_from_the_realised_figures(self):
+        self._booking(self.airbnb, date(2098, 6, 10), date(2098, 6, 12))
+        data = self._data()
+        kpis = data["kpis"]
+        self.assertEqual(kpis["sales"], 0)
+        self.assertEqual(kpis["forecast"]["sales"], 200)
+        # 10 % commission, no cleaning.
+        self.assertEqual(kpis["forecast"]["purchases"], 20)
+        self.assertEqual(kpis["forecast"]["margin"], 180)
+        self.assertEqual(kpis["forecast"]["landing_sales"], 200)
+        self.assertEqual(kpis["forecast"]["adr"], 100)
+        self.assertEqual(data["top_customers"], [])
+        month = data["monthly"][-1]
+        self.assertEqual(month["month"], "2098-06")
+        self.assertEqual(month["sales"], 0)
+        self.assertEqual(month["forecast_sales"], 200)
+        self.assertEqual(month["forecast_purchases"], 20)
+
+    def test_posting_moves_the_forecast_to_the_realised_figures(self):
+        booking = self._booking(
+            self.airbnb, date(2098, 6, 10), date(2098, 6, 12), amount_gross=240
+        )
+        booking.invoice_id.action_post()
+        kpis = self._data()["kpis"]
+        self.assertEqual(kpis["sales"], 240)
+        self.assertEqual(kpis["forecast"]["sales"], 0)
+        self.assertEqual(kpis["forecast"]["landing_sales"], 240)
+
+    def test_average_night_price_by_channel(self):
+        self._booking(
+            self.airbnb,
+            date(2098, 6, 1),
+            date(2098, 6, 4),
+            amount_gross=300,
+            amount_net=240,
+            commission=40,
+            transaction_fee=20,
+        )
+        self._booking(
+            self.direct, date(2098, 6, 10), date(2098, 6, 11), amount_gross=140
+        )
+        # Not counted: no amount, cancelled, other period.
+        self._booking(self.airbnb, date(2098, 6, 20), date(2098, 6, 22))
+        self._booking(
+            self.airbnb,
+            date(2098, 6, 24),
+            date(2098, 6, 26),
+            amount_gross=999,
+            state="cancelled",
+        )
+        self._booking(self.airbnb, date(2098, 8, 1), date(2098, 8, 3), amount_gross=999)
+        data = self._data()
+        self.assertEqual(data["kpis"]["adr_nights"], 4)
+        self.assertEqual(data["kpis"]["adr"], 110)
+        rows = {row["channel"]: row for row in data["adr_channels"]}
+        airbnb = rows[self.airbnb.name]
+        self.assertEqual((airbnb["nights"], airbnb["adr"]), (3, 100))
+        self.assertEqual(airbnb["charges_per_night"], 20)
+        self.assertEqual(airbnb["net_per_night"], 80)
+        self.assertFalse(airbnb["to_check"])
+        direct = rows[self.direct.name]
+        self.assertEqual(direct["adr"], 140)
+        self.assertIsNone(direct["net_per_night"])
+
+    def test_no_stay_gives_no_average(self):
+        data = self._data("2090-06-01", "2090-06-30")
+        self.assertIsNone(data["kpis"]["adr"])
+        self.assertIsNone(data["kpis"]["adr_growth"])
+        self.assertEqual(data["adr_channels"], [])
+        self.assertIsNone(data["kpis"]["forecast"]["adr"])
+
+    def test_channel_without_rates_is_flagged(self):
+        booking = self._booking(
+            self.env.ref("pn_channel_ical.channel_booking"),
+            date(2098, 6, 1),
+            date(2098, 6, 2),
+            amount_gross=100,
+        )
+        self.assertTrue(booking)
+        rows = self._data()["adr_channels"]
+        self.assertTrue(rows[0]["to_check"])

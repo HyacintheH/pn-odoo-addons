@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pn_channel_view_form_accounting" model="ir.ui.view">
+        <field name="name">pn.channel.form.accounting</field>
+        <field name="model">pn.channel</field>
+        <field name="inherit_id" ref="pn_channel_ical.pn_channel_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Accounting and forecast">
+                    <group>
+                        <field name="partner_id" />
+                        <field name="tourist_tax_by_platform" />
+                    </group>
+                    <group>
+                        <field name="commission_rate" />
+                        <field name="payment_fee_rate" />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
