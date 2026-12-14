@@ -76,6 +76,19 @@ class PnFinDashboard(models.AbstractModel):
             ("invoice_date", "<=", date_to),
         ] + self._company_domain()
 
+    @staticmethod
+    def _rate_change(now, before):
+        """Change of the profitability between two periods, in points."""
+        rates = [
+            (totals["sale"] - totals["purchase"]) / totals["sale"] * 100
+            if totals["sale"]
+            else None
+            for totals in (now, before)
+        ]
+        if None in rates:
+            return None
+        return round(rates[0] - rates[1], 2)
+
     def _forecast_domain(self, date_from, date_to):
         return [
             ("pn_forecast", "=", True),
@@ -415,6 +428,7 @@ class PnFinDashboard(models.AbstractModel):
                 "sales_previous": before["sale"],
                 "purchases_previous": before["purchase"],
                 "sales_growth_month": growth(month_now["sale"], month_before["sale"]),
+                "rate_change_month": self._rate_change(month_now, month_before),
                 "receivable": self._open_amount(SALE_TYPES),
                 "payable": self._open_amount(PURCHASE_TYPES),
                 "overdue_customers": self._open_amount(SALE_TYPES, today),

@@ -216,18 +216,6 @@ msgstr "Vous n'avez pas le droit de voir le tableau de bord financier."
 #. module: pn_fin_dashboard
 #. odoo-javascript
 #: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
-msgid "Net revenue (excl. tax)"
-msgstr "Chiffre d'affaires net HT"
-
-#. module: pn_fin_dashboard
-#. odoo-javascript
-#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
-msgid "Net purchases (excl. tax)"
-msgstr "Achats nets HT"
-
-#. module: pn_fin_dashboard
-#. odoo-javascript
-#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
 msgid "Sales minus purchases"
 msgstr "Ventes moins achats"
 
@@ -546,3 +534,9 @@ msgstr "À vérifier"
 #: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
 msgid "Forecast invoices"
 msgstr "Factures prévisionnelles"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "pts vs last month"
+msgstr "pts vs mois précédent"

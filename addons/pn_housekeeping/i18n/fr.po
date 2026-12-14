@@ -1,0 +1,62 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* pn_housekeeping
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pn_housekeeping
+#: model:ir.actions.act_window,name:pn_housekeeping.pn_housekeeping_month_action
+#: model:ir.ui.menu,name:pn_housekeeping.menu_pn_housekeeping_month
+msgid "Housekeeping months"
+msgstr "Mois de ménage"
+
+#. module: pn_housekeeping
+#: model:ir.actions.report,name:pn_housekeeping.pn_housekeeping_report_action
+msgid "Housekeeping summary"
+msgstr "Récapitulatif du ménage"
+
+#. module: pn_housekeeping
+#: model_terms:ir.ui.view,arch_db:pn_housekeeping.pn_housekeeping_month_view_form
+msgid "Create the vendor bill"
+msgstr "Créer la facture fournisseur"
+
+#. module: pn_housekeeping
+#: model_terms:ir.ui.view,arch_db:pn_housekeeping.pn_housekeeping_month_view_form
+msgid "Open the vendor bill"
+msgstr "Ouvrir la facture fournisseur"
+
+#. module: pn_housekeeping
+#: model_terms:ir.ui.view,arch_db:pn_housekeeping.pn_housekeeping_month_view_form
+msgid "Print the summary"
+msgstr "Imprimer le récapitulatif"
+
+#. module: pn_housekeeping
+#. odoo-python
+#: code:addons/pn_housekeeping/models/pn_housekeeping_month.py:0
+msgid "Cleaning %(month)s"
+msgstr "Ménage %(month)s"
+
+#. module: pn_housekeeping
+#. odoo-python
+#: code:addons/pn_housekeeping/models/pn_housekeeping_month.py:0
+msgid "There are no hours to bill this month."
+msgstr "Il n'y a pas d'heures à facturer ce mois-ci."
+
+#. module: pn_housekeeping
+#. odoo-python
+#: code:addons/pn_housekeeping/models/pn_housekeeping_month.py:0
+msgid "This month is already billed."
+msgstr "Ce mois est déjà facturé."
+
+#. module: pn_housekeeping
+#. odoo-python
+#: code:addons/pn_housekeeping/models/pn_housekeeping_month.py:0
+msgid "Select the partner to bill in the housekeeping settings."
+msgstr "Choisissez le partenaire à facturer dans les paramètres du ménage."
