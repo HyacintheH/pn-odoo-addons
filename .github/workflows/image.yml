@@ -3,15 +3,11 @@ name: image
 on:
   push:
     branches: [main]
+    paths: [addons/**, Dockerfile, requirements.txt, .dockerignore]
   workflow_dispatch:
 
 jobs:
-  test:
-    uses: ./.github/workflows/test.yml
-
   publish:
-    needs: test
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: read

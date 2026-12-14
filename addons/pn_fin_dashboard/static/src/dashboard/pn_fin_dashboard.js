@@ -82,6 +82,13 @@ export class PnFinDashboard extends Component {
         return `${sign}${value.toFixed(1)} %`;
     }
 
+    points(value) {
+        if (value === null || value === undefined) {
+            return "-";
+        }
+        return `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
+    }
+
     rate(value) {
         return value === null || value === undefined ? "-" : `${value.toFixed(1)} %`;
     }

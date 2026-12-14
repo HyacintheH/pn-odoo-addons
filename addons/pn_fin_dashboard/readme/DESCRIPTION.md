@@ -1,6 +1,6 @@
 Pilotage financier : tableau de bord et analyse des factures comptabilisées.
 
-- Chiffre d'affaires net HT, achats nets HT, marge brute et taux de rentabilité
+- Chiffre d'affaires net, achats nets, marge brute et taux de rentabilité
   (avoirs déduits, devise de la société).
 - Croissance du CA : année N contre N-1 à dates équivalentes, et mois M contre M-1.
 - Restes à encaisser et à payer, factures en retard, encaissements et décaissements.

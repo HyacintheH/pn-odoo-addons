@@ -92,6 +92,21 @@ class TestFinDashboard(TransactionCase):
         self.assertIsNone(kpis["rate"])
         self.assertIsNone(kpis["sales_growth"])
 
+    def test_rate_change_between_months(self):
+        # March 2098 has a rate, February has no sales: nothing to compare.
+        self.assertIsNone(self._data()["kpis"]["rate_change_month"])
+        self.assertEqual(
+            self.service._rate_change(
+                {"sale": 100.0, "purchase": 20.0}, {"sale": 100.0, "purchase": 30.0}
+            ),
+            10.0,
+        )
+        self.assertIsNone(
+            self.service._rate_change(
+                {"sale": 0.0, "purchase": 0.0}, {"sale": 100.0, "purchase": 30.0}
+            )
+        )
+
     def test_growth_helpers(self):
         self.assertIsNone(growth(10, 0))
         self.assertEqual(growth(150, 100), 50)

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pn_housekeeping_month_user,pn.housekeeping.month user,model_pn_housekeeping_month,base.group_user,1,1,1,0
+access_pn_housekeeping_month_system,pn.housekeeping.month system,model_pn_housekeeping_month,base.group_system,1,1,1,1

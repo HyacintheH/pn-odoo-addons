@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.housekeeping</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Housekeeping" name="pn_housekeeping" groups="base.group_system">
+                    <block title="Housekeeping">
+                        <setting string="Housekeeper" help="Hours are recorded after each confirmed stay.">
+                            <field name="pn_housekeeping_employee_id" />
+                        </setting>
+                        <setting string="Vendor bill" help="Partner and hourly rate of the monthly bill.">
+                            <field name="pn_housekeeping_partner_id" />
+                            <field name="pn_housekeeping_hourly_rate" />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

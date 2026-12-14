@@ -19,7 +19,7 @@
                     <div class="col-12 col-md-4 col-xl-2">
                         <div class="card h-100 o_pn_clickable" t-on-click="() => this.openMoves('Sales invoices', 'sales')">
                             <div class="card-body">
-                                <div class="text-muted">Net revenue (excl. tax)</div>
+                                <div class="text-muted">Revenue</div>
                                 <div class="fs-3 fw-bold" t-out="money(kpis.sales)" />
                                 <span class="badge" t-att-class="badgeClass(kpis.sales_growth)">
                                     <t t-out="percent(kpis.sales_growth)" /> vs last year
@@ -33,7 +33,7 @@
                     <div class="col-12 col-md-4 col-xl-2">
                         <div class="card h-100 o_pn_clickable" t-on-click="() => this.openMoves('Vendor bills', 'purchases')">
                             <div class="card-body">
-                                <div class="text-muted">Net purchases (excl. tax)</div>
+                                <div class="text-muted">Purchases</div>
                                 <div class="fs-3 fw-bold" t-out="money(kpis.purchases)" />
                                 <span class="badge text-bg-secondary">
                                     <t t-out="percent(kpis.purchases_growth)" /> vs last year
@@ -55,8 +55,8 @@
                             <div class="card-body">
                                 <div class="text-muted">Profitability</div>
                                 <div class="fs-3 fw-bold" t-out="rate(kpis.rate)" />
-                                <span class="badge" t-att-class="badgeClass(kpis.sales_growth_month)">
-                                    <t t-out="percent(kpis.sales_growth_month)" /> vs last month
+                                <span class="badge" t-att-class="badgeClass(kpis.rate_change_month)">
+                                    <t t-out="points(kpis.rate_change_month)" /> pts vs last month
                                 </span>
                             </div>
                         </div>
