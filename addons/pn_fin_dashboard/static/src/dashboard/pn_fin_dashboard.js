@@ -96,7 +96,7 @@ export class PnFinDashboard extends Component {
     openMoves(name, key) {
         this.action.doAction({
             type: "ir.actions.act_window",
-            name,
+            name: _t(name),
             res_model: "account.move",
             views: [
                 [false, "list"],
@@ -144,6 +144,15 @@ export class PnFinDashboard extends Component {
                             data: data.monthly.map((m) => m.sales),
                             backgroundColor: "#2e7d6b",
                             yAxisID: "y",
+                            stack: "sales",
+                        },
+                        {
+                            type: "bar",
+                            label: _t("Forecast sales"),
+                            data: data.monthly.map((m) => m.forecast_sales),
+                            backgroundColor: "rgba(46, 125, 107, 0.35)",
+                            yAxisID: "y",
+                            stack: "sales",
                         },
                         {
                             type: "bar",
@@ -151,6 +160,15 @@ export class PnFinDashboard extends Component {
                             data: data.monthly.map((m) => m.purchases),
                             backgroundColor: "#d98e3f",
                             yAxisID: "y",
+                            stack: "purchases",
+                        },
+                        {
+                            type: "bar",
+                            label: _t("Forecast charges"),
+                            data: data.monthly.map((m) => m.forecast_purchases),
+                            backgroundColor: "rgba(217, 142, 63, 0.35)",
+                            yAxisID: "y",
+                            stack: "purchases",
                         },
                         {
                             type: "line",
@@ -167,7 +185,7 @@ export class PnFinDashboard extends Component {
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        y: { position: "left" },
+                        y: { position: "left", stacked: true },
                         y1: { position: "right", display: useRate, grid: { drawOnChartArea: false } },
                     },
                 },

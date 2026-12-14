@@ -8,6 +8,17 @@
                 <field name="partner_id" />
                 <field name="move_id" />
                 <field name="account_id" />
+                <filter
+                    name="realised"
+                    string="Realised"
+                    domain="[('is_forecast', '=', False)]"
+                />
+                <filter
+                    name="forecast"
+                    string="Forecast"
+                    domain="[('is_forecast', '=', True)]"
+                />
+                <separator />
                 <filter name="sales" string="Sales" domain="[('kind', '=', 'sale')]" />
                 <filter
                     name="purchases"
@@ -96,6 +107,6 @@
         <field name="res_model">pn.fin.report</field>
         <field name="view_mode">pivot,graph,list</field>
         <field name="search_view_id" ref="pn_fin_report_view_search" />
-        <field name="context">{'search_default_group_month': 1}</field>
+        <field name="context">{'search_default_realised': 1, 'search_default_group_month': 1}</field>
     </record>
 </odoo>
