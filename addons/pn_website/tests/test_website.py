@@ -74,3 +74,22 @@ class TestWebsite(HttpCase):
     def test_default_footer_and_signin_are_hidden(self):
         body = self.url_open("/").text
         self.assertNotIn("Powered by", body)
+
+    def test_content_sections_are_present(self):
+        home = self.url_open("/").text
+        self.assertIn("Our services", home)
+        about = self.url_open("/a-propos").text
+        self.assertIn("pn-equipment", about)
+        self.assertIn("pn-review", about)
+        faq = self.url_open("/faq").text
+        self.assertIn("What are your rates?", faq)
+        self.assertIn("Where to find us", self.url_open("/contactus").text)
+
+    def test_social_links_only_when_set(self):
+        website = self.env.ref("website.default_website")
+        website.write({"social_facebook": False, "social_instagram": False})
+        body = self.url_open("/").text
+        self.assertNotIn("https://facebook.example/test", body)
+        website.write({"social_facebook": "https://facebook.example/test"})
+        body = self.url_open("/").text
+        self.assertIn("https://facebook.example/test", body)
