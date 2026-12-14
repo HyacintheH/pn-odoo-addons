@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pn_fin_dashboard_action" model="ir.actions.client">
+        <field name="name">Financial dashboard</field>
+        <field name="tag">pn_fin_dashboard</field>
+    </record>
+    <menuitem
+        id="menu_pn_fin_root"
+        name="Financial management"
+        groups="account.group_account_readonly,base.group_system"
+        sequence="60"
+    />
+    <menuitem
+        id="menu_pn_fin_dashboard"
+        name="Dashboard"
+        parent="menu_pn_fin_root"
+        action="pn_fin_dashboard_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_pn_fin_report"
+        name="Analysis"
+        parent="menu_pn_fin_root"
+        action="pn_fin_report_action"
+        sequence="20"
+    />
+</odoo>
