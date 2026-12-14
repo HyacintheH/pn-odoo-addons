@@ -73,3 +73,24 @@
     height: 12rem;
     object-fit: cover;
 }
+.pn-equipment {
+    columns: 3 14rem;
+    column-gap: 2rem;
+    list-style: none;
+    padding-left: 0;
+}
+.pn-equipment li::before {
+    content: "\2713";
+    color: #b5651d;
+    margin-right: 0.5rem;
+}
+.pn-review {
+    border-left: 3px solid #b5651d;
+    padding-left: 1rem;
+    font-style: italic;
+}
+.pn-review footer {
+    font-style: normal;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}

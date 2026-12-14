@@ -28,22 +28,27 @@
                 </section>
                 <section class="pt48 pb32">
                     <div class="container">
+                        <h2 class="pn-section-title">Our services</h2>
                         <div class="row">
                             <div class="col-6 col-md-3 pn-feature">
+                                <i class="fa fa-wifi" role="img" aria-hidden="true" />
+                                <h5>Fibre internet</h5>
+                                <p>High-speed fibre Wi-Fi to stay connected.</p>
+                            </div>
+                            <div class="col-6 col-md-3 pn-feature">
                                 <i class="fa fa-bed" role="img" aria-hidden="true" />
-                                <p>Three bedrooms</p>
+                                <h5>Quality comfort</h5>
+                                <p>Enjoy a peaceful night in comfortable, fully furnished bedrooms.</p>
                             </div>
                             <div class="col-6 col-md-3 pn-feature">
                                 <i class="fa fa-cutlery" role="img" aria-hidden="true" />
-                                <p>Fitted kitchen</p>
+                                <h5>Fitted kitchen</h5>
+                                <p>The kitchen is fully equipped: hob, fan oven, dishwasher...</p>
                             </div>
                             <div class="col-6 col-md-3 pn-feature">
                                 <i class="fa fa-tree" role="img" aria-hidden="true" />
-                                <p>Garden</p>
-                            </div>
-                            <div class="col-6 col-md-3 pn-feature">
-                                <i class="fa fa-wifi" role="img" aria-hidden="true" />
-                                <p>Fibre internet</p>
+                                <h5>Garage and garden</h5>
+                                <p>The garden is a haven of peace in the town centre. The garage stores bikes and motorbikes.</p>
                             </div>
                         </div>
                     </div>
@@ -73,6 +78,24 @@
                         </div>
                     </div>
                 </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 pb16">
+                                <h2 class="pn-section-title">Our bedrooms</h2>
+                                <p>Three bedrooms, up to six guests and a baby cot. Each bedroom has wardrobes, cupboards and bedside tables, and its own touches: bookshelves, board games...</p>
+                            </div>
+                            <div class="col-lg-6 pb16">
+                                <div class="pn-feature text-start">
+                                    <h5>A warm welcome</h5>
+                                    <p>Enjoy a friendly atmosphere and personal service.</p>
+                                    <h5>Ideal location</h5>
+                                    <p>Close to the main sights and everyday shops of the town centre.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
                 <section class="pt48 pb48 o_cc o_cc2">
                     <div class="container">
                         <div class="row align-items-center">
@@ -96,6 +119,18 @@
                         <p>
                             <a class="btn btn-primary btn-lg" href="/reserver">See availability</a>
                         </p>
+                        <p>Or book through your favourite platform:</p>
+                        <p>
+                            <a class="btn btn-outline-light" href="http://airbnb.fr/h/maisonjoly" rel="noopener">Airbnb</a>
+                            <a class="btn btn-outline-light" href="https://www.booking.com/hotel/fr/maison-chaleureuse-avec-jardin-sees.fr.html" rel="noopener">Booking.com</a>
+                            <a class="btn btn-outline-light" href="https://www.abritel.fr/location-vacances/p2498093" rel="noopener">Abritel</a>
+                        </p>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h2 class="pn-section-title">Personal advice</h2>
+                        <p>We are happy to recommend the best places to visit, restaurants to try and activities not to miss during your stay.</p>
                     </div>
                 </section>
                 <script type="application/ld+json">
@@ -127,6 +162,67 @@
                         </div>
                     </div>
                 </section>
+                <section class="pt48 pb48 o_cc o_cc2">
+                    <div class="container">
+                        <h2 class="pn-section-title">House equipment</h2>
+                        <p>Cleaning, bed linen and towels are included.</p>
+                        <ul class="pn-equipment">
+                            <li>Fibre internet access</li>
+                            <li>Television</li>
+                            <li>Games console</li>
+                            <li>DVD / Blu-ray player</li>
+                            <li>Board games</li>
+                            <li>Bluetooth speaker</li>
+                            <li>Coffee maker</li>
+                            <li>Dishwasher</li>
+                            <li>Washing machine</li>
+                            <li>Garage for motorbikes and bikes</li>
+                            <li>Garden table and chairs</li>
+                            <li>Garden loungers</li>
+                            <li>Baby cot</li>
+                            <li>Desks</li>
+                            <li>Bed linen</li>
+                            <li>Towels</li>
+                            <li>Soap</li>
+                            <li>Vacuum cleaner</li>
+                        </ul>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h2 class="pn-section-title">Customer reviews</h2>
+                        <p>Extracts from reviews published on our listings. Choose your favourite platform and enjoy a stay in the Normandie-Maine natural park.</p>
+                        <div class="row">
+                            <div class="col-md-6 pb16">
+                                <blockquote class="pn-review">
+                                    <p>Le logement est bien tenu, bonne literie, cuisine bien équipée et nous avons profité du jardin qui est absolument charmant. Le logement est situé dans le centre-ville de Sées qui est très mignon avec quelques commerces. Très bon séjour. À recommander.</p>
+                                    <footer>Airbnb, May 2025</footer>
+                                </blockquote>
+                            </div>
+                            <div class="col-md-6 pb16">
+                                <blockquote class="pn-review">
+                                    <p>Charmante et confortable maison au cœur de Sées, parfaite pour visiter à pied la ville ancienne ou comme point de départ pour les nombreuses activités de cette région de Normandie. Beaucoup de suggestions d'endroits à visiter dans le livret d'accueil.</p>
+                                    <footer>Airbnb, July 2025</footer>
+                                </blockquote>
+                            </div>
+                            <div class="col-md-6 pb16">
+                                <blockquote class="pn-review">
+                                    <p>Nous avons passé un excellent séjour dans cette jolie maison idéalement située dans Sées. Les chambres sont spacieuses et confortables, la maison impeccable et bien équipée.</p>
+                                    <footer>Airbnb, May 2025</footer>
+                                </blockquote>
+                            </div>
+                            <div class="col-md-6 pb16">
+                                <blockquote class="pn-review">
+                                    <p>Séjour agréable. Emplacement, aménagement et propreté.</p>
+                                    <footer>Booking.com, June 2026</footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                        <p>
+                            <a class="btn btn-primary" href="/reserver">Book your stay</a>
+                        </p>
+                    </div>
+                </section>
             </div>
         </t>
     </template>
@@ -139,32 +235,75 @@
                         <h1>Activities</h1>
                     </div>
                 </section>
-                <section class="pt48 pb48">
+                <section class="pt48 pb32">
                     <div class="container">
+                        <h2 class="pn-section-title">To see in Sées</h2>
                         <div class="row">
                             <div class="col-md-4 pb16">
                                 <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/street.jpg" alt="An old street of Sées" loading="lazy" />
+                                    <img class="card-img-top" src="/pn_website/static/src/img/cathedral.jpg" alt="The cathedral of Sées seen from the park" loading="lazy" />
                                     <div class="card-body">
-                                        <p>In Sées, start with the Gothic cathedral and the basilica, then walk to the abbey church and the town parks.</p>
+                                        <h5>Notre-Dame Cathedral</h5>
+                                        <p>The majestic Gothic cathedral is the historic heart of the town. Built between the 12th and 13th centuries, it impresses with its height, its two slender spires and its stunning stained glass. Do not miss the monumental organ and the choir windows. A guided tour is often offered.</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-4 pb16">
+                            <div class="col-md-8 pb16">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5>Basilica of the Immaculate Conception</h5>
+                                        <p>The neo-Gothic basilica, a few steps from the centre, is another religious jewel of Sées, known for its slender architecture and peaceful atmosphere.</p>
+                                        <h5>Departmental museum of religious art</h5>
+                                        <p>This small museum, in the former grand seminary, shows an exceptional collection of sacred art: reliquaries, old manuscripts, liturgical ornaments.</p>
+                                        <h5>Saint-Martin Abbey Church</h5>
+                                        <p>A former Benedictine monastery, now partly in ruins, bears witness to the religious importance of Sées in the Middle Ages. The place is full of serenity.</p>
+                                        <h5>Episcopal Palace</h5>
+                                        <p>Next to the cathedral, this majestic building once housed the bishops of Sées. It is now a diocesan centre and exhibition space, and its gardens can be visited.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 pb16">
+                                <div class="card pn-card h-100">
+                                    <img class="card-img-top" src="/pn_website/static/src/img/street.jpg" alt="An old street of Sées" loading="lazy" />
+                                    <div class="card-body">
+                                        <h5>Medieval streets</h5>
+                                        <p>Stroll along the cobbled lanes to admire the half-timbered houses and old façades. Do not miss the rue de la République and its shops, and the market square.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 pb16">
                                 <div class="card pn-card h-100">
                                     <img class="card-img-top" src="/pn_website/static/src/img/forest.jpg" alt="The forest" loading="lazy" />
                                     <div class="card-body">
-                                        <p>Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away.</p>
+                                        <h5>Parks and gardens</h5>
+                                        <p>The Argentré park, the Pré Humide park, which shows the importance of wetlands and has play areas for children, and the arboretum are perfect for a walk or a break in the middle of the town.</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-4 pb16">
-                                <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/haras.jpg" alt="The Haras national du Pin" loading="lazy" />
-                                    <div class="card-body">
-                                        <p>Horse lovers should not miss the Haras national du Pin, the 'Versailles of the horse'.</p>
-                                    </div>
-                                </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="pt32 pb48 o_cc o_cc2">
+                    <div class="container">
+                        <h2 class="pn-section-title">Further afield</h2>
+                        <div class="row">
+                            <div class="col-md-6 col-lg-3 pb16">
+                                <h5>Normandie-Maine Regional Natural Park</h5>
+                                <p>Sées lies at the gates of this preserved territory spread over four departments: dense forests such as the Écouves forest, hills and hedged farmland, rivers and ponds. Walks and cycling on marked trails, wildlife watching, picturesque villages and rural heritage.</p>
+                            </div>
+                            <div class="col-md-6 col-lg-3 pb16">
+                                <h5>RustiK Park</h5>
+                                <p>A medieval-fantasy immersion park at Chailloué, near Sées, opened in 2021 on nearly 40 hectares of forest. Visitors in costume take part in interactive quests suited to all ages.</p>
+                            </div>
+                            <div class="col-md-6 col-lg-3 pb16">
+                                <img class="pn-photo mb-2" src="/pn_website/static/src/img/haras.jpg" alt="The Haras national du Pin" loading="lazy" />
+                                <h5>Haras national du Pin</h5>
+                                <p>About 30 km from Sées, founded in 1715 on the orders of Louis XIV, the oldest and most prestigious national stud of France is nicknamed the 'Versailles of the horse' for its classical architecture.</p>
+                            </div>
+                            <div class="col-md-6 col-lg-3 pb16">
+                                <img class="pn-photo mb-2" src="/pn_website/static/src/img/suisse-normande.jpg" alt="The Suisse Normande" loading="lazy" />
+                                <h5>Suisse Normande</h5>
+                                <p>A picturesque region of hills, gorges and deep valleys around the Roche d'Oëtre, part of the regional park. Hiking, kayaking on the Rouvre, climbing, the Rouvre gorges and the village of Clécy.</p>
                             </div>
                         </div>
                     </div>
@@ -181,9 +320,11 @@
                         <h1>Artist residency</h1>
                     </div>
                 </section>
-                <section class="pt48 pb48">
+                <section class="pt48 pb32">
                     <div class="container">
+                        <h2 class="pn-section-title">Plug and play</h2>
                         <p>The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project.</p>
+                        <p>Concentrate on the music, the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session.</p>
                         <div class="row pn-gallery pt16 pb16">
                             <div class="col-md-4 pb16">
                                 <img src="/pn_website/static/src/img/studio-2.jpg" alt="The studio desk" loading="lazy" />
@@ -195,6 +336,45 @@
                                 <img src="/pn_website/static/src/img/studio-corner.jpg" alt="The studio lounge corner" loading="lazy" />
                             </div>
                         </div>
+                    </div>
+                </section>
+                <section class="pt32 pb48 o_cc o_cc2">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-6 pb16">
+                                <h3>The workspace</h3>
+                                <p>The studio has a control room and an isolated recording booth.</p>
+                                <h3>Equipment on site</h3>
+                                <ul>
+                                    <li>Yamaha HS7 monitoring speakers</li>
+                                    <li>Recording booth</li>
+                                    <li>Large desk</li>
+                                    <li>Headphone amplifier</li>
+                                    <li>XLR cables</li>
+                                    <li>Computer screen</li>
+                                    <li>Power strips and extension leads</li>
+                                    <li>Guitar stool</li>
+                                    <li>Chairs and armchairs</li>
+                                    <li>Music stand</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 pb16">
+                                <h3>To slip into your suitcase</h3>
+                                <ul>
+                                    <li>Your computer with your usual DAW</li>
+                                    <li>Your sound card or audio interface</li>
+                                    <li>Your microphones and headphones</li>
+                                    <li>Your instruments (there is room for a drum kit)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <h2 class="pn-section-title">Inspiration needs rest</h2>
+                        <p>Between two vocal takes or a long mixing session, enjoy the comfort of the whole house: a fully equipped kitchen, a lounge to debrief your demos, comfortable bedrooms and a large garden. It is the ideal place for a band, a producer and singer duo, or a solo creative retreat.</p>
+                        <p>Ready to block your studio dates? Contact us to discuss your music project and plan your visit.</p>
                         <p>
                             <a class="btn btn-primary" href="/contactus">Contact us to prepare your residency</a>
                         </p>
@@ -212,6 +392,14 @@
                         <h1>Frequently asked questions</h1>
                         <h3>How many people can the house sleep?</h3>
                         <p>Six guests and a baby, in three bedrooms.</p>
+                        <h3>What are your rates?</h3>
+                        <p>Our rates depend on the season and the length of your stay. The booking page shows the price of your dates. Cleaning, bed linen and towels are included.</p>
+                        <h3>What equipment is in the bedrooms?</h3>
+                        <p>All bedrooms have quality bedding, wardrobes, cupboards and bedside tables.</p>
+                        <h3>Can we bring our pet?</h3>
+                        <p>Unfortunately pets are not accepted.</p>
+                        <h3>What is provided?</h3>
+                        <p>Bed linen, towels and soap are provided. See the full list on the About page.</p>
                         <h3>How do I book and pay?</h3>
                         <p>Choose your dates on the booking page and pay a 30% deposit by card. The balance is due before your arrival.</p>
                         <h3>Do you accept holiday vouchers?</h3>
@@ -414,6 +602,16 @@
                             <div class="col-lg-6 pt16 pb16">
                                 <h5>Pause Normande</h5>
                                 <p>Furnished tourist accommodation facing the cathedral of Sées.</p>
+                                <p t-if="res_company.city">
+                                    <i class="fa fa-map-marker" role="img" aria-hidden="true" /> <span t-out="res_company.city" />
+                                </p>
+                                <p t-if="res_company.email">
+                                    <i class="fa fa-envelope" role="img" aria-hidden="true" /> <a t-attf-href="mailto:#{res_company.email}" t-out="res_company.email" />
+                                </p>
+                                <p>
+                                    <a t-if="website.social_facebook" t-att-href="website.social_facebook" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook-square fa-2x" role="img" aria-hidden="true" /></a>
+                                    <a t-if="website.social_instagram" t-att-href="website.social_instagram" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram fa-2x" role="img" aria-hidden="true" /></a>
+                                </p>
                             </div>
                             <div class="col-lg-6 pt16 pb16">
                                 <ul class="list-unstyled">
@@ -438,6 +636,25 @@
                     </div>
                 </section>
             </div>
+        </xpath>
+    </template>
+    <!-- Contact: access and holiday vouchers added to the standard page -->
+    <template id="contactus_extra" inherit_id="website.contactus" name="Contact details">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <section class="pt32 pb48 o_cc o_cc2">
+                <div class="container">
+                    <h2 class="pn-section-title">Did you know?</h2>
+                    <p>To make your getaways even smoother, Pause Normande accepts chèques-vacances (ANCV). We look forward to welcoming you!</p>
+                    <h2 class="pn-section-title">Where to find us</h2>
+                    <p>Sées sits at the crossroads of two major motorways: the A28 between Rouen and Le Mans, and the A88 from Falaise.</p>
+                    <ul>
+                        <li>Rouen: 1 h 15</li>
+                        <li>Caen: 1 h</li>
+                        <li>Le Mans: 45 min</li>
+                        <li>Paris: 2 h 15 (via the A28 and the A11)</li>
+                    </ul>
+                </div>
+            </section>
         </xpath>
     </template>
     <!-- Page records -->
