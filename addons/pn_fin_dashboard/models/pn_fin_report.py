@@ -16,7 +16,8 @@ class PnFinReport(models.Model):
     account_type = fields.Char(readonly=True)
     product_id = fields.Many2one("product.product", readonly=True)
     kind = fields.Selection(
-        [
+        string="Type",
+        selection=[
             ("sale", "Sales"),
             ("tourist_tax", "Tourist tax"),
             ("purchase", "Purchases"),
