@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<templates xml:space="preserve">
+    <t t-name="pn_fin_dashboard.Dashboard">
+        <div class="o_pn_fin_dashboard p-3 overflow-auto h-100">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <t t-foreach="state.presets" t-as="preset" t-key="preset.key">
+                    <button
+                        class="btn"
+                        t-att-class="state.preset === preset.key ? 'btn-primary' : 'btn-outline-secondary'"
+                        t-on-click="() => this.selectPreset(preset.key)"
+                    ><t t-out="preset.label" /></button>
+                </t>
+                <input type="date" class="form-control w-auto" t-model="state.date_from" t-on-change="onCustomDate" />
+                <input type="date" class="form-control w-auto" t-model="state.date_to" t-on-change="onCustomDate" />
+            </div>
+            <t t-if="state.data">
+                <t t-set="kpis" t-value="state.data.kpis" />
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100 o_pn_clickable" t-on-click="() => this.openMoves('Sales invoices', 'sales')">
+                            <div class="card-body">
+                                <div class="text-muted">Net revenue (excl. tax)</div>
+                                <div class="fs-3 fw-bold" t-out="money(kpis.sales)" />
+                                <span class="badge" t-att-class="badgeClass(kpis.sales_growth)">
+                                    <t t-out="percent(kpis.sales_growth)" /> vs last year
+                                </span>
+                                <div class="small text-muted mt-1">
+                                    Tourist tax collected: <t t-out="money(kpis.tourist_tax)" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100 o_pn_clickable" t-on-click="() => this.openMoves('Vendor bills', 'purchases')">
+                            <div class="card-body">
+                                <div class="text-muted">Net purchases (excl. tax)</div>
+                                <div class="fs-3 fw-bold" t-out="money(kpis.purchases)" />
+                                <span class="badge text-bg-secondary">
+                                    <t t-out="percent(kpis.purchases_growth)" /> vs last year
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted">Gross margin</div>
+                                <div class="fs-3 fw-bold" t-out="money(kpis.margin)" />
+                                <div class="small text-muted">Sales minus purchases</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted">Profitability</div>
+                                <div class="fs-3 fw-bold" t-out="rate(kpis.rate)" />
+                                <span class="badge" t-att-class="badgeClass(kpis.sales_growth_month)">
+                                    <t t-out="percent(kpis.sales_growth_month)" /> vs last month
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted">To collect / to pay</div>
+                                <div class="o_pn_clickable" t-on-click="() => this.openMoves('Customer invoices to collect', 'receivable')">
+                                    <span class="fw-bold" t-out="money(kpis.receivable.amount)" /> to collect
+                                </div>
+                                <div class="o_pn_clickable" t-on-click="() => this.openMoves('Vendor bills to pay', 'payable')">
+                                    <span class="fw-bold" t-out="money(kpis.payable.amount)" /> to pay
+                                </div>
+                                <div class="o_pn_clickable small text-danger" t-on-click="() => this.openMoves('Overdue invoices', 'overdue')">
+                                    Overdue: <t t-out="kpis.overdue_customers.count" /> customer(s),
+                                    <t t-out="kpis.overdue_suppliers.count" /> supplier(s)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-2">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted">Cash in / cash out</div>
+                                <div><span class="fw-bold" t-out="money(kpis.cash.inbound)" /> received</div>
+                                <div><span class="fw-bold" t-out="money(kpis.cash.outbound)" /> paid</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-info py-2">
+                    Platform commissions are not deducted from the sales until they are recorded as expenses.
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-xl-7">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <h5 class="mb-0">Last 12 months</h5>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn" t-att-class="state.mode === 'margin' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setMode('margin')">Margin</button>
+                                        <button class="btn" t-att-class="state.mode === 'rate' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setMode('rate')">Rate</button>
+                                    </div>
+                                </div>
+                                <div class="o_pn_chart"><canvas t-ref="monthlyChart" /></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-xl-5">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Revenue: this year vs last year</h5>
+                                <div class="o_pn_chart"><canvas t-ref="yoyChart" /></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12 col-xl-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Top customers</h5>
+                                <table class="table table-sm align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th class="text-end">Revenue</th>
+                                            <th class="text-end">Invoices</th>
+                                            <th style="width: 30%">Share</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="state.data.top_customers" t-as="row" t-key="row_index">
+                                            <td class="o_pn_clickable" t-on-click="() => this.openPartner(row.partner_id)" t-out="row.name" />
+                                            <td class="text-end" t-out="money(row.amount)" />
+                                            <td class="text-end" t-out="row.count" />
+                                            <td>
+                                                <div class="progress" style="height: 18px">
+                                                    <div class="progress-bar" t-att-class="row.alert ? 'bg-danger' : 'bg-success'" t-att-style="'width: ' + Math.min(100, Math.max(0, row.share)) + '%'">
+                                                        <t t-out="row.share.toFixed(1)" /> %
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-xl-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Top suppliers</h5>
+                                <table class="table table-sm align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Supplier</th>
+                                            <th class="text-end">Purchases</th>
+                                            <th class="text-end">Invoices</th>
+                                            <th style="width: 30%">Share</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="state.data.top_suppliers" t-as="row" t-key="row_index">
+                                            <td class="o_pn_clickable" t-on-click="() => this.openPartner(row.partner_id)" t-out="row.name" />
+                                            <td class="text-end" t-out="money(row.amount)" />
+                                            <td class="text-end" t-out="row.count" />
+                                            <td>
+                                                <div class="progress" style="height: 18px">
+                                                    <div class="progress-bar" t-att-class="row.alert ? 'bg-danger' : 'bg-success'" t-att-style="'width: ' + Math.min(100, Math.max(0, row.share)) + '%'">
+                                                        <t t-out="row.share.toFixed(1)" /> %
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

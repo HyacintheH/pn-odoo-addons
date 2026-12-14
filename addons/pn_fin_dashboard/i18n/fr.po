@@ -1,0 +1,354 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* pn_fin_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Financial analysis"
+msgstr "Analyse financière"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Financial dashboard"
+msgstr "Pilotage financier"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Financial management"
+msgstr "Gestion financière"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Analysis"
+msgstr "Analyse"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Sales"
+msgstr "Ventes"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Purchases"
+msgstr "Achats"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Tourist tax"
+msgstr "Taxe de séjour"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Partner"
+msgstr "Partenaire"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Month"
+msgstr "Mois"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Quarter"
+msgstr "Trimestre"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Account"
+msgstr "Compte"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Account category"
+msgstr "Catégorie de compte"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Type"
+msgstr "Type"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Dependency alert"
+msgstr "Alerte de dépendance"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Dependency alert threshold (%)"
+msgstr "Seuil d'alerte de dépendance (%)"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Share of the total above which a customer or a supplier is flagged."
+msgstr "Part du total au-dessus de laquelle un client ou un fournisseur est signalé."
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "You are not allowed to see the financial dashboard."
+msgstr "Vous n'avez pas le droit de voir le tableau de bord financier."
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "This month"
+msgstr "Ce mois-ci"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Last month"
+msgstr "Mois dernier"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "This quarter"
+msgstr "Ce trimestre"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "This year"
+msgstr "Cette année"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Last 12 months"
+msgstr "12 derniers mois"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Net revenue (excl. tax)"
+msgstr "Chiffre d'affaires net HT"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Net purchases (excl. tax)"
+msgstr "Achats nets HT"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Gross margin"
+msgstr "Marge brute"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Sales minus purchases"
+msgstr "Ventes moins achats"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Profitability"
+msgstr "Rentabilité"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Profitability (%)"
+msgstr "Rentabilité (%)"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Tourist tax collected:"
+msgstr "Taxe de séjour collectée :"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "To collect / to pay"
+msgstr "À encaisser / à payer"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Cash in / cash out"
+msgstr "Encaissements / décaissements"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "to collect"
+msgstr "à encaisser"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "to pay"
+msgstr "à payer"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "received"
+msgstr "encaissés"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "paid"
+msgstr "décaissés"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Platform commissions are not deducted from the sales until they are recorded as expenses."
+msgstr "Les commissions des plateformes ne sont pas déduites des ventes tant qu'elles ne sont pas saisies en charges."
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Margin"
+msgstr "Marge"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Rate"
+msgstr "Taux"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Revenue: this year vs last year"
+msgstr "Chiffre d'affaires : cette année et l'année précédente"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Top customers"
+msgstr "Principaux clients"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Top suppliers"
+msgstr "Principaux fournisseurs"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Customer"
+msgstr "Client"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Supplier"
+msgstr "Fournisseur"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Revenue"
+msgstr "Chiffre d'affaires"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Invoices"
+msgstr "Factures"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Share"
+msgstr "Part"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Sales invoices"
+msgstr "Factures clients"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Vendor bills"
+msgstr "Factures fournisseurs"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Customer invoices to collect"
+msgstr "Factures clients à encaisser"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Vendor bills to pay"
+msgstr "Factures fournisseurs à payer"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Overdue invoices"
+msgstr "Factures en retard"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "vs last year"
+msgstr "vs année précédente"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "vs last month"
+msgstr "vs mois précédent"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "Overdue:"
+msgstr "En retard :"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "customer(s),"
+msgstr "client(s),"
+
+#. module: pn_fin_dashboard
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
+msgid "supplier(s)"
+msgstr "fournisseur(s)"
