@@ -515,7 +515,7 @@
                                     <span id="pn_msg_nights">The minimum stay is two nights.</span>
                                     <span id="pn_msg_guests">The house sleeps six guests at most, with at least one adult.</span>
                                     <span id="pn_msg_unavailable">These dates are not available.</span>
-                                    <span id="pn_msg_price">{nights} nights at {night_price} EUR + {cleaning} EUR cleaning + {tourist_tax} EUR tourist tax = {total} EUR. Deposit today: {deposit} EUR.</span>
+                                    <span id="pn_msg_price">{nights} nights at {night_price} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR.</span>
                                 </div>
                                 <div class="col-12">
                                     <div id="pn_quote" class="alert alert-info" aria-live="polite">Choose your dates to see the price.</div>

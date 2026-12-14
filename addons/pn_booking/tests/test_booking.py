@@ -16,7 +16,6 @@ class TestBooking(TransactionCase):
             {"name": "Test Guest", "email": "guest@example.test"}
         )
         cls.env.ref("pn_base.product_night").list_price = 100
-        cls.env.ref("pn_base.product_cleaning_fee").list_price = 50
         cls.env.ref("pn_base.product_tourist_tax").list_price = 1.5
 
     def _event(self, channel, date_from, date_to, **vals):
@@ -136,11 +135,12 @@ class TestBooking(TransactionCase):
             for line in order.order_line
         }
         self.assertEqual(quantities[self.env.ref("pn_base.product_night")], 3)
-        self.assertEqual(quantities[self.env.ref("pn_base.product_cleaning_fee")], 1)
+        self.assertNotIn(self.env.ref("pn_base.product_cleaning_fee"), quantities)
+        self.assertIn("Cleaning included", order.note)
         self.assertEqual(quantities[self.env.ref("pn_base.product_tourist_tax")], 6)
-        # 3 nights at the negotiated price, the cleaning fee, 6 taxed nights.
-        self.assertEqual(order.amount_total, 150 + 50 + 9)
-        self.assertEqual(booking.amount_gross, 200)
+        # 3 nights at the negotiated price and 6 taxed nights, no cleaning line.
+        self.assertEqual(order.amount_total, 150 + 9)
+        self.assertEqual(booking.amount_gross, 150)
         self.assertEqual(booking.tourist_tax, 9)
 
     def test_children_are_not_taxed(self):

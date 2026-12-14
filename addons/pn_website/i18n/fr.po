@@ -412,8 +412,8 @@ msgstr "Ces dates ne sont pas disponibles."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
-msgid "{nights} nights at {night_price} EUR + {cleaning} EUR cleaning + {tourist_tax} EUR tourist tax = {total} EUR. Deposit today: {deposit} EUR."
-msgstr "{nights} nuits à {night_price} € + {cleaning} € de ménage + {tourist_tax} € de taxe de séjour = {total} €. Acompte à régler aujourd'hui : {deposit} €."
+msgid "{nights} nights at {night_price} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
+msgstr "{nights} nuits à {night_price} € + {tourist_tax} € de taxe de séjour = {total} €. Ménage, draps et serviettes compris. Acompte à régler aujourd'hui : {deposit} €."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking

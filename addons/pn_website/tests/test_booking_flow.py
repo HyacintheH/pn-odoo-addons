@@ -13,7 +13,6 @@ class TestBookingFlow(HttpCase):
         params = cls.env["ir.config_parameter"].sudo()
         params.set_param("pn_website.booking_open", "1")
         cls.env.ref("pn_base.product_night").list_price = 100
-        cls.env.ref("pn_base.product_cleaning_fee").list_price = 50
         cls.env.ref("pn_base.product_tourist_tax").list_price = 1.5
         cls.today = fields.Date.today()
         cls.airbnb = cls.env.ref("pn_channel_ical.channel_airbnb")
@@ -71,9 +70,10 @@ class TestBookingFlow(HttpCase):
 
     def test_quote_price(self):
         quote = self._quote(self._day(60), self._day(63), adults=2)
-        # 3 nights at 100, the cleaning fee, 6 taxed nights at 1.5.
-        self.assertEqual(quote["total"], 359)
-        self.assertEqual(quote["deposit"], 107.7)
+        # 3 nights at 100 and 6 taxed nights at 1.5, cleaning is included.
+        self.assertEqual(quote["total"], 309)
+        self.assertEqual(quote["deposit"], 92.7)
+        self.assertNotIn("cleaning", quote)
         self.assertEqual(quote["tourist_tax"], 9)
 
     def test_children_are_not_taxed(self):

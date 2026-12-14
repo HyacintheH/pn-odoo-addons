@@ -236,7 +236,6 @@ class PnBooking(models.Model):
         if self.sale_order_id:
             raise UserError(self.env._("This booking already has a quote."))
         night = self.env.ref("pn_base.product_night").product_variant_id
-        cleaning = self.env.ref("pn_base.product_cleaning_fee").product_variant_id
         tax = self.env.ref("pn_base.product_tourist_tax").product_variant_id
         lines = [
             Command.create(
@@ -246,7 +245,6 @@ class PnBooking(models.Model):
                     "price_unit": self.price_night,
                 }
             ),
-            Command.create({"product_id": cleaning.id, "product_uom_qty": 1}),
         ]
         taxed_persons = self.adults * self.nights
         if taxed_persons:
@@ -257,6 +255,7 @@ class PnBooking(models.Model):
             {
                 "partner_id": self.partner_id.id,
                 "origin": self.name,
+                "note": self.env._("Cleaning included, bed linen and towels provided."),
                 "require_payment": True,
                 "prepayment_percent": DEPOSIT_PERCENT,
                 "order_line": lines,
@@ -265,7 +264,7 @@ class PnBooking(models.Model):
         self.write(
             {
                 "sale_order_id": order.id,
-                "amount_gross": self.nights * self.price_night + cleaning.lst_price,
+                "amount_gross": self.nights * self.price_night,
                 "tourist_tax": taxed_persons * tax.lst_price,
             }
         )
