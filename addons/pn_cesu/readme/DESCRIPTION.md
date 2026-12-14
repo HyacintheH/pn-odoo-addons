@@ -1,9 +1,0 @@
-Heures de ménage de la concierge et facture mensuelle CESU.
-
-- Chaque séjour confirmé crée une présence (`hr.attendance`) le jour du départ :
-  6 h en standard, 2 h après un séjour propriétaire, 0 h si le même voyageur
-  enchaîne un autre séjour.
-- Le mois CESU totalise les heures, calcule le montant (heures × taux) et crée
-  la facture fournisseur en brouillon. Un récapitulatif PDF aide à déclarer sur
-  cesu.urssaf.fr.
-- Le voyageur ne paie jamais le ménage : il est compris dans le prix.
