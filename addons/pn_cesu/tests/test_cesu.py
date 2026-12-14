@@ -1,5 +1,6 @@
 from datetime import date
 
+import psycopg2
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -81,7 +82,7 @@ class TestCesu(TransactionCase):
     def test_month_is_unique(self):
         vals = {"employee_id": self.employee.id, "month": date(2098, 7, 1)}
         self.env["pn.cesu.month"].create(vals)
-        with self.assertRaises(Exception), self.cr.savepoint():
+        with self.assertRaises(psycopg2.IntegrityError), self.cr.savepoint():
             self.env["pn.cesu.month"].create(vals)
 
     def test_report_renders(self):

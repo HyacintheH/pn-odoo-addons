@@ -255,9 +255,7 @@ class PnBooking(models.Model):
             {
                 "partner_id": self.partner_id.id,
                 "origin": self.name,
-                "note": self.env._(
-                    "Cleaning included, bed linen and towels provided."
-                ),
+                "note": self.env._("Cleaning included, bed linen and towels provided."),
                 "require_payment": True,
                 "prepayment_percent": DEPOSIT_PERCENT,
                 "order_line": lines,

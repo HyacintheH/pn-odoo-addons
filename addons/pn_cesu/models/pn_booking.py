@@ -15,7 +15,9 @@ class PnBooking(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        owners = self.env.ref("pn_channel_ical.channel_owners", raise_if_not_found=False)
+        owners = self.env.ref(
+            "pn_channel_ical.channel_owners", raise_if_not_found=False
+        )
         for vals in vals_list:
             if (
                 owners
@@ -29,11 +31,16 @@ class PnBooking(models.Model):
 
     def write(self, vals):
         result = super().write(vals)
-        if {"state", "date_from", "date_to", "cleaning_hours", "partner_id"} & set(vals):
+        if {"state", "date_from", "date_to", "cleaning_hours", "partner_id"} & set(
+            vals
+        ):
             self._cesu_sync()
             # The previous stay of the same guest may now be contiguous.
             self.search(
-                [("date_to", "in", self.mapped("date_from")), ("id", "not in", self.ids)]
+                [
+                    ("date_to", "in", self.mapped("date_from")),
+                    ("id", "not in", self.ids),
+                ]
             )._cesu_sync()
         return result
 

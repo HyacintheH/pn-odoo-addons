@@ -15,5 +15,4 @@
         "views/res_config_settings_views.xml",
         "views/menu.xml",
     ],
-    "installable": True,
 }

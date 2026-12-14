@@ -1,7 +1,6 @@
 from datetime import datetime, time
 
 from dateutil.relativedelta import relativedelta
-
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 
@@ -94,7 +93,7 @@ class PnCesuMonth(models.Model):
                 raise UserError(
                     self.env._("Select the partner to bill in the CESU settings.")
                 )
-            start, end = record._period()
+            end = record._period()[1]
             record.move_id = self.env["account.move"].create(
                 {
                     "move_type": "in_invoice",
@@ -134,7 +133,9 @@ class PnCesuMonth(models.Model):
         if not employee:
             return
         month = fields.Date.context_today(self).replace(day=1) - relativedelta(months=1)
-        if self.search_count([("employee_id", "=", employee.id), ("month", "=", month)]):
+        if self.search_count(
+            [("employee_id", "=", employee.id), ("month", "=", month)]
+        ):
             return
         record = self.create({"employee_id": employee.id, "month": month})
         if record.total_hours <= 0:

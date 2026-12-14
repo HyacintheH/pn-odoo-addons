@@ -1,3 +1,1 @@
-from . import pn_booking
-from . import pn_cesu_month
-from . import res_config_settings
+from . import pn_booking, pn_cesu_month, res_config_settings
