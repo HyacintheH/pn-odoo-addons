@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pn_cesu_month_view_list" model="ir.ui.view">
+        <field name="name">pn.cesu.month.list</field>
+        <field name="model">pn.cesu.month</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="month" />
+                <field name="employee_id" />
+                <field name="total_hours" sum="Total" />
+                <field name="amount" sum="Total" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+    <record id="pn_cesu_month_view_form" model="ir.ui.view">
+        <field name="name">pn.cesu.month.form</field>
+        <field name="model">pn.cesu.month</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_create_bill"
+                        type="object"
+                        string="Create the vendor bill"
+                        class="btn-primary"
+                        invisible="state == 'billed'"
+                    />
+                    <button
+                        name="action_open_bill"
+                        type="object"
+                        string="Open the vendor bill"
+                        invisible="state == 'draft'"
+                    />
+                    <button
+                        name="%(pn_cesu_report_action)d"
+                        type="action"
+                        string="Print the summary"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" />
+                            <field name="month" />
+                        </group>
+                        <group>
+                            <field name="total_hours" />
+                            <field name="hourly_rate" />
+                            <field name="amount" />
+                            <field name="currency_id" invisible="1" />
+                        </group>
+                    </group>
+                    <field name="attendance_ids">
+                        <list>
+                            <field name="check_in" />
+                            <field name="check_out" />
+                            <field name="worked_hours" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="pn_cesu_month_action" model="ir.actions.act_window">
+        <field name="name">CESU months</field>
+        <field name="res_model">pn.cesu.month</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

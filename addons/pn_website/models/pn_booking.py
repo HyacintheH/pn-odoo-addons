@@ -22,16 +22,14 @@ class PnBooking(models.Model):
         booking = self.sudo()
         nights = (date_to - date_from).days
         night_price = booking._default_price_night()
-        cleaning = booking.env.ref("pn_base.product_cleaning_fee").product_variant_id
         tax = booking.env.ref("pn_base.product_tourist_tax").product_variant_id
         lodging = nights * night_price
         tourist_tax = adults * nights * tax.lst_price
-        total = lodging + cleaning.lst_price + tourist_tax
+        total = lodging + tourist_tax
         return {
             "nights": nights,
             "night_price": night_price,
             "lodging": lodging,
-            "cleaning": cleaning.lst_price,
             "tourist_tax": tourist_tax,
             "total": total,
             "deposit": round(total * DEPOSIT_PERCENT, 2),
