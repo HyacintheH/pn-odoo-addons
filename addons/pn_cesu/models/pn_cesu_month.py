@@ -20,11 +20,11 @@ class PnCesuMonth(models.Model):
     attendance_ids = fields.Many2many(
         "hr.attendance", compute="_compute_attendance_ids", string="Interventions"
     )
-    total_hours = fields.Float(compute="_compute_totals", store=True)
+    total_hours = fields.Float(compute="_compute_totals")
     hourly_rate = fields.Float(
         default=lambda self: self.env["pn.booking"]._cleaning_rate()
     )
-    amount = fields.Monetary(compute="_compute_totals", store=True)
+    amount = fields.Monetary(compute="_compute_totals")
     move_id = fields.Many2one("account.move", string="Vendor bill", copy=False)
     state = fields.Selection(
         [("draft", "To bill"), ("billed", "Billed")],

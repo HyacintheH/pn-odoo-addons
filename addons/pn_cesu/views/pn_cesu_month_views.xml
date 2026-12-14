@@ -7,8 +7,8 @@
             <list>
                 <field name="month" />
                 <field name="employee_id" />
-                <field name="total_hours" sum="Total" />
-                <field name="amount" sum="Total" />
+                <field name="total_hours" />
+                <field name="amount" />
                 <field name="state" widget="badge" />
             </list>
         </field>
