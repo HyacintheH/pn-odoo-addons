@@ -25,7 +25,6 @@ class PnBooking(models.Model):
     )
     invoice_id = fields.Many2one(
         "account.move",
-        string="Invoice",
         copy=False,
         ondelete="set null",
         domain="[('move_type', '=', 'out_invoice')]",
@@ -94,7 +93,9 @@ class PnBooking(models.Model):
     def _forecast_wanted(self):
         """True when a stay brings revenue that no real invoice covers yet."""
         self.ensure_one()
-        owners = self.env.ref("pn_channel_ical.channel_owners", raise_if_not_found=False)
+        owners = self.env.ref(
+            "pn_channel_ical.channel_owners", raise_if_not_found=False
+        )
         if self.state not in FORECAST_STATES or self.channel_id == owners:
             return False
         order = self.sale_order_id
@@ -185,7 +186,11 @@ class PnBooking(models.Model):
     def forecast_refresh(self):
         """Bring every forecast invoice up to date (daily, or on demand)."""
         bookings = self.sudo().search(
-            ["|", ("state", "in", FORECAST_STATES), ("invoice_id.pn_forecast", "=", True)]
+            [
+                "|",
+                ("state", "in", FORECAST_STATES),
+                ("invoice_id.pn_forecast", "=", True),
+            ]
         )
         bookings._forecast_sync()
         return len(bookings)

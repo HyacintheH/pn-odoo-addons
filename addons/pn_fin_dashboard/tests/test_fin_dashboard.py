@@ -254,9 +254,7 @@ class TestForecastAndAverage(TransactionCase):
             amount_gross=999,
             state="cancelled",
         )
-        self._booking(
-            self.airbnb, date(2098, 8, 1), date(2098, 8, 3), amount_gross=999
-        )
+        self._booking(self.airbnb, date(2098, 8, 1), date(2098, 8, 3), amount_gross=999)
         data = self._data()
         self.assertEqual(data["kpis"]["adr_nights"], 4)
         self.assertEqual(data["kpis"]["adr"], 110)

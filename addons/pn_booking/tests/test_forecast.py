@@ -25,7 +25,9 @@ class TestForecast(TransactionCase):
         cls.env.ref("pn_base.product_night").list_price = 100
         cls.env.ref("pn_base.product_tourist_tax").list_price = 1.5
 
-    def _booking(self, channel=None, start=date(2098, 5, 10), end=date(2098, 5, 12), **vals):
+    def _booking(
+        self, channel=None, start=date(2098, 5, 10), end=date(2098, 5, 12), **vals
+    ):
         channel = channel or self.direct
         return self.env["pn.booking"].create(
             {
@@ -42,8 +44,16 @@ class TestForecast(TransactionCase):
         lines = invoice.invoice_line_ids
         tax = self.env.ref("pn_base.product_tourist_tax").product_variant_id
         return (
-            sum(lines.filtered(lambda line: line.product_id != tax).mapped("price_subtotal")),
-            sum(lines.filtered(lambda line: line.product_id == tax).mapped("price_subtotal")),
+            sum(
+                lines.filtered(lambda line: line.product_id != tax).mapped(
+                    "price_subtotal"
+                )
+            ),
+            sum(
+                lines.filtered(lambda line: line.product_id == tax).mapped(
+                    "price_subtotal"
+                )
+            ),
         )
 
     def test_confirmed_booking_gets_a_forecast_invoice(self):
@@ -145,7 +155,10 @@ class TestForecast(TransactionCase):
                 ],
             }
         )
-        path = pathlib.Path(__file__).parents[1] / "migrations/19.0.1.2.0/post-migration.py"
+        path = (
+            pathlib.Path(__file__).parents[1]
+            / "migrations/19.0.1.2.0/post-migration.py"
+        )
         spec = importlib.util.spec_from_file_location("pn_booking_migration", path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
