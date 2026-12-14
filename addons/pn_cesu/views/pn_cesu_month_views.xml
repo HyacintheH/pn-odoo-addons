@@ -56,7 +56,7 @@
                         <list>
                             <field name="check_in" />
                             <field name="check_out" />
-                            <field name="worked_hours" />
+                            <field name="pn_hours" />
                         </list>
                     </field>
                 </sheet>

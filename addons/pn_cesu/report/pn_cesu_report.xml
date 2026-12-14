@@ -26,7 +26,7 @@
                             <tbody>
                                 <tr t-foreach="o.attendance_ids" t-as="a">
                                     <td><span t-out="a.check_in" t-options="{'widget': 'date'}" /></td>
-                                    <td class="text-end"><span t-out="a.worked_hours" t-options="{'widget': 'float_time'}" /></td>
+                                    <td class="text-end"><span t-out="a.pn_hours" t-options="{'widget': 'float_time'}" /></td>
                                 </tr>
                             </tbody>
                         </table>

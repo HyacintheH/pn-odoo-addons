@@ -57,10 +57,10 @@ class PnCesuMonth(models.Model):
                 order="check_in",
             )
 
-    @api.depends("attendance_ids.worked_hours", "hourly_rate")
+    @api.depends("attendance_ids.pn_hours", "hourly_rate")
     def _compute_totals(self):
         for record in self:
-            hours = sum(record.attendance_ids.mapped("worked_hours"))
+            hours = sum(record.attendance_ids.mapped("pn_hours"))
             record.total_hours = round(hours, 2)
             record.amount = record.total_hours * record.hourly_rate
 

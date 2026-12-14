@@ -35,7 +35,7 @@ class TestCesu(TransactionCase):
     def test_confirmed_stay_creates_attendance(self):
         booking = self._booking(date(2098, 3, 1), date(2098, 3, 4))
         self.assertEqual(booking.attendance_id.employee_id, self.employee)
-        self.assertEqual(booking.attendance_id.worked_hours, 6)
+        self.assertEqual(booking.attendance_id.pn_hours, 6)
         self.assertEqual(booking.attendance_id.check_in.date(), date(2098, 3, 4))
 
     def test_cancelled_stay_removes_attendance(self):
@@ -46,14 +46,14 @@ class TestCesu(TransactionCase):
     def test_hours_change_updates_attendance(self):
         booking = self._booking(date(2098, 3, 20), date(2098, 3, 22))
         booking.cleaning_hours = 4
-        self.assertEqual(booking.attendance_id.worked_hours, 4)
+        self.assertEqual(booking.attendance_id.pn_hours, 4)
 
     def test_owner_stay_is_two_hours(self):
         booking = self._booking(
             date(2098, 4, 1), date(2098, 4, 3), channel_id=self.owners.id
         )
         self.assertEqual(booking.cleaning_hours, 2)
-        self.assertEqual(booking.attendance_id.worked_hours, 2)
+        self.assertEqual(booking.attendance_id.pn_hours, 2)
 
     def test_contiguous_stay_of_the_same_guest_is_not_cleaned(self):
         first = self._booking(date(2098, 5, 1), date(2098, 5, 3))

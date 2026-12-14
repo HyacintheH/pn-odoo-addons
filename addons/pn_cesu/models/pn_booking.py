@@ -27,6 +27,13 @@ class PnBooking(models.Model):
                 vals["cleaning_hours"] = OWNER_STAY_HOURS
         bookings = super().create(vals_list)
         bookings._cesu_sync()
+        # The previous stay of the same guest may now be contiguous.
+        self.search(
+            [
+                ("date_to", "in", bookings.mapped("date_from")),
+                ("id", "not in", bookings.ids),
+            ]
+        )._cesu_sync()
         return bookings
 
     def write(self, vals):
