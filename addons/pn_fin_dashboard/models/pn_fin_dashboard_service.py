@@ -1,7 +1,6 @@
 from datetime import date
 
 from dateutil.relativedelta import relativedelta
-
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
@@ -185,7 +184,7 @@ class PnFinDashboard(models.AbstractModel):
             ["date:month"],
             ["amount:sum"],
         )
-        sales = {month: amount for month, amount in rows}
+        sales = dict(rows)
         return {
             "year": year,
             "current": [sales.get(date(year, m, 1), 0.0) for m in range(1, 13)],

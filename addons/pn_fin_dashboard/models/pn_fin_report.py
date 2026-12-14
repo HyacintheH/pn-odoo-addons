@@ -10,11 +10,11 @@ class PnFinReport(models.Model):
     date = fields.Date(readonly=True)
     move_id = fields.Many2one("account.move", string="Invoice", readonly=True)
     move_type = fields.Char(readonly=True)
-    partner_id = fields.Many2one("res.partner", string="Partner", readonly=True)
+    partner_id = fields.Many2one("res.partner", readonly=True)
     company_id = fields.Many2one("res.company", readonly=True)
-    account_id = fields.Many2one("account.account", string="Account", readonly=True)
+    account_id = fields.Many2one("account.account", readonly=True)
     account_type = fields.Char(readonly=True)
-    product_id = fields.Many2one("product.product", string="Product", readonly=True)
+    product_id = fields.Many2one("product.product", readonly=True)
     kind = fields.Selection(
         [
             ("sale", "Sales"),
@@ -73,5 +73,5 @@ class PnFinReport(models.Model):
                       ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')
                   AND aml.display_type = 'product'
             )
-            """  # noqa: S608
+            """
         )

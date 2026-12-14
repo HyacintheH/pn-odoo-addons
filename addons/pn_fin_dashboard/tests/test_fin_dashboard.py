@@ -36,15 +36,18 @@ class TestFinDashboard(TransactionCase):
         cls._move("in_refund", cls.s1, date(2098, 3, 25), [(cls.service_product, 10)])
         cls._move("out_invoice", cls.c1, date(2097, 3, 10), [(cls.night, 100)])
         # A draft invoice must be ignored.
-        cls._move("out_invoice", cls.c1, date(2098, 3, 15), [(cls.night, 999)], post=False)
+        cls._move(
+            "out_invoice", cls.c1, date(2098, 3, 15), [(cls.night, 999)], post=False
+        )
 
     @classmethod
-    def _move(cls, move_type, partner, day, lines, post=True):
+    def _move(cls, move_type, partner, day, lines, **options):
         move = cls.env["account.move"].create(
             {
                 "move_type": move_type,
                 "partner_id": partner.id,
                 "invoice_date": day,
+                "invoice_date_due": options.get("due", day),
                 "invoice_line_ids": [
                     (
                         0,
@@ -60,7 +63,7 @@ class TestFinDashboard(TransactionCase):
                 ],
             }
         )
-        if post:
+        if options.get("post", True):
             move.action_post()
         return move
 
@@ -84,7 +87,7 @@ class TestFinDashboard(TransactionCase):
         self.assertEqual(kpis["sales_growth"], 250)
 
     def test_no_revenue_gives_no_rate_and_no_growth(self):
-        kpis = self._data("2099-03-01", "2099-03-31")["kpis"]
+        kpis = self._data("2090-03-01", "2090-03-31")["kpis"]
         self.assertEqual(kpis["sales"], 0)
         self.assertIsNone(kpis["rate"])
         self.assertIsNone(kpis["sales_growth"])

@@ -1,1 +1,1 @@
-from . import pn_fin_report, pn_fin_dashboard_service, res_config_settings
+from . import pn_fin_dashboard_service, pn_fin_report, res_config_settings
