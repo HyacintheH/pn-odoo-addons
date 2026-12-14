@@ -39,24 +39,24 @@ msgstr "Imprimer le récapitulatif"
 
 #. module: pn_cesu
 #. odoo-python
-#: code:addons/pn_cesu/models/pn_cesu_month.py
+#: code:addons/pn_cesu/models/pn_cesu_month.py:0
 msgid "Cleaning %(month)s"
 msgstr "Ménage %(month)s"
 
 #. module: pn_cesu
 #. odoo-python
-#: code:addons/pn_cesu/models/pn_cesu_month.py
+#: code:addons/pn_cesu/models/pn_cesu_month.py:0
 msgid "There are no hours to bill this month."
 msgstr "Il n'y a pas d'heures à facturer ce mois-ci."
 
 #. module: pn_cesu
 #. odoo-python
-#: code:addons/pn_cesu/models/pn_cesu_month.py
+#: code:addons/pn_cesu/models/pn_cesu_month.py:0
 msgid "This month is already billed."
 msgstr "Ce mois est déjà facturé."
 
 #. module: pn_cesu
 #. odoo-python
-#: code:addons/pn_cesu/models/pn_cesu_month.py
+#: code:addons/pn_cesu/models/pn_cesu_month.py:0
 msgid "Select the partner to bill in the CESU settings."
 msgstr "Choisissez le partenaire à facturer dans les paramètres CESU."

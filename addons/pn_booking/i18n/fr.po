@@ -254,6 +254,6 @@ msgstr "Les nombres de voyageurs ne peuvent pas être négatifs."
 
 #. module: pn_booking
 #. odoo-python
-#: code:addons/pn_booking/models/pn_booking.py
+#: code:addons/pn_booking/models/pn_booking.py:0
 msgid "Cleaning included, bed linen and towels provided."
 msgstr "Ménage compris, draps et serviettes fournis."
