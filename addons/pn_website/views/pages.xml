@@ -427,6 +427,9 @@
                                     <div class="card-body">
                                         <h5>Alençon</h5>
                                         <p>The prefecture of the Orne, about 25 minutes from Sées by car. It is known for its lace, a craft listed by UNESCO as intangible cultural heritage, and has a museum of fine arts and lace, a Gothic basilica and a pleasant old centre.</p>
+                                        <p>
+                                            <a href="/alencon">More about Alençon</a>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -435,6 +438,9 @@
                                     <div class="card-body">
                                         <h5>The Perche</h5>
                                         <p>To the east, the Parc naturel régional du Perche: hedged farmland, manor houses and forests, with the small towns of Mortagne-au-Perche and Bellême. Allow about 45 minutes from Sées.</p>
+                                        <p>
+                                            <a href="/le-perche">More about the Perche</a>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -443,15 +449,16 @@
                                     <div class="card-body">
                                         <h5>Mont-Saint-Michel</h5>
                                         <p>A long day trip, roughly two hours by car each way. Leave early and plan the visit of the abbey and the bay.</p>
+                                        <p>
+                                            <a href="/mont-saint-michel">More about the Mont-Saint-Michel</a>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <p>Questions? We reply within 24 hours.</p>
-                        <t t-set="pn_contact" t-value="website.pn_contact()" />
-                        <p t-if="pn_contact">
-                            <a class="btn btn-primary pn-icon-phone" t-att-href="pn_contact['tel']">Call us</a>
-                            <a class="btn btn-outline-primary pn-icon-whatsapp" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank">WhatsApp</a>
+                        <p>
+                            <a class="btn btn-primary" href="/contactus">Contact us</a>
                         </p>
                     </div>
                 </section>
@@ -575,6 +582,93 @@
                         <p t-if="res_company.pn_registration_number">Tourist accommodation registration number: <span t-out="res_company.pn_registration_number" />.</p>
                         <p>Contact: <a href="/contactus">contact form</a>.</p>
                         <p>The site is hosted in the European Union.</p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <template id="alencon" name="Alençon, lace and old streets">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/street.webp');">
+                    <div class="container">
+                        <h1>Alençon, lace and old streets</h1>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <p class="lead">Alençon is the prefecture of the Orne, about 25 minutes from Sées by car. It is an easy half-day or day trip.</p>
+                        <h3>Lace</h3>
+                        <p>Alençon lace (point d'Alençon) is a needle-lace craft listed by UNESCO as intangible cultural heritage. The museum of fine arts and lace tells its history and shows beautiful pieces.</p>
+                        <h3>In the town</h3>
+                        <p>Stroll through the old centre and visit the Gothic Notre-Dame basilica. Alençon is also the birthplace of Saint Thérèse of Lisieux, and her family home can be visited.</p>
+                        <h3>Good to know</h3>
+                        <p>Opening days of museums and sites vary: check them before you go.</p>
+                        <p class="pt16">
+                            <a class="btn btn-primary" href="/reserver">Check the availability</a>
+                            <a class="btn btn-outline-primary" href="/contactus">Ask us about your stay</a>
+                        </p>
+                        <p>
+                            <a href="/week-end-normandie">Back to the weekend ideas</a>
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <template id="perche" name="The Perche, manors and forests">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/forest.webp');">
+                    <div class="container">
+                        <h1>The Perche, manors and forests</h1>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <p class="lead">East of Sées, the Perche is a countryside of hedged fields, forests and manor houses, protected as a regional nature park. Allow about 45 minutes by car.</p>
+                        <h3>Small towns</h3>
+                        <p>Mortagne-au-Perche, the historic capital of the Perche, and Bellême, with its old streets and its forest, are pleasant places for a stroll and a lunch.</p>
+                        <h3>Outdoors</h3>
+                        <p>Walking and cycling routes cross the park, and its manors and farms are a pleasure to discover by car.</p>
+                        <h3>Good to know</h3>
+                        <p>Plan a full day and book your lunch in advance in the high season.</p>
+                        <p class="pt16">
+                            <a class="btn btn-primary" href="/reserver">Check the availability</a>
+                            <a class="btn btn-outline-primary" href="/contactus">Ask us about your stay</a>
+                        </p>
+                        <p>
+                            <a href="/week-end-normandie">Back to the weekend ideas</a>
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <template id="mont_saint_michel" name="A day at the Mont-Saint-Michel">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/hero-garden.jpg');">
+                    <div class="container">
+                        <h1>A day at the Mont-Saint-Michel</h1>
+                    </div>
+                </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <p class="lead">The Mont-Saint-Michel is roughly two hours by car from Sées, each way. It is a long day, but one that stays in memory.</p>
+                        <h3>Before you go</h3>
+                        <p>Leave early to avoid the crowds, and check the tide times, the parking and the shuttle on the official website.</p>
+                        <h3>On site</h3>
+                        <p>Allow time for the abbey, the ramparts and a walk in the bay. Wear good shoes: the streets are steep.</p>
+                        <h3>A shorter option</h3>
+                        <p>If two hours of road is too much, the Suisse Normande and the Orne valley are much closer.</p>
+                        <p class="pt16">
+                            <a class="btn btn-primary" href="/reserver">Check the availability</a>
+                            <a class="btn btn-outline-primary" href="/contactus">Ask us about your stay</a>
+                        </p>
+                        <p>
+                            <a href="/week-end-normandie">Back to the weekend ideas</a>
+                        </p>
                     </div>
                 </section>
             </div>
@@ -854,6 +948,21 @@
         <field name="url">/week-end-normandie</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="weekend" />
+    </record>
+    <record id="page_alencon" model="website.page">
+        <field name="url">/alencon</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="alencon" />
+    </record>
+    <record id="page_perche" model="website.page">
+        <field name="url">/le-perche</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="perche" />
+    </record>
+    <record id="page_mont_saint_michel" model="website.page">
+        <field name="url">/mont-saint-michel</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="mont_saint_michel" />
     </record>
     <record id="page_faq" model="website.page">
         <field name="url">/faq</field>
