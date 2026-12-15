@@ -99,7 +99,8 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
                 self.assertNotIn("yourcompany", body)
                 self.assertNotIn("Fake Buena", body)
                 self.assertNotIn("mailto:", body)
-                if url != "/contactus":  # the form keeps its recipient in a hidden field
+                # the contact form keeps its recipient in a hidden field
+                if url != "/contactus":
                     self.assertNotIn("owner@example.test", body)
         self.assertIn("/contactus", self.url_open("/mentions-legales").text)
 
