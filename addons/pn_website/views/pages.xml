@@ -10,6 +10,11 @@
     <template id="no_brand_promotion" inherit_id="website.layout" name="No Odoo promotion">
         <xpath expr="//t[@t-call='web.brand_promotion']" position="replace" />
     </template>
+    <template id="footer_copyright_name" inherit_id="website.layout" priority="20" name="Copyright with the company name">
+        <xpath expr="//footer//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name me-2 small">Copyright &amp;copy; <t t-out="res_company.name" /></span>
+        </xpath>
+    </template>
     <record id="portal.user_sign_in" model="ir.ui.view">
         <field name="active" eval="False" />
     </record>

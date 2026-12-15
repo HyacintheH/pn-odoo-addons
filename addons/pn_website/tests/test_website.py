@@ -91,6 +91,8 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
     def test_default_footer_and_signin_are_hidden(self):
         body = self.url_open("/").text
         self.assertNotIn("Powered by", body)
+        self.assertNotIn("Company name", body)
+        self.assertNotIn("Nom de l", body)
 
     def test_no_placeholder_phone_and_no_public_email(self):
         website = self.env.ref("website.default_website")
