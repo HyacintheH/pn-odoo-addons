@@ -221,6 +221,7 @@ class TestForecastAndAverage(TransactionCase):
 
     def test_report_counts_the_nights_once_per_stay(self):
         self._booking(self.airbnb, date(2098, 7, 10), date(2098, 7, 13))
+        self.env.flush_all()
         rows = self.env["pn.fin.report"]._read_group(
             [("date", ">=", "2098-07-01"), ("date", "<=", "2098-07-31")],
             ["kind"],
