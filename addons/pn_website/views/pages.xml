@@ -181,7 +181,7 @@
                         <div class="row align-items-center">
                             <div class="col-lg-7 pb16">
                                 <p>Sées is a small cathedral city in the Orne, on the edge of the Parc naturel régional Normandie-Maine. It is reached in a few minutes from the A28 and the A88.</p>
-                                <p>The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Linen can be provided on request.</p>
+                                <p>The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Bed linen and towels are included.</p>
                                 <p>We are happy to help you plan your stay: ask us for our favourite places.</p>
                             </div>
                             <div class="col-lg-5 pb16">
@@ -448,7 +448,7 @@
                                 <div class="card pn-card h-100">
                                     <div class="card-body">
                                         <h5>Mont-Saint-Michel</h5>
-                                        <p>A long day trip, roughly two hours by car each way. Leave early and plan the visit of the abbey and the bay.</p>
+                                        <p>A long day trip, roughly two hours by car each way. Leave early and plan time for the abbey and the bay.</p>
                                         <p>
                                             <a href="/mont-saint-michel">More about the Mont-Saint-Michel</a>
                                         </p>
@@ -478,7 +478,7 @@
                     <div class="container">
                         <h2 class="pn-section-title">Plug and play</h2>
                         <p>The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project.</p>
-                        <p>Concentrate on the music, the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session.</p>
+                        <p>Concentrate on the music: the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session.</p>
                         <div class="row pn-gallery pt16 pb16">
                             <div class="col-md-4 pb16">
                                 <img src="/pn_website/static/src/img/studio-2.webp" alt="The studio desk" loading="lazy" />
@@ -581,7 +581,7 @@
                         <p t-if="res_company.vat">VAT number: <span t-out="res_company.vat" />.</p>
                         <p t-if="res_company.pn_registration_number">Tourist accommodation registration number: <span t-out="res_company.pn_registration_number" />.</p>
                         <p>Contact: <a href="/contactus">contact form</a>.</p>
-                        <p>The site is hosted in the European Union.</p>
+                        <p>Hosting: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, +49 9831 505-0.</p>
                     </div>
                 </section>
             </div>
@@ -655,13 +655,13 @@
                 </section>
                 <section class="pt48 pb48">
                     <div class="container">
-                        <p class="lead">The Mont-Saint-Michel is roughly two hours by car from Sées, each way. It is a long day, but one that stays in memory.</p>
+                        <p class="lead">The Mont-Saint-Michel is roughly two hours by car from Sées, each way. It is a long day, but one you will remember.</p>
                         <h3>Before you go</h3>
                         <p>Leave early to avoid the crowds, and check the tide times, the parking and the shuttle on the official website.</p>
                         <h3>On site</h3>
                         <p>Allow time for the abbey, the ramparts and a walk in the bay. Wear good shoes: the streets are steep.</p>
                         <h3>A shorter option</h3>
-                        <p>If two hours of road is too much, the Suisse Normande and the Orne valley are much closer.</p>
+                        <p>If two hours on the road is too much, the Suisse Normande and the Orne valley are much closer.</p>
                         <p class="pt16">
                             <a class="btn btn-primary" href="/reserver">Check the availability</a>
                             <a class="btn btn-outline-primary" href="/contactus">Ask us about your stay</a>
@@ -682,7 +682,7 @@
                     <div class="container">
                         <h1>Rental terms</h1>
                         <h3>Booking and payment</h3>
-                        <p>A booking is confirmed when the 30% deposit is paid. The balance is paid before the arrival. Prices are in euros, the tourist tax is added per adult and per night.</p>
+                        <p>A booking is confirmed when the 30% deposit is paid. The balance is paid before arrival. Prices are in euros; the tourist tax is added per adult and per night.</p>
                         <h3>Cancellation</h3>
                         <p>The cancellation conditions are those displayed at the time of booking and in the confirmation e-mail.</p>
                         <h3>Stay</h3>
