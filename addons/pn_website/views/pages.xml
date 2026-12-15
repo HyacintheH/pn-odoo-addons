@@ -82,18 +82,18 @@
                                 <p>It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées.</p>
                             </div>
                             <div class="col-lg-6 pb16">
-                                <img class="pn-photo" src="/pn_website/static/src/img/kitchen.jpg" alt="The fitted kitchen" loading="lazy" />
+                                <img class="pn-photo" src="/pn_website/static/src/img/kitchen.webp" alt="The fitted kitchen" loading="lazy" />
                             </div>
                         </div>
                         <div class="row pn-gallery pt16">
                             <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/bedroom-1.jpg" alt="A bedroom" loading="lazy" />
+                                <img src="/pn_website/static/src/img/bedroom-1.webp" alt="A bedroom" loading="lazy" />
                             </div>
                             <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/bedroom-2.jpg" alt="Another bedroom" loading="lazy" />
+                                <img src="/pn_website/static/src/img/bedroom-2.webp" alt="Another bedroom" loading="lazy" />
                             </div>
                             <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/cathedral.jpg" alt="The cathedral of Sées seen from the park" loading="lazy" />
+                                <img src="/pn_website/static/src/img/cathedral.webp" alt="The cathedral of Sées seen from the park" loading="lazy" />
                             </div>
                         </div>
                     </div>
@@ -127,7 +127,7 @@
                                 </p>
                             </div>
                             <div class="col-lg-6 order-lg-1 pb16">
-                                <img class="pn-photo" src="/pn_website/static/src/img/street.jpg" alt="An old street of Sées" loading="lazy" />
+                                <img class="pn-photo" src="/pn_website/static/src/img/street.webp" alt="An old street of Sées" loading="lazy" />
                             </div>
                         </div>
                     </div>
@@ -167,7 +167,7 @@
     <template id="about" name="About">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/cathedral.jpg');">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/cathedral.webp');">
                     <div class="container">
                         <h1>About</h1>
                     </div>
@@ -181,7 +181,7 @@
                                 <p>We are happy to help you plan your stay: ask us for our favourite places.</p>
                             </div>
                             <div class="col-lg-5 pb16">
-                                <img class="pn-photo" src="/pn_website/static/src/img/bedroom-1.jpg" alt="A bedroom" loading="lazy" />
+                                <img class="pn-photo" src="/pn_website/static/src/img/bedroom-1.webp" alt="A bedroom" loading="lazy" />
                             </div>
                         </div>
                     </div>
@@ -254,7 +254,7 @@
     <template id="activities" name="Activities">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/suisse-normande.jpg');">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/suisse-normande.webp');">
                     <div class="container">
                         <h1>Activities</h1>
                     </div>
@@ -265,7 +265,7 @@
                         <div class="row">
                             <div class="col-md-4 pb16">
                                 <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/cathedral.jpg" alt="The cathedral of Sées seen from the park" loading="lazy" />
+                                    <img class="card-img-top" src="/pn_website/static/src/img/cathedral.webp" alt="The cathedral of Sées seen from the park" loading="lazy" />
                                     <div class="card-body">
                                         <h5>Notre-Dame Cathedral</h5>
                                         <p>The majestic Gothic cathedral is the historic heart of the town. Built between the 12th and 13th centuries, it impresses with its height, its two slender spires and its stunning stained glass. Do not miss the monumental organ and the choir windows. A guided tour is often offered.</p>
@@ -288,7 +288,7 @@
                             </div>
                             <div class="col-md-6 pb16">
                                 <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/street.jpg" alt="An old street of Sées" loading="lazy" />
+                                    <img class="card-img-top" src="/pn_website/static/src/img/street.webp" alt="An old street of Sées" loading="lazy" />
                                     <div class="card-body">
                                         <h5>Medieval streets</h5>
                                         <p>Stroll along the cobbled lanes to admire the half-timbered houses and old façades. Do not miss the rue de la République and its shops, and the market square.</p>
@@ -297,7 +297,7 @@
                             </div>
                             <div class="col-md-6 pb16">
                                 <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/forest.jpg" alt="The forest" loading="lazy" />
+                                    <img class="card-img-top" src="/pn_website/static/src/img/forest.webp" alt="The forest" loading="lazy" />
                                     <div class="card-body">
                                         <h5>Parks and gardens</h5>
                                         <p>The Argentré park, the Pré Humide park, which shows the importance of wetlands and has play areas for children, and the arboretum are perfect for a walk or a break in the middle of the town.</p>
@@ -320,12 +320,12 @@
                                 <p>A medieval-fantasy immersion park at Chailloué, near Sées, opened in 2021 on nearly 40 hectares of forest. Visitors in costume take part in interactive quests suited to all ages.</p>
                             </div>
                             <div class="col-md-6 col-lg-3 pb16">
-                                <img class="pn-thumb mb-2" src="/pn_website/static/src/img/haras.jpg" alt="The Haras national du Pin" loading="lazy" />
+                                <img class="pn-thumb mb-2" src="/pn_website/static/src/img/haras.webp" alt="The Haras national du Pin" loading="lazy" />
                                 <h5>Haras national du Pin</h5>
                                 <p>About 30 km from Sées, founded in 1715 on the orders of Louis XIV, the oldest and most prestigious national stud of France is nicknamed the 'Versailles of the horse' for its classical architecture.</p>
                             </div>
                             <div class="col-md-6 col-lg-3 pb16">
-                                <img class="pn-thumb mb-2" src="/pn_website/static/src/img/suisse-normande.jpg" alt="The Suisse Normande" loading="lazy" />
+                                <img class="pn-thumb mb-2" src="/pn_website/static/src/img/suisse-normande.webp" alt="The Suisse Normande" loading="lazy" />
                                 <h5>Suisse Normande</h5>
                                 <p>A picturesque region of hills, gorges and deep valleys around the Roche d'Oëtre, part of the regional park. Hiking, kayaking on the Rouvre, climbing, the Rouvre gorges and the village of Clécy.</p>
                             </div>
@@ -339,7 +339,7 @@
                         <div class="row">
                             <div class="col-md-6 col-lg-3 pb16">
                                 <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/roche-d-oetre.jpg" alt="View of the wooded gorge from the Roche d'Oëtre" loading="lazy" />
+                                    <img class="card-img-top" src="/pn_website/static/src/img/roche-d-oetre.webp" alt="View of the wooded gorge from the Roche d'Oëtre" loading="lazy" />
                                     <div class="card-body">
                                         <h5>Roche d'Oëtre</h5>
                                         <p>A rocky viewpoint above the Rouvre gorge, in the heart of the Suisse Normande. Marked trails lead to wide views over the wooded valley. Allow just over an hour from Sées.</p>
@@ -348,7 +348,7 @@
                             </div>
                             <div class="col-md-6 col-lg-3 pb16">
                                 <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/carrouges.jpg" alt="The moat and brick towers of the Château de Carrouges" loading="lazy" />
+                                    <img class="card-img-top" src="/pn_website/static/src/img/carrouges.webp" alt="The moat and brick towers of the Château de Carrouges" loading="lazy" />
                                     <div class="card-body">
                                         <h5>Château de Carrouges</h5>
                                         <p>A moated château of brick and stone built between the 14th and 17th centuries, in the Normandie-Maine regional park. Visit the rooms and stroll in the gardens. Less than an hour from Sées.</p>
@@ -357,7 +357,7 @@
                             </div>
                             <div class="col-md-6 col-lg-3 pb16">
                                 <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/saint-ceneri.jpg" alt="The stone bridge over the Sarthe at Saint-Céneri-le-Gérei" loading="lazy" />
+                                    <img class="card-img-top" src="/pn_website/static/src/img/saint-ceneri.webp" alt="The stone bridge over the Sarthe at Saint-Céneri-le-Gérei" loading="lazy" />
                                     <div class="card-body">
                                         <h5>Saint-Céneri-le-Gérei</h5>
                                         <p>A village of stone houses on the banks of the Sarthe, listed among the Plus Beaux Villages de France and long loved by painters. Visit the chapel and its medieval frescoes. Less than an hour from Sées.</p>
@@ -366,7 +366,7 @@
                             </div>
                             <div class="col-md-6 col-lg-3 pb16">
                                 <div class="card pn-card h-100">
-                                    <img class="card-img-top" src="/pn_website/static/src/img/rabodanges.jpg" alt="The swimming area of the Rabodanges lake" loading="lazy" />
+                                    <img class="card-img-top" src="/pn_website/static/src/img/rabodanges.webp" alt="The swimming area of the Rabodanges lake" loading="lazy" />
                                     <div class="card-body">
                                         <h5>Lac de Rabodanges</h5>
                                         <p>A lake on the Orne, created by a dam in the 1960s and surrounded by woods. A swimming area and walking trails make it a pleasant break in summer. Allow just over an hour from Sées.</p>
@@ -395,7 +395,7 @@
     <template id="studio" name="Artist residency">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/studio-1.jpg');">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/studio-1.webp');">
                     <div class="container">
                         <h1>Artist residency</h1>
                     </div>
@@ -407,13 +407,13 @@
                         <p>Concentrate on the music, the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session.</p>
                         <div class="row pn-gallery pt16 pb16">
                             <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/studio-2.jpg" alt="The studio desk" loading="lazy" />
+                                <img src="/pn_website/static/src/img/studio-2.webp" alt="The studio desk" loading="lazy" />
                             </div>
                             <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/studio-guitar.jpg" alt="Guitar and armchair" loading="lazy" />
+                                <img src="/pn_website/static/src/img/studio-guitar.webp" alt="Guitar and armchair" loading="lazy" />
                             </div>
                             <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/studio-corner.jpg" alt="The studio lounge corner" loading="lazy" />
+                                <img src="/pn_website/static/src/img/studio-corner.webp" alt="The studio lounge corner" loading="lazy" />
                             </div>
                         </div>
                     </div>
