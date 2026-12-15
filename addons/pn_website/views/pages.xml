@@ -306,6 +306,62 @@
                         </div>
                     </div>
                 </section>
+                <section class="pt48 pb32">
+                    <div class="container">
+                        <h2 class="pn-section-title">Along the Orne and the Suisse Normande</h2>
+                        <p>Within about an hour of the house, the Orne keeps some of its most beautiful landscapes and villages.</p>
+                        <div class="row">
+                            <div class="col-md-6 col-lg-3 pb16">
+                                <div class="card pn-card h-100">
+                                    <img class="card-img-top" src="/pn_website/static/src/img/roche-d-oetre.jpg" alt="View of the wooded gorge from the Roche d'Oëtre" loading="lazy" />
+                                    <div class="card-body">
+                                        <h5>Roche d'Oëtre</h5>
+                                        <p>A rocky viewpoint above the Rouvre gorge, in the heart of the Suisse Normande. Marked trails lead to wide views over the wooded valley. Allow just over an hour from Sées.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 pb16">
+                                <div class="card pn-card h-100">
+                                    <img class="card-img-top" src="/pn_website/static/src/img/carrouges.jpg" alt="The moat and brick towers of the Château de Carrouges" loading="lazy" />
+                                    <div class="card-body">
+                                        <h5>Château de Carrouges</h5>
+                                        <p>A moated château of brick and stone built between the 14th and 17th centuries, in the Normandie-Maine regional park. Visit the rooms and stroll in the gardens. Less than an hour from Sées.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 pb16">
+                                <div class="card pn-card h-100">
+                                    <img class="card-img-top" src="/pn_website/static/src/img/saint-ceneri.jpg" alt="The stone bridge over the Sarthe at Saint-Céneri-le-Gérei" loading="lazy" />
+                                    <div class="card-body">
+                                        <h5>Saint-Céneri-le-Gérei</h5>
+                                        <p>A village of stone houses on the banks of the Sarthe, listed among the Plus Beaux Villages de France and long loved by painters. Visit the chapel and its medieval frescoes. Less than an hour from Sées.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 pb16">
+                                <div class="card pn-card h-100">
+                                    <img class="card-img-top" src="/pn_website/static/src/img/rabodanges.jpg" alt="The swimming area of the Rabodanges lake" loading="lazy" />
+                                    <div class="card-body">
+                                        <h5>Lac de Rabodanges</h5>
+                                        <p>A lake on the Orne, created by a dam in the 1960s and surrounded by woods. A swimming area and walking trails make it a pleasant break in summer. Allow just over an hour from Sées.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="pt16 pb32">
+                    <div class="container">
+                        <h3 class="h6">Photo credits</h3>
+                        <p class="small">Photographs from Wikimedia Commons, shared under the Creative Commons BY-SA licence:</p>
+                        <ul class="small list-unstyled">
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Roche_d'O%C3%ABtre,_Saint-Philbert-sur-Orne_01.JPG" rel="noopener" target="_blank">Roche d'Oëtre</a> · X-Javier · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Carrouges_(Orne).jpg" rel="noopener" target="_blank">Château de Carrouges</a> · Morio60 · <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener" target="_blank">CC BY-SA 2.0</a></li>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Saint-Cen%C3%A9ri-Le-Gerei_Pont_sur_la_Sarthe.jpg" rel="noopener" target="_blank">Saint-Céneri-le-Gérei</a> · Martpan · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Lac_de_Rabodanges_-_Swimming_area.jpg" rel="noopener" target="_blank">Lac de Rabodanges</a> · Babylon77 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li>
+                        </ul>
+                    </div>
+                </section>
             </div>
         </t>
     </template>
