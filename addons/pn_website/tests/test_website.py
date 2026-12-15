@@ -1,3 +1,4 @@
+import json
 import re
 
 from odoo.tests import HttpCase, tagged
@@ -13,9 +14,6 @@ PAGES = [
     "/conditions-de-location",
     "/confidentialite",
 ]
-
-
-LEGAL_PAGES = ["/mentions-legales", "/conditions-de-location", "/confidentialite"]
 
 
 @tagged("post_install", "-at_install")
@@ -99,7 +97,7 @@ class TestWebsite(HttpCase):
 
     def test_pages_have_their_own_description(self):
         # The default Odoo description must not be left on the public pages.
-        described = [p for p in PAGES if p not in LEGAL_PAGES]
+        described = PAGES + ["/contactus"]
         for path in described:
             with self.subTest(path=path):
                 html = self.url_open(path).text
@@ -111,11 +109,25 @@ class TestWebsite(HttpCase):
 
     def test_descriptions_are_unique(self):
         found = []
-        for path in PAGES:
-            if path in LEGAL_PAGES:
-                continue
+        for path in PAGES + ["/contactus"]:
             html = self.url_open(path).text
             found.append(
                 re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
             )
         self.assertEqual(len(found), len(set(found)))
+
+    def test_structured_data_is_valid_and_complete(self):
+        html = self.url_open("/").text
+        match = re.search(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL
+        )
+        self.assertTrue(match)
+        data = json.loads(match.group(1))
+        company = self.env.company
+        self.assertEqual(data["@type"], "LodgingBusiness")
+        self.assertEqual(data["name"], company.name)
+        self.assertTrue(data["url"].startswith("http"))
+        self.assertTrue(data["image"].startswith("http"))
+
+    def test_social_share_image_is_set(self):
+        self.assertTrue(self.env["website"].search([]).social_default_image)

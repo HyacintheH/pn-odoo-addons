@@ -133,9 +133,7 @@
                         <p>We are happy to recommend the best places to visit, restaurants to try and activities not to miss during your stay.</p>
                     </div>
                 </section>
-                <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Pause Normande", "description": "Furnished tourist accommodation facing the cathedral of Sées, Normandy.", "image": "/pn_website/static/src/img/hero-garden.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Sées", "addressRegion": "Normandie", "addressCountry": "FR"}, "numberOfRooms": 3, "occupancy": {"@type": "QuantitativeValue", "maxValue": 6}, "starRating": {"@type": "Rating", "ratingValue": 3}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Garden", "value": true}]}
-                </script>
+                <script type="application/ld+json" t-out="website.pn_json_ld()" />
             </div>
         </xpath>
     </template>
@@ -694,16 +692,22 @@
         <field name="view_id" ref="faq" />
     </record>
     <record id="page_legal" model="website.page">
+        <field name="website_meta_title">Legal notice</field>
+        <field name="website_meta_description">Legal notice of Pause Normande: publisher, host and tourist accommodation registration.</field>
         <field name="url">/mentions-legales</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="legal" />
     </record>
     <record id="page_terms" model="website.page">
+        <field name="website_meta_title">Rental terms</field>
+        <field name="website_meta_description">Rental terms of the holiday house in Sées: booking, payment, cancellation, arrival and house rules.</field>
         <field name="url">/conditions-de-location</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="terms" />
     </record>
     <record id="page_privacy" model="website.page">
+        <field name="website_meta_title">Privacy and cookies</field>
+        <field name="website_meta_description">How Pause Normande handles your personal data and cookies when you visit the site or book.</field>
         <field name="url">/confidentialite</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="privacy" />
