@@ -49,7 +49,8 @@ PAGE_META = {
         "fr_FR": {
             "website_meta_title": "Alençon : dentelle et vieilles rues près de Sées",
             "website_meta_description": (
-                "Visiter Alençon à 25 minutes de Sées : sa dentelle, son musée et son centre ancien."
+                "Visiter Alençon à 25 minutes de Sées : sa dentelle, son musée "
+                "et son centre ancien."
             ),
         },
     },
@@ -77,7 +78,8 @@ PAGE_META = {
         "fr_FR": {
             "website_meta_title": "Mont-Saint-Michel depuis Sées : une journée",
             "website_meta_description": (
-                "Organiser une journée au Mont-Saint-Michel depuis Sées, à environ deux heures de route."
+                "Organiser une journée au Mont-Saint-Michel depuis Sées, à environ "
+                "deux heures de route."
             ),
         },
     },
