@@ -659,26 +659,36 @@
     </template>
     <!-- Page records -->
     <record id="page_about" model="website.page">
+        <field name="website_meta_title">The house, the equipment and guest reviews</field>
+        <field name="website_meta_description">Discover the house, its equipment and what our guests say. In Sées, minutes from the A28 and A88 motorways.</field>
         <field name="url">/a-propos</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="about" />
     </record>
     <record id="page_activities" model="website.page">
+        <field name="website_meta_title">What to do around Sées</field>
+        <field name="website_meta_description">Cathedral, museums, parks, the Normandie-Maine natural park, Haras national du Pin: ideas for visits and walks around Sées.</field>
         <field name="url">/activites</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="activities" />
     </record>
     <record id="page_studio" model="website.page">
+        <field name="website_meta_title">Artist residency and recording studio in Normandy</field>
+        <field name="website_meta_description">A house for creation: plug in your equipment and record in a space with controlled acoustics, in Sées, Normandy.</field>
         <field name="url">/studio-enregistrement-musique-normandie</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="studio" />
     </record>
     <record id="page_booking" model="website.page">
+        <field name="website_meta_title">Book your stay</field>
+        <field name="website_meta_description">Book the holiday house in Sées: dates, price and booking conditions.</field>
         <field name="url">/reserver</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="booking" />
     </record>
     <record id="page_faq" model="website.page">
+        <field name="website_meta_title">Frequently asked questions</field>
+        <field name="website_meta_description">Capacity, rates, equipment, pets, holiday vouchers, tourist tax and how to book: answers about the house in Sées.</field>
         <field name="url">/faq</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="faq" />
