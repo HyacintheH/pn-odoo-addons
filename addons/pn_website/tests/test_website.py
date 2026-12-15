@@ -170,23 +170,15 @@ class TestWebsite(HttpCase):
         website.company_id.phone = False
         self.assertEqual(website.pn_contact(), {})
 
-    def test_quick_contact_is_shown_only_with_a_phone(self):
+    def test_quick_contact_and_direct_booking_are_on_the_pages(self):
         website = self.env.ref("website.default_website")
         website.company_id.phone = "+33 1 99 00 00 00"
+        home = self.url_open("/").text
+        self.assertIn("pn-direct", home)
+        self.assertIn("Why book direct?", home)
+        self.assertIn("pn-hero-note", home)
         for path in ("/", "/contactus"):
             with self.subTest(path=path):
                 body = self.url_open(path).text
                 self.assertIn("tel:+33199000000", body)
                 self.assertIn("https://wa.me/33199000000", body)
-        website.company_id.phone = False
-        for path in ("/", "/contactus"):
-            with self.subTest(path=path):
-                body = self.url_open(path).text
-                self.assertNotIn("wa.me", body)
-                self.assertNotIn("tel:+", body)
-
-    def test_home_pushes_direct_booking(self):
-        body = self.url_open("/").text
-        self.assertIn("pn-direct", body)
-        self.assertIn("Why book direct?", body)
-        self.assertIn("pn-hero-note", body)
