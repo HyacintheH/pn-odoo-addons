@@ -56,7 +56,6 @@ class Website(models.Model):
             "image": base + HERO_IMAGE,
             "address": {key: value for key, value in address.items() if value},
             "telephone": company.phone,
-            "email": company.email,
             "numberOfRooms": 3,
             "occupancy": {"@type": "QuantitativeValue", "maxValue": 6},
             "starRating": {"@type": "Rating", "ratingValue": 3},

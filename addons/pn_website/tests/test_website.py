@@ -89,6 +89,21 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         body = self.url_open("/").text
         self.assertNotIn("Powered by", body)
 
+    def test_no_placeholder_phone_and_no_public_email(self):
+        website = self.env.ref("website.default_website")
+        website.company_id.email = "owner@example.test"
+        for url in ("/", "/contactus", "/mentions-legales"):
+            with self.subTest(url=url):
+                body = self.url_open(url).text
+                self.assertNotIn("555-555", body)
+                self.assertNotIn("yourcompany", body)
+                self.assertNotIn("Fake Buena", body)
+                self.assertNotIn("mailto:", body)
+                # the contact form keeps its recipient in a hidden field
+                if url != "/contactus":
+                    self.assertNotIn("owner@example.test", body)
+        self.assertIn("/contactus", self.url_open("/mentions-legales").text)
+
     def test_content_sections_are_present(self):
         home = self.url_open("/").text
         self.assertIn("Our services", home)

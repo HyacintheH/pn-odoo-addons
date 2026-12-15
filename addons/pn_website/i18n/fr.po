@@ -304,6 +304,11 @@ msgid "Online booking opens soon. Meanwhile you can book through one of our part
 msgstr "La réservation en ligne ouvre bientôt. En attendant, vous pouvez réserver sur l'une de nos plateformes partenaires, ou nous contacter pour une réservation en direct."
 
 #. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Contact: <a href=\"/contactus\">contact form</a>."
+msgstr "Contact : <a href=\"/contactus\">formulaire de contact</a>."
+
+#. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
@@ -1167,6 +1172,7 @@ msgid "Write to us on WhatsApp"
 msgstr "Écrivez-nous sur WhatsApp"
 
 #. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
 #: model_terms:ir.ui.view,arch_db:pn_website.weekend
 msgid "A weekend in Normandy"
 msgstr "Un week-end en Normandie"
