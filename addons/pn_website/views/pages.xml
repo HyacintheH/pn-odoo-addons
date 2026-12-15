@@ -294,12 +294,12 @@
                                 <p>A medieval-fantasy immersion park at Chailloué, near Sées, opened in 2021 on nearly 40 hectares of forest. Visitors in costume take part in interactive quests suited to all ages.</p>
                             </div>
                             <div class="col-md-6 col-lg-3 pb16">
-                                <img class="pn-photo mb-2" src="/pn_website/static/src/img/haras.jpg" alt="The Haras national du Pin" loading="lazy" />
+                                <img class="pn-thumb mb-2" src="/pn_website/static/src/img/haras.jpg" alt="The Haras national du Pin" loading="lazy" />
                                 <h5>Haras national du Pin</h5>
                                 <p>About 30 km from Sées, founded in 1715 on the orders of Louis XIV, the oldest and most prestigious national stud of France is nicknamed the 'Versailles of the horse' for its classical architecture.</p>
                             </div>
                             <div class="col-md-6 col-lg-3 pb16">
-                                <img class="pn-photo mb-2" src="/pn_website/static/src/img/suisse-normande.jpg" alt="The Suisse Normande" loading="lazy" />
+                                <img class="pn-thumb mb-2" src="/pn_website/static/src/img/suisse-normande.jpg" alt="The Suisse Normande" loading="lazy" />
                                 <h5>Suisse Normande</h5>
                                 <p>A picturesque region of hills, gorges and deep valleys around the Roche d'Oëtre, part of the regional park. Hiking, kayaking on the Rouvre, climbing, the Rouvre gorges and the village of Clécy.</p>
                             </div>
