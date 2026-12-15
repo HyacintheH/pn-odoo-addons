@@ -16,7 +16,6 @@ PAGES = [
 ]
 
 
-
 @tagged("post_install", "-at_install")
 class TestWebsite(HttpCase):
     def test_pages_are_public(self):
@@ -120,7 +119,7 @@ class TestWebsite(HttpCase):
     def test_structured_data_is_valid_and_complete(self):
         html = self.url_open("/").text
         match = re.search(
-            r'<script type="application/ld\+json">(.*?)</script>', html, re.S
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL
         )
         self.assertTrue(match)
         data = json.loads(match.group(1))
@@ -129,7 +128,6 @@ class TestWebsite(HttpCase):
         self.assertEqual(data["name"], company.name)
         self.assertTrue(data["url"].startswith("http"))
         self.assertTrue(data["image"].startswith("http"))
-        self.assertEqual(html.count("application/ld+json") >= 1, True)
 
     def test_social_share_image_is_set(self):
         self.assertTrue(self.env["website"].search([]).social_default_image)
