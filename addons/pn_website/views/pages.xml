@@ -13,6 +13,10 @@
     <record id="portal.user_sign_in" model="ir.ui.view">
         <field name="active" eval="False" />
     </record>
+    <!-- The default header shows a placeholder phone number -->
+    <record id="website.header_text_element" model="ir.ui.view">
+        <field name="active" eval="False" />
+    </record>
     <!-- Home -->
     <template id="homepage" inherit_id="website.homepage" name="Pause Normande home">
         <xpath expr="//div[@id='wrap']" position="replace">
@@ -569,7 +573,7 @@
                         <p t-if="res_company.company_registry">Registration number: <span t-out="res_company.company_registry" />.</p>
                         <p t-if="res_company.vat">VAT number: <span t-out="res_company.vat" />.</p>
                         <p t-if="res_company.pn_registration_number">Tourist accommodation registration number: <span t-out="res_company.pn_registration_number" />.</p>
-                        <p t-if="res_company.email">Contact: <span t-out="res_company.email" />.</p>
+                        <p>Contact: <a href="/contactus">contact form</a>.</p>
                         <p>The site is hosted in the European Union.</p>
                     </div>
                 </section>
@@ -763,9 +767,6 @@
                                 </p>
                                 <p t-if="pn_contact">
                                     <i class="fa fa-phone" role="img" aria-hidden="true" /> <a t-att-href="pn_contact['tel']" t-out="pn_contact['phone']" />
-                                </p>
-                                <p t-if="res_company.email">
-                                    <i class="fa fa-envelope" role="img" aria-hidden="true" /> <a t-attf-href="mailto:#{res_company.email}" t-out="res_company.email" />
                                 </p>
                                 <p>
                                     <a t-if="website.social_facebook" t-att-href="website.social_facebook" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook-square fa-2x" role="img" aria-hidden="true" /></a>
