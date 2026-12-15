@@ -1,3 +1,37 @@
+HOME_META = {
+    "en_US": {
+        "website_meta_title": "Holiday house facing Sées cathedral",
+        "website_meta_description": (
+            "Bright holiday house facing the cathedral of Sées, Normandy: "
+            "3 bedrooms, garden, garage, fibre Wi-Fi. Up to 6 guests and a baby. "
+            "Book direct."
+        ),
+    },
+    "fr_FR": {
+        "website_meta_title": "Hébergement à Sées, maison face à la cathédrale",
+        "website_meta_description": (
+            "Maison de vacances face à la cathédrale de Sées (Orne) : 3 chambres, "
+            "jardin, garage, Wi-Fi fibre, 6 voyageurs et un bébé. "
+            "Réservez en direct."
+        ),
+    },
+}
+
+
+def set_homepage_meta(env):
+    """Title and description of the home page.
+
+    The page belongs to the website module, so a data file of this module does not
+    update it: write it in each installed language.
+    """
+    home = env.ref("website.homepage_page", raise_if_not_found=False)
+    if not home:
+        return
+    for code, values in HOME_META.items():
+        if env["res.lang"].search_count([("code", "=", code), ("active", "=", True)]):
+            home.with_context(lang=code).write(values)
+
+
 def post_init_hook(env):
     """French by default and English, cookie notice on."""
     website = env.ref("website.default_website")
@@ -7,3 +41,4 @@ def post_init_hook(env):
     if french:
         website.default_lang_id = french
     website.cookies_bar = True
+    set_homepage_meta(env)

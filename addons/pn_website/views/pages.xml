@@ -708,8 +708,4 @@
         <field name="is_published" eval="True" />
         <field name="view_id" ref="privacy" />
     </record>
-    <record id="website.homepage_page" model="website.page">
-        <field name="website_meta_title">Holiday house facing Sées cathedral</field>
-        <field name="website_meta_description">Bright holiday house facing the cathedral of Sées, Normandy: 3 bedrooms, garden, garage, fibre Wi-Fi. Up to 6 guests and a baby. Book direct.</field>
-    </record>
 </odoo>

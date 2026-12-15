@@ -1040,16 +1040,6 @@ msgid "Paris: 2 h 15 (via the A28 and the A11)"
 msgstr "Paris : 2 h 15 (par l'A28 et l'A11)"
 
 #. module: pn_website
-#: model:website.page,website_meta_title:website.homepage_page
-msgid "Holiday house facing Sées cathedral"
-msgstr "Hébergement à Sées, maison face à la cathédrale"
-
-#. module: pn_website
-#: model:website.page,website_meta_description:website.homepage_page
-msgid "Bright holiday house facing the cathedral of Sées, Normandy: 3 bedrooms, garden, garage, fibre Wi-Fi. Up to 6 guests and a baby. Book direct."
-msgstr "Maison de vacances face à la cathédrale de Sées (Orne) : 3 chambres, jardin, garage, Wi-Fi fibre, 6 voyageurs et un bébé. Réservez en direct."
-
-#. module: pn_website
 #: model:website.page,website_meta_title:pn_website.page_about
 msgid "The house, the equipment and guest reviews"
 msgstr "La maison, les équipements et les avis"
