@@ -22,14 +22,15 @@ def set_homepage_meta(env):
     """Title and description of the home page.
 
     The page belongs to the website module, so a data file of this module does not
-    update it: write it in each installed language.
+    update it. The website also holds its own copy of it: write every page of the
+    home URL, in each installed language.
     """
-    home = env.ref("website.homepage_page", raise_if_not_found=False)
-    if not home:
-        return
+    homes = env["website.page"].with_context(active_test=False).search(
+        [("url", "=", "/")]
+    )
     for code, values in HOME_META.items():
         if env["res.lang"].search_count([("code", "=", code), ("active", "=", True)]):
-            home.with_context(lang=code).write(values)
+            homes.with_context(lang=code).write(values)
 
 
 def post_init_hook(env):
