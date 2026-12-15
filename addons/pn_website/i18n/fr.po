@@ -52,7 +52,6 @@ msgstr "Réserver"
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 #: model_terms:ir.ui.view,arch_db:pn_website.about
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
-#: model:website.page,website_meta_title:pn_website.page_booking
 msgid "Book your stay"
 msgstr "Réservez votre séjour"
 
@@ -143,7 +142,6 @@ msgstr "Contactez-nous pour préparer votre résidence"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
-#: model:website.page,website_meta_title:pn_website.page_faq
 msgid "Frequently asked questions"
 msgstr "Questions fréquentes"
 
@@ -200,7 +198,6 @@ msgstr "Sées est à quelques minutes de l'A28 et de l'A88. Les informations d'a
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.legal
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
-#: model:website.page,website_meta_title:pn_website.page_legal
 msgid "Legal notice"
 msgstr "Mentions légales"
 
@@ -212,7 +209,6 @@ msgstr "Le site est hébergé dans l'Union européenne."
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.terms
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
-#: model:website.page,website_meta_title:pn_website.page_terms
 msgid "Rental terms"
 msgstr "Conditions de location"
 
@@ -259,7 +255,6 @@ msgstr "Les présentes conditions sont soumises au droit français. En cas de li
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.privacy
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
-#: model:website.page,website_meta_title:pn_website.page_privacy
 msgid "Privacy and cookies"
 msgstr "Confidentialité et cookies"
 
@@ -1041,61 +1036,6 @@ msgstr "Le Mans : 45 min"
 #: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
 msgid "Paris: 2 h 15 (via the A28 and the A11)"
 msgstr "Paris : 2 h 15 (par l'A28 et l'A11)"
-
-#. module: pn_website
-#: model:website.page,website_meta_title:pn_website.page_about
-msgid "The house, the equipment and guest reviews"
-msgstr "La maison, les équipements et les avis"
-
-#. module: pn_website
-#: model:website.page,website_meta_description:pn_website.page_about
-msgid "Discover the house, its equipment and what our guests say. In Sées, minutes from the A28 and A88 motorways."
-msgstr "Découvrez la maison, ses équipements et les avis de nos voyageurs. À Sées, à quelques minutes des autoroutes A28 et A88."
-
-#. module: pn_website
-#: model:website.page,website_meta_title:pn_website.page_activities
-msgid "What to do around Sées"
-msgstr "Que faire autour de Sées"
-
-#. module: pn_website
-#: model:website.page,website_meta_description:pn_website.page_activities
-msgid "Cathedral, museums, parks, the Normandie-Maine natural park, Haras national du Pin: ideas for visits and walks around Sées."
-msgstr "Cathédrale, musée, parcs, parc naturel régional Normandie-Maine, haras national du Pin : idées de visites et de balades autour de Sées."
-
-#. module: pn_website
-#: model:website.page,website_meta_title:pn_website.page_studio
-msgid "Artist residency and recording studio in Normandy"
-msgstr "Résidence d'artistes et studio d'enregistrement en Normandie"
-
-#. module: pn_website
-#: model:website.page,website_meta_description:pn_website.page_studio
-msgid "A house for creation: plug in your equipment and record in a space with controlled acoustics, in Sées, Normandy."
-msgstr "Un lieu pensé pour la création : branchez votre matériel et enregistrez dans un espace à l'acoustique maîtrisée, à Sées en Normandie."
-
-#. module: pn_website
-#: model:website.page,website_meta_description:pn_website.page_booking
-msgid "Book the holiday house in Sées: dates, price and booking conditions."
-msgstr "Réservez la maison de vacances à Sées : dates, tarif et conditions de réservation."
-
-#. module: pn_website
-#: model:website.page,website_meta_description:pn_website.page_faq
-msgid "Capacity, rates, equipment, pets, holiday vouchers, tourist tax and how to book: answers about the house in Sées."
-msgstr "Capacité, tarifs, équipements, animaux, chèques-vacances, taxe de séjour et réservation : les réponses sur la maison à Sées."
-
-#. module: pn_website
-#: model:website.page,website_meta_description:pn_website.page_legal
-msgid "Legal notice of Pause Normande: publisher, host and tourist accommodation registration."
-msgstr "Mentions légales de Pause Normande : éditeur, hébergeur et enregistrement du meublé de tourisme."
-
-#. module: pn_website
-#: model:website.page,website_meta_description:pn_website.page_terms
-msgid "Rental terms of the holiday house in Sées: booking, payment, cancellation, arrival and house rules."
-msgstr "Conditions de location de la maison de vacances à Sées : réservation, paiement, annulation, arrivée et règlement."
-
-#. module: pn_website
-#: model:website.page,website_meta_description:pn_website.page_privacy
-msgid "How Pause Normande handles your personal data and cookies when you visit the site or book."
-msgstr "Comment Pause Normande traite vos données personnelles et les cookies lors de la visite du site ou d'une réservation."
 
 #. module: pn_website
 #. odoo-python

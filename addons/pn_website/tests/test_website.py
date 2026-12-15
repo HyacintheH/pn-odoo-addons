@@ -3,6 +3,8 @@ import re
 
 from odoo.tests import HttpCase, tagged
 
+from ..hooks import PAGE_META
+
 PAGES = [
     "/",
     "/a-propos",
@@ -131,3 +133,11 @@ class TestWebsite(HttpCase):
 
     def test_social_share_image_is_set(self):
         self.assertTrue(self.env["website"].search([]).social_default_image)
+
+    def test_every_public_page_has_seo_texts_in_both_languages(self):
+        for path in [*PAGES, "/contactus"]:
+            with self.subTest(path=path):
+                self.assertIn(path, PAGE_META)
+                for values in PAGE_META[path].values():
+                    self.assertTrue(values["website_meta_title"])
+                    self.assertLessEqual(len(values["website_meta_description"]), 160)
