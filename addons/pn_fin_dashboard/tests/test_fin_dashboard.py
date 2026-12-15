@@ -219,6 +219,18 @@ class TestForecastAndAverage(TransactionCase):
     def _data(self, date_from="2098-06-01", date_to="2098-06-30"):
         return self.service.get_dashboard_data(date_from, date_to)
 
+    def test_report_counts_the_nights_once_per_stay(self):
+        self._booking(self.airbnb, date(2098, 7, 10), date(2098, 7, 13))
+        self.env.flush_all()
+        rows = self.env["pn.fin.report"]._read_group(
+            [("date", ">=", "2098-07-01"), ("date", "<=", "2098-07-31")],
+            ["kind"],
+            ["nights:sum"],
+        )
+        nights = dict(rows)
+        self.assertEqual(nights["sale"], 3)
+        self.assertEqual(sum(nights.values()), 3)
+
     def test_forecast_is_separated_from_the_realised_figures(self):
         self._booking(self.airbnb, date(2098, 6, 10), date(2098, 6, 12))
         data = self._data()

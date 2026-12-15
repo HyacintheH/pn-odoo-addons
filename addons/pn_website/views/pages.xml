@@ -24,6 +24,26 @@
                         <p>
                             <a class="btn btn-primary btn-lg" href="/reserver">Book your stay</a>
                         </p>
+                        <p class="pn-hero-note">Book direct: no platform fees.</p>
+                    </div>
+                </section>
+                <section class="pn-direct pt32 pb32">
+                    <div class="container">
+                        <h2 class="pn-section-title">Why book direct?</h2>
+                        <div class="row">
+                            <div class="col-md-4 pb16">
+                                <h5>No platform fees</h5>
+                                <p>You book with us, with no service fees added by an intermediary.</p>
+                            </div>
+                            <div class="col-md-4 pb16">
+                                <h5>Direct contact</h5>
+                                <p>A question, a late arrival, some advice: we answer personally, within 24 hours.</p>
+                            </div>
+                            <div class="col-md-4 pb16">
+                                <h5>Holiday vouchers accepted</h5>
+                                <p>Pay with chèques-vacances (ANCV): contact us to arrange it.</p>
+                            </div>
+                        </div>
                     </div>
                 </section>
                 <section class="pt48 pb32">
@@ -131,6 +151,12 @@
                     <div class="container">
                         <h2 class="pn-section-title">Personal advice</h2>
                         <p>We are happy to recommend the best places to visit, restaurants to try and activities not to miss during your stay.</p>
+                        <p>Questions? We reply within 24 hours.</p>
+                        <t t-set="pn_contact" t-value="website.pn_contact()" />
+                        <p t-if="pn_contact" class="">
+                            <a class="btn btn-primary" t-att-href="pn_contact['tel']"><i class="fa fa-phone" role="img" aria-hidden="true" /> Call us</a>
+                            <a class="btn btn-outline-primary" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank"><i class="fa fa-whatsapp" role="img" aria-hidden="true" /> WhatsApp</a>
+                        </p>
                     </div>
                 </section>
                 <script type="application/ld+json" t-out="website.pn_json_ld()" />
@@ -650,6 +676,8 @@
     <template id="footer_custom_pn" inherit_id="website.footer_custom" name="Pause Normande footer">
         <xpath expr="//div[@id='footer']" position="replace">
             <div id="footer" class="oe_structure oe_structure_solo">
+                <t t-set="pn_contact" t-value="website.pn_contact()" />
+                <a t-if="pn_contact" class="pn-whatsapp" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank" aria-label="Write to us on WhatsApp"><i class="fa fa-whatsapp" role="img" aria-hidden="true" /></a>
                 <section class="s_text_block pt32 pb16">
                     <div class="container">
                         <div class="row">
@@ -658,6 +686,9 @@
                                 <p>Furnished tourist accommodation facing the cathedral of Sées.</p>
                                 <p t-if="res_company.city">
                                     <i class="fa fa-map-marker" role="img" aria-hidden="true" /> <span t-out="res_company.city" />
+                                </p>
+                                <p t-if="pn_contact">
+                                    <i class="fa fa-phone" role="img" aria-hidden="true" /> <a t-att-href="pn_contact['tel']" t-out="pn_contact['phone']" />
                                 </p>
                                 <p t-if="res_company.email">
                                     <i class="fa fa-envelope" role="img" aria-hidden="true" /> <a t-attf-href="mailto:#{res_company.email}" t-out="res_company.email" />
@@ -697,6 +728,13 @@
         <xpath expr="//div[@id='wrap']" position="inside">
             <section class="pt32 pb48 o_cc o_cc2">
                 <div class="container">
+                    <h2 class="pn-section-title">Quick contact</h2>
+                    <p>Questions? We reply within 24 hours.</p>
+                    <t t-set="pn_contact" t-value="website.pn_contact()" />
+                        <p t-if="pn_contact" class="">
+                            <a class="btn btn-primary" t-att-href="pn_contact['tel']"><i class="fa fa-phone" role="img" aria-hidden="true" /> Call us</a>
+                            <a class="btn btn-outline-primary" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank"><i class="fa fa-whatsapp" role="img" aria-hidden="true" /> WhatsApp</a>
+                        </p>
                     <h2 class="pn-section-title">Did you know?</h2>
                     <p>To make your getaways even smoother, Pause Normande accepts chèques-vacances (ANCV). We look forward to welcoming you!</p>
                     <h2 class="pn-section-title">Where to find us</h2>

@@ -153,3 +153,32 @@ class TestWebsite(HttpCase):
                 self.assertEqual(response.content[:2], b"\xff\xd8")
         self.assertIn("Photo credits", body)
         self.assertEqual(body.count("creativecommons.org/licenses/by-sa/"), 4)
+
+    def test_contact_links_follow_the_company_phone(self):
+        website = self.env.ref("website.default_website")
+        cases = {
+            "+33 1 99 00 00 00": "33199000000",
+            "01 99 00 00 00": "33199000000",
+            "0033 1 99 00 00 00": "33199000000",
+        }
+        for phone, expected in cases.items():
+            with self.subTest(phone=phone):
+                website.company_id.phone = phone
+                contact = website.pn_contact()
+                self.assertEqual(contact["tel"], f"tel:+{expected}")
+                self.assertEqual(contact["whatsapp"], f"https://wa.me/{expected}")
+        website.company_id.phone = False
+        self.assertEqual(website.pn_contact(), {})
+
+    def test_quick_contact_and_direct_booking_are_on_the_pages(self):
+        website = self.env.ref("website.default_website")
+        website.company_id.phone = "+33 1 99 00 00 00"
+        home = self.url_open("/").text
+        self.assertIn("pn-direct", home)
+        self.assertIn("Why book direct?", home)
+        self.assertIn("pn-hero-note", home)
+        for path in ("/", "/contactus"):
+            with self.subTest(path=path):
+                body = self.url_open(path).text
+                self.assertIn("tel:+33199000000", body)
+                self.assertIn("https://wa.me/33199000000", body)

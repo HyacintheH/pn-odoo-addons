@@ -1,4 +1,5 @@
 import json
+import re
 
 from markupsafe import Markup
 from odoo import models
@@ -9,6 +10,27 @@ AMENITIES = ["Wi-Fi", "Kitchen", "Garden", "Garage"]
 
 class Website(models.Model):
     _inherit = "website"
+
+    def pn_contact(self):
+        """Phone and WhatsApp links built from the company phone number."""
+        self.ensure_one()
+        phone = (self.company_id.phone or "").strip()
+        digits = re.sub(r"\D", "", phone)
+        if not digits:
+            return {}
+        if phone.startswith("+"):
+            international = digits
+        elif digits.startswith("00"):
+            international = digits[2:]
+        elif digits.startswith("0"):
+            international = "33" + digits[1:]
+        else:
+            international = digits
+        return {
+            "phone": phone,
+            "tel": f"tel:+{international}",
+            "whatsapp": f"https://wa.me/{international}",
+        }
 
     def pn_json_ld(self):
         """Structured data of the house for the search engines, from the company."""

@@ -28,6 +28,11 @@ class PnFinReport(models.Model):
         readonly=True,
         help="Draft invoice standing for a stay not yet paid.",
     )
+    nights = fields.Integer(
+        readonly=True,
+        help="Nights sold by the stay invoice, counted once on its first "
+        "non-tax line, so that sums are not multiplied by the number of lines.",
+    )
     currency_id = fields.Many2one("res.currency", readonly=True)
     amount = fields.Monetary(
         currency_field="currency_id",
@@ -57,6 +62,11 @@ class PnFinReport(models.Model):
                            ELSE 'purchase'
                        END AS kind,
                        am.pn_forecast AS is_forecast,
+                       CASE
+                           WHEN am.move_type = 'out_invoice' AND fl.id IS NOT NULL
+                           THEN COALESCE(pb.nights, 0)
+                           ELSE 0
+                       END AS nights,
                        cmp.currency_id AS currency_id,
                        CASE
                            WHEN am.move_type IN ('out_invoice', 'out_refund')
@@ -74,6 +84,25 @@ class PnFinReport(models.Model):
                       AND name = 'product_tourist_tax'
                       AND model = 'product.template'
                 ) tt ON TRUE
+                LEFT JOIN (
+                    SELECT invoice_id, SUM(nights) AS nights
+                    FROM pn_booking
+                    WHERE invoice_id IS NOT NULL
+                    GROUP BY invoice_id
+                ) pb ON pb.invoice_id = am.id
+                LEFT JOIN (
+                    SELECT l.move_id, MIN(l.id) AS id
+                    FROM account_move_line l
+                    LEFT JOIN product_product p ON p.id = l.product_id
+                    WHERE l.display_type = 'product'
+                      AND (p.product_tmpl_id IS NULL
+                           OR p.product_tmpl_id NOT IN (
+                               SELECT res_id FROM ir_model_data
+                               WHERE module = 'pn_base'
+                                 AND name = 'product_tourist_tax'
+                                 AND model = 'product.template'))
+                    GROUP BY l.move_id
+                ) fl ON fl.id = aml.id
                 WHERE (am.state = 'posted'
                        OR (am.state = 'draft' AND am.pn_forecast))
                   AND am.move_type IN
