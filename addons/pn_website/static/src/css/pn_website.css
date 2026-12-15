@@ -147,3 +147,49 @@
 .pn-icon-whatsapp::before {
     content: "\f232";
 }
+.pn-cal-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.5rem;
+}
+.pn-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+}
+.pn-cal-head {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+.pn-cal-day {
+    padding: 0.25rem 0;
+    border-radius: 0.25rem;
+    background: #e4efe1;
+}
+.pn-cal-blank {
+    background: none;
+}
+.pn-cal-past {
+    background: none;
+    opacity: 0.35;
+}
+.pn-cal-busy {
+    background: #d9b99b;
+    color: #5a3510;
+    text-decoration: line-through;
+}
+.pn-key-free::before,
+.pn-key-busy::before {
+    content: "";
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-right: 0.4rem;
+    border-radius: 0.2rem;
+    vertical-align: -0.1rem;
+    background: #e4efe1;
+}
+.pn-key-busy::before {
+    background: #d9b99b;
+}

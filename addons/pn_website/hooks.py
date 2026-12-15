@@ -39,6 +39,23 @@ PAGE_META = {
             ),
         },
     },
+    "/week-end-normandie": {
+        "en_US": {
+            "website_meta_title": "A weekend in Normandy: Sées, Alençon, the Perche",
+            "website_meta_description": (
+                "Ideas for a weekend in Normandy from Sées: the town on foot, "
+                "Alençon and its lace, the Perche and a day at the Mont-Saint-Michel."
+            ),
+        },
+        "fr_FR": {
+            "website_meta_title": "Un week-end en Normandie : Sées, Alençon, le Perche",
+            "website_meta_description": (
+                "Idées de week-end en Normandie depuis Sées : la ville à pied, "
+                "Alençon et sa dentelle, le Perche et une journée au "
+                "Mont-Saint-Michel."
+            ),
+        },
+    },
     "/activites": {
         "en_US": {
             "website_meta_title": "What to do around Sées",
@@ -193,6 +210,13 @@ def set_social_image(env):
         if not website.social_default_image:
             with file_open(SOCIAL_IMAGE, "rb") as image:
                 website.social_default_image = base64.b64encode(image.read())
+
+
+def enable_english(env):
+    """Offer the site in English too: language selector and hreflang links."""
+    english = env["res.lang"]._activate_lang("en_US")
+    for website in env["website"].search([]):
+        website.language_ids |= english
 
 
 def set_seo(env):

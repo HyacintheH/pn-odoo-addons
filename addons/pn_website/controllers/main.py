@@ -53,11 +53,9 @@ class PnWebsiteBooking(http.Controller):
         except (TypeError, ValueError):
             return default
 
-    @http.route("/pn/availability", type="http", auth="public", methods=["GET"])
-    def availability(self):
+    @staticmethod
+    def _busy_ranges():
         """Occupied dates only: no source, no name."""
-        if not _is_open():
-            raise NotFound()
         today = fields.Date.context_today(request.env["pn.booking"])
         events = (
             request.env["pn.channel.event"]
@@ -71,15 +69,24 @@ class PnWebsiteBooking(http.Controller):
                 order="date_from",
             )
         )
+        return [{"from": str(e.date_from), "to": str(e.date_to)} for e in events]
+
+    @http.route("/pn/availability", type="http", auth="public", methods=["GET"])
+    def availability(self):
+        if not _is_open():
+            raise NotFound()
         return request.make_json_response(
             {
-                "busy": [
-                    {"from": str(e.date_from), "to": str(e.date_to)} for e in events
-                ],
+                "busy": self._busy_ranges(),
                 "min_nights": _param("min_nights", 2),
                 "max_guests": _param("max_guests", 6),
             }
         )
+
+    @http.route("/pn/calendar", type="http", auth="public", methods=["GET"])
+    def calendar(self):
+        """Dates already taken, for the calendar shown even before booking opens."""
+        return request.make_json_response({"busy": self._busy_ranges()})
 
     @http.route("/pn/quote", type="http", auth="public", methods=["GET"])
     def quote(self, date_from=None, date_to=None, adults="2", children="0", **kw):

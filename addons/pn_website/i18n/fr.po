@@ -1146,6 +1146,7 @@ msgstr "Réglez avec des chèques-vacances (ANCV) : contactez-nous pour en conve
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 #: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
 msgid "Questions? We reply within 24 hours."
 msgstr "Une question ? Nous répondons sous 24 heures."
 
@@ -1164,3 +1165,83 @@ msgstr "Contact rapide"
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
 msgid "Write to us on WhatsApp"
 msgstr "Écrivez-nous sur WhatsApp"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "A weekend in Normandy"
+msgstr "Un week-end en Normandie"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Sées is a good base for a weekend: the town itself, then Alençon, the Perche and, for a long day out, the Mont-Saint-Michel."
+msgstr "Sées est une bonne base pour un week-end : la ville elle-même, puis Alençon, le Perche et, pour une longue journée, le Mont-Saint-Michel."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Sées, on foot"
+msgstr "Sées, à pied"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Start from the house: the Gothic cathedral, the old streets, the parks and the museum of religious art are all within walking distance."
+msgstr "Partez de la maison : la cathédrale gothique, les vieilles rues, les parcs et le musée d'art religieux sont tous accessibles à pied."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "See what to do in Sées"
+msgstr "Voir quoi faire à Sées"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Alençon"
+msgstr "Alençon"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "The prefecture of the Orne, about 25 minutes from Sées by car. It is known for its lace, a craft listed by UNESCO as intangible cultural heritage, and has a museum of fine arts and lace, a Gothic basilica and a pleasant old centre."
+msgstr "La préfecture de l'Orne, à environ 25 minutes de Sées en voiture. Elle est connue pour sa dentelle, un savoir-faire inscrit par l'UNESCO au patrimoine culturel immatériel, et compte un musée des beaux-arts et de la dentelle, une basilique gothique et un agréable centre ancien."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "The Perche"
+msgstr "Le Perche"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "To the east, the Parc naturel régional du Perche: hedged farmland, manor houses and forests, with the small towns of Mortagne-au-Perche and Bellême. Allow about 45 minutes from Sées."
+msgstr "À l'est, le Parc naturel régional du Perche : bocage, manoirs et forêts, avec les petites villes de Mortagne-au-Perche et de Bellême. Comptez environ 45 minutes depuis Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Mont-Saint-Michel"
+msgstr "Mont-Saint-Michel"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "A long day trip, roughly two hours by car each way. Leave early and plan the visit of the abbey and the bay."
+msgstr "Une longue journée d'excursion, environ deux heures de voiture à l'aller comme au retour. Partez tôt et prévoyez la visite de l'abbaye et de la baie."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "More ideas: a weekend in Normandy"
+msgstr "D'autres idées : un week-end en Normandie"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Availability"
+msgstr "Disponibilités"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "The calendar is indicative and updated regularly. Contact us to confirm your dates."
+msgstr "Le calendrier est indicatif et mis à jour régulièrement. Contactez-nous pour confirmer vos dates."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Available"
+msgstr "Disponible"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Not available"
+msgstr "Indisponible"

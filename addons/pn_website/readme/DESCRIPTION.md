@@ -12,3 +12,8 @@ anglais.
   plan du site généré par Odoo, bandeau d'information sur les cookies.
 - Aucune donnée personnelle dans le dépôt : les mentions légales lisent la
   fiche de la société.
+- **Calendrier des disponibilités** sur la page « Réserver » : les dates
+  prises, rien d'autre (ni plateforme, ni nom), mis à jour depuis les
+  calendriers importés.
+- **Anglais** à côté du français (sélecteur de langue, balises `hreflang`).
+- **Page « Un week-end en Normandie »** : idées autour de Sées.
