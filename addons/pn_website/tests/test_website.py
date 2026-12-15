@@ -141,3 +141,13 @@ class TestWebsite(HttpCase):
                 for values in PAGE_META[path].values():
                     self.assertTrue(values["website_meta_title"])
                     self.assertLessEqual(len(values["website_meta_description"]), 160)
+
+    def test_activities_photos_are_served_and_credited(self):
+        body = self.url_open("/activites").text
+        for image in ("roche-d-oetre", "carrouges", "saint-ceneri", "rabodanges"):
+            path = f"/pn_website/static/src/img/{image}.jpg"
+            with self.subTest(image=image):
+                self.assertIn(path, body)
+                self.assertEqual(self.url_open(path).status_code, 200)
+        self.assertIn("Photo credits", body)
+        self.assertEqual(body.count("creativecommons.org/licenses/by-sa/"), 4)

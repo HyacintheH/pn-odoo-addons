@@ -1042,3 +1042,63 @@ msgstr "Paris : 2 h 15 (par l'A28 et l'A11)"
 #: code:addons/pn_website/models/website.py:0
 msgid "Furnished tourist accommodation facing the cathedral of Sées, Normandy."
 msgstr "Meublé de tourisme face à la cathédrale de Sées, en Normandie."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Along the Orne and the Suisse Normande"
+msgstr "Le long de l'Orne et en Suisse Normande"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Within about an hour of the house, the Orne keeps some of its most beautiful landscapes and villages."
+msgstr "À environ une heure de la maison, l'Orne garde certains de ses plus beaux paysages et villages."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Photo credits"
+msgstr "Crédits photos"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Photographs from Wikimedia Commons, shared under the Creative Commons BY-SA licence:"
+msgstr "Photographies issues de Wikimedia Commons, partagées sous licence Creative Commons BY-SA :"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A rocky viewpoint above the Rouvre gorge, in the heart of the Suisse Normande. Marked trails lead to wide views over the wooded valley. Allow just over an hour from Sées."
+msgstr "Une avancée rocheuse au-dessus des gorges de la Rouvre, au cœur de la Suisse Normande. Des sentiers balisés mènent à de larges vues sur la vallée boisée. Comptez un peu plus d'une heure depuis Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "View of the wooded gorge from the Roche d'Oëtre"
+msgstr "Vue sur les gorges boisées depuis la Roche d'Oëtre"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A moated château of brick and stone built between the 14th and 17th centuries, in the Normandie-Maine regional park. Visit the rooms and stroll in the gardens. Less than an hour from Sées."
+msgstr "Un château à douves en brique et en pierre, bâti entre le XIVe et le XVIIe siècle, dans le parc naturel régional Normandie-Maine. Visitez les salles et promenez-vous dans les jardins. À moins d'une heure de Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The moat and brick towers of the Château de Carrouges"
+msgstr "Les douves et les tours de brique du château de Carrouges"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A village of stone houses on the banks of the Sarthe, listed among the Plus Beaux Villages de France and long loved by painters. Visit the chapel and its medieval frescoes. Less than an hour from Sées."
+msgstr "Un village de maisons en pierre au bord de la Sarthe, classé parmi les Plus Beaux Villages de France et aimé des peintres. Visitez la chapelle et ses fresques médiévales. À moins d'une heure de Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The stone bridge over the Sarthe at Saint-Céneri-le-Gérei"
+msgstr "Le pont de pierre sur la Sarthe à Saint-Céneri-le-Gérei"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A lake on the Orne, created by a dam in the 1960s and surrounded by woods. A swimming area and walking trails make it a pleasant break in summer. Allow just over an hour from Sées."
+msgstr "Un lac sur l'Orne, créé par un barrage dans les années 1960 et entouré de bois. Une zone de baignade et des sentiers de promenade en font une pause agréable l'été. Comptez un peu plus d'une heure depuis Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The swimming area of the Rabodanges lake"
+msgstr "La zone de baignade du lac de Rabodanges"
