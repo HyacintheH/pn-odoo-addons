@@ -39,6 +39,50 @@ PAGE_META = {
             ),
         },
     },
+    "/alencon": {
+        "en_US": {
+            "website_meta_title": "Alençon: lace and old streets near Sées",
+            "website_meta_description": (
+                "Visit Alençon, 25 minutes from Sées: its lace, its museum and its old centre."
+            ),
+        },
+        "fr_FR": {
+            "website_meta_title": "Alençon : dentelle et vieilles rues près de Sées",
+            "website_meta_description": (
+                "Visiter Alençon à 25 minutes de Sées : sa dentelle, son musée "
+                "et son centre ancien."
+            ),
+        },
+    },
+    "/le-perche": {
+        "en_US": {
+            "website_meta_title": "The Perche near Sées: manors, forests and small towns",
+            "website_meta_description": (
+                "Discover the Perche regional nature park, 45 minutes from Sées."
+            ),
+        },
+        "fr_FR": {
+            "website_meta_title": "Le Perche près de Sées : manoirs, forêts et petites villes",
+            "website_meta_description": (
+                "Découvrir le parc naturel régional du Perche, à 45 minutes de Sées."
+            ),
+        },
+    },
+    "/mont-saint-michel": {
+        "en_US": {
+            "website_meta_title": "Mont-Saint-Michel from Sées: a day trip",
+            "website_meta_description": (
+                "Plan a day at the Mont-Saint-Michel from Sées, about two hours by car."
+            ),
+        },
+        "fr_FR": {
+            "website_meta_title": "Mont-Saint-Michel depuis Sées : une journée",
+            "website_meta_description": (
+                "Organiser une journée au Mont-Saint-Michel depuis Sées, à environ "
+                "deux heures de route."
+            ),
+        },
+    },
     "/week-end-normandie": {
         "en_US": {
             "website_meta_title": "A weekend in Normandy: Sées, Alençon, the Perche",
