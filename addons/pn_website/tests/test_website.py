@@ -15,6 +15,9 @@ PAGES = [
 ]
 
 
+LEGAL_PAGES = ["/mentions-legales", "/conditions-de-location", "/confidentialite"]
+
+
 @tagged("post_install", "-at_install")
 class TestWebsite(HttpCase):
     def test_pages_are_public(self):
@@ -93,3 +96,26 @@ class TestWebsite(HttpCase):
         website.write({"social_facebook": "https://facebook.example/test"})
         body = self.url_open("/").text
         self.assertIn("https://facebook.example/test", body)
+
+    def test_pages_have_their_own_description(self):
+        # The default Odoo description must not be left on the public pages.
+        described = [p for p in PAGES if p not in LEGAL_PAGES]
+        for path in described:
+            with self.subTest(path=path):
+                html = self.url_open(path).text
+                match = re.search(r'<meta name="description" content="([^"]*)"', html)
+                self.assertTrue(match, "no description")
+                text = match.group(1)
+                self.assertNotIn("homepage of the website", text)
+                self.assertTrue(60 <= len(text) <= 160, len(text))
+
+    def test_descriptions_are_unique(self):
+        found = []
+        for path in PAGES:
+            if path in LEGAL_PAGES:
+                continue
+            html = self.url_open(path).text
+            found.append(
+                re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+            )
+        self.assertEqual(len(found), len(set(found)))
