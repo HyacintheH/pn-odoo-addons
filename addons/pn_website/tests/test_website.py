@@ -96,6 +96,8 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
             with self.subTest(url=url):
                 body = self.url_open(url).text
                 self.assertNotIn("555-555", body)
+                self.assertNotIn("yourcompany", body)
+                self.assertNotIn("Fake Buena", body)
                 self.assertNotIn("owner@example.test", body)
         self.assertIn("/contactus", self.url_open("/mentions-legales").text)
 
