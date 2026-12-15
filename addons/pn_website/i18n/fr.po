@@ -200,6 +200,7 @@ msgstr "Sées est à quelques minutes de l'A28 et de l'A88. Les informations d'a
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.legal
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+#: model:website.page,website_meta_title:pn_website.page_legal
 msgid "Legal notice"
 msgstr "Mentions légales"
 
@@ -211,6 +212,7 @@ msgstr "Le site est hébergé dans l'Union européenne."
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.terms
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+#: model:website.page,website_meta_title:pn_website.page_terms
 msgid "Rental terms"
 msgstr "Conditions de location"
 
@@ -257,6 +259,7 @@ msgstr "Les présentes conditions sont soumises au droit français. En cas de li
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.privacy
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+#: model:website.page,website_meta_title:pn_website.page_privacy
 msgid "Privacy and cookies"
 msgstr "Confidentialité et cookies"
 
@@ -1078,3 +1081,24 @@ msgstr "Réservez la maison de vacances à Sées : dates, tarif et conditions de
 #: model:website.page,website_meta_description:pn_website.page_faq
 msgid "Capacity, rates, equipment, pets, holiday vouchers, tourist tax and how to book: answers about the house in Sées."
 msgstr "Capacité, tarifs, équipements, animaux, chèques-vacances, taxe de séjour et réservation : les réponses sur la maison à Sées."
+
+#. module: pn_website
+#: model:website.page,website_meta_description:pn_website.page_legal
+msgid "Legal notice of Pause Normande: publisher, host and tourist accommodation registration."
+msgstr "Mentions légales de Pause Normande : éditeur, hébergeur et enregistrement du meublé de tourisme."
+
+#. module: pn_website
+#: model:website.page,website_meta_description:pn_website.page_terms
+msgid "Rental terms of the holiday house in Sées: booking, payment, cancellation, arrival and house rules."
+msgstr "Conditions de location de la maison de vacances à Sées : réservation, paiement, annulation, arrivée et règlement."
+
+#. module: pn_website
+#: model:website.page,website_meta_description:pn_website.page_privacy
+msgid "How Pause Normande handles your personal data and cookies when you visit the site or book."
+msgstr "Comment Pause Normande traite vos données personnelles et les cookies lors de la visite du site ou d'une réservation."
+
+#. module: pn_website
+#. odoo-python
+#: code:addons/pn_website/models/website.py:0
+msgid "Furnished tourist accommodation facing the cathedral of Sées, Normandy."
+msgstr "Meublé de tourisme face à la cathédrale de Sées, en Normandie."
