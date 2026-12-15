@@ -830,10 +830,14 @@
                         </t>
                     </div>
                 </section>
-                <section id="pn_calendar" class="pt32 pb48 o_cc o_cc2">
+                <section t-if="booking_open or request.env.user._is_internal()" id="pn_calendar" class="pt32 pb48 o_cc o_cc2">
                     <div class="container">
                         <h2 class="pn-section-title">Availability</h2>
                         <p>The calendar is indicative and updated regularly. Contact us to confirm your dates.</p>
+                        <div class="pn-cal-nav">
+                            <button type="button" id="pn_cal_prev" class="btn btn-outline-primary btn-sm" title="Previous months">‹</button>
+                            <button type="button" id="pn_cal_next" class="btn btn-outline-primary btn-sm" title="Next months">›</button>
+                        </div>
                         <div id="pn_calendar_grid" class="pn-cal-months" />
                         <ul class="list-inline small pt16">
                             <li class="list-inline-item pn-key-free">Available</li>

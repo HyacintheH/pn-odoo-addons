@@ -259,6 +259,7 @@ def set_social_image(env):
 def enable_english(env):
     """Offer the site in English too: language selector and hreflang links."""
     english = env["res.lang"]._activate_lang("en_US")
+    english.name = "English"
     for website in env["website"].search([]):
         website.language_ids |= english
 

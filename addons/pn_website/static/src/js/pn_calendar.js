@@ -2,10 +2,14 @@
 (function () {
     "use strict";
     var box = document.getElementById("pn_calendar_grid");
-    if (!box) {
+    var prev = document.getElementById("pn_cal_prev");
+    var next = document.getElementById("pn_cal_next");
+    if (!box || !prev || !next) {
         return;
     }
-    var MONTHS = 6;
+    var SHOWN = 2;
+    var AHEAD = 12;
+    var start = 0;
     var lang = document.documentElement.lang || "fr-FR";
     var busy = {};
 
@@ -44,7 +48,7 @@
         var today = key(now);
         var busyLabel = (document.querySelector(".pn-key-busy") || {}).textContent || "";
         box.textContent = "";
-        for (var m = 0; m !== MONTHS; m += 1) {
+        for (var m = start; m !== start + SHOWN; m += 1) {
             var first = new Date(now.getFullYear(), now.getMonth() + m, 1);
             var month = element("div", "pn-cal-month");
             month.appendChild(
@@ -80,7 +84,19 @@
             month.appendChild(grid);
             box.appendChild(month);
         }
+        prev.disabled = start === 0;
+        next.disabled = start + SHOWN >= AHEAD;
     }
+    function move(step) {
+        start = Math.max(0, Math.min(AHEAD - SHOWN, start + step));
+        render();
+    }
+    prev.addEventListener("click", function () {
+        move(-SHOWN);
+    });
+    next.addEventListener("click", function () {
+        move(SHOWN);
+    });
 
     fetch("/pn/calendar")
         .then(function (response) {

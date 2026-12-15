@@ -185,9 +185,9 @@ class TestBookingFlow(HttpCase):
         self.env["pn.booking"]._cron_release_holds()
         self.assertEqual(booking.state, "confirmed")
 
-    def test_calendar_is_public_and_shows_dates_only(self):
+    def test_calendar_follows_the_booking_opening(self):
         params = self.env["ir.config_parameter"].sudo()
-        params.set_param("pn_website.booking_open", "0")
+        params.set_param("pn_website.booking_open", "1")
         self.env["pn.channel.event"].create(
             {
                 "channel_id": self.airbnb.id,
@@ -205,3 +205,9 @@ class TestBookingFlow(HttpCase):
         self.assertNotIn("someone", body.text)
         page = self.url_open("/reserver").text
         self.assertIn("pn_calendar_grid", page)
+        params.set_param("pn_website.booking_open", "0")
+        self.assertEqual(self.url_open("/pn/calendar").status_code, 404)
+        self.assertNotIn("pn_calendar_grid", self.url_open("/reserver").text)
+        self.authenticate("admin", "admin")
+        self.assertEqual(self.url_open("/pn/calendar").status_code, 200)
+        self.assertIn("pn_calendar_grid", self.url_open("/reserver").text)

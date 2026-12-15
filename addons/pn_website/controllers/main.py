@@ -85,7 +85,9 @@ class PnWebsiteBooking(http.Controller):
 
     @http.route("/pn/calendar", type="http", auth="public", methods=["GET"])
     def calendar(self):
-        """Dates already taken, for the calendar shown even before booking opens."""
+        """Dates already taken, for the booking page (staff can preview it)."""
+        if not _is_open() and not request.env.user._is_internal():
+            raise NotFound()
         return request.make_json_response({"busy": self._busy_ranges()})
 
     @http.route("/pn/quote", type="http", auth="public", methods=["GET"])
