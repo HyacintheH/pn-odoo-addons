@@ -27,13 +27,15 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "The house, the equipment and guest reviews",
             "website_meta_description": (
-                "Discover the house, its equipment and what our guests say. In Sées, minutes from the A28 and A88 motorways."
+                "Discover the house, its equipment and what our guests say. In "
+                "Sées, minutes from the A28 and A88 motorways."
             ),
         },
         "fr_FR": {
             "website_meta_title": "La maison, les équipements et les avis",
             "website_meta_description": (
-                "Découvrez la maison, ses équipements et les avis de nos voyageurs. À Sées, à quelques minutes des autoroutes A28 et A88."
+                "Découvrez la maison, ses équipements et les avis de nos "
+                "voyageurs. À Sées, à quelques minutes des autoroutes A28 et A88."
             ),
         },
     },
@@ -41,13 +43,16 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "What to do around Sées",
             "website_meta_description": (
-                "Cathedral, museums, parks, the Normandie-Maine natural park, Haras national du Pin: ideas for visits and walks around Sées."
+                "Cathedral, museums, parks, the Normandie-Maine natural park, "
+                "Haras national du Pin: ideas for visits and walks around Sées."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Que faire autour de Sées",
             "website_meta_description": (
-                "Cathédrale, musée, parcs, parc naturel régional Normandie-Maine, haras national du Pin : idées de visites et de balades autour de Sées."
+                "Cathédrale, musée, parcs, parc naturel régional Normandie-Maine, "
+                "haras national du Pin : idées de visites et de balades autour de "
+                "Sées."
             ),
         },
     },
@@ -55,13 +60,16 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "Artist residency and recording studio in Normandy",
             "website_meta_description": (
-                "A house for creation: plug in your equipment and record in a space with controlled acoustics, in Sées, Normandy."
+                "A house for creation: plug in your equipment and record in a "
+                "space with controlled acoustics, in Sées, Normandy."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Résidence d'artistes et studio d'enregistrement en Normandie",
             "website_meta_description": (
-                "Un lieu pensé pour la création : branchez votre matériel et enregistrez dans un espace à l'acoustique maîtrisée, à Sées en Normandie."
+                "Un lieu pensé pour la création : branchez votre matériel et "
+                "enregistrez dans un espace à l'acoustique maîtrisée, à Sées en "
+                "Normandie."
             ),
         },
     },
@@ -75,7 +83,8 @@ PAGE_META = {
         "fr_FR": {
             "website_meta_title": "Réserver votre séjour",
             "website_meta_description": (
-                "Réservez la maison de vacances à Sées : dates, tarif et conditions de réservation."
+                "Réservez la maison de vacances à Sées : dates, tarif et "
+                "conditions de réservation."
             ),
         },
     },
@@ -83,13 +92,15 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "Frequently asked questions",
             "website_meta_description": (
-                "Capacity, rates, equipment, pets, holiday vouchers, tourist tax and how to book: answers about the house in Sées."
+                "Capacity, rates, equipment, pets, holiday vouchers, tourist tax "
+                "and how to book: answers about the house in Sées."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Questions fréquentes",
             "website_meta_description": (
-                "Capacité, tarifs, équipements, animaux, chèques-vacances, taxe de séjour et réservation : les réponses sur la maison à Sées."
+                "Capacité, tarifs, équipements, animaux, chèques-vacances, taxe de "
+                "séjour et réservation : les réponses sur la maison à Sées."
             ),
         },
     },
@@ -97,13 +108,15 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "Legal notice",
             "website_meta_description": (
-                "Legal notice of Pause Normande: publisher, host and tourist accommodation registration."
+                "Legal notice of Pause Normande: publisher, host and tourist "
+                "accommodation registration."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Mentions légales",
             "website_meta_description": (
-                "Mentions légales de Pause Normande : éditeur, hébergeur et enregistrement du meublé de tourisme."
+                "Mentions légales de Pause Normande : éditeur, hébergeur et "
+                "enregistrement du meublé de tourisme."
             ),
         },
     },
@@ -111,13 +124,15 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "Rental terms",
             "website_meta_description": (
-                "Rental terms of the holiday house in Sées: booking, payment, cancellation, arrival and house rules."
+                "Rental terms of the holiday house in Sées: booking, payment, "
+                "cancellation, arrival and house rules."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Conditions de location",
             "website_meta_description": (
-                "Conditions de location de la maison de vacances à Sées : réservation, paiement, annulation, arrivée et règlement."
+                "Conditions de location de la maison de vacances à Sées : "
+                "réservation, paiement, annulation, arrivée et règlement."
             ),
         },
     },
@@ -125,13 +140,15 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "Privacy and cookies",
             "website_meta_description": (
-                "How Pause Normande handles your personal data and cookies when you visit the site or book."
+                "How Pause Normande handles your personal data and cookies when "
+                "you visit the site or book."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Confidentialité et cookies",
             "website_meta_description": (
-                "Comment Pause Normande traite vos données personnelles et les cookies lors de la visite du site ou d'une réservation."
+                "Comment Pause Normande traite vos données personnelles et les "
+                "cookies lors de la visite du site ou d'une réservation."
             ),
         },
     },
