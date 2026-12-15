@@ -1403,3 +1403,13 @@ msgstr "En savoir plus sur le Perche"
 #: model_terms:ir.ui.view,arch_db:pn_website.weekend
 msgid "More about the Mont-Saint-Michel"
 msgstr "En savoir plus sur le Mont-Saint-Michel"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Previous months"
+msgstr "Mois précédents"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Next months"
+msgstr "Mois suivants"

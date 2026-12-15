@@ -10,6 +10,11 @@
     <template id="no_brand_promotion" inherit_id="website.layout" name="No Odoo promotion">
         <xpath expr="//t[@t-call='web.brand_promotion']" position="replace" />
     </template>
+    <template id="footer_copyright_name" inherit_id="website.layout" priority="20" name="Copyright with the company name">
+        <xpath expr="//footer//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name me-2 small">Copyright &amp;copy; <t t-out="res_company.name" /></span>
+        </xpath>
+    </template>
     <record id="portal.user_sign_in" model="ir.ui.view">
         <field name="active" eval="False" />
     </record>
@@ -830,10 +835,14 @@
                         </t>
                     </div>
                 </section>
-                <section id="pn_calendar" class="pt32 pb48 o_cc o_cc2">
+                <section t-if="booking_open or request.env.user._is_internal()" id="pn_calendar" class="pt32 pb48 o_cc o_cc2">
                     <div class="container">
                         <h2 class="pn-section-title">Availability</h2>
                         <p>The calendar is indicative and updated regularly. Contact us to confirm your dates.</p>
+                        <div class="pn-cal-nav">
+                            <button type="button" id="pn_cal_prev" class="btn btn-outline-primary btn-sm" title="Previous months">‹</button>
+                            <button type="button" id="pn_cal_next" class="btn btn-outline-primary btn-sm" title="Next months">›</button>
+                        </div>
                         <div id="pn_calendar_grid" class="pn-cal-months" />
                         <ul class="list-inline small pt16">
                             <li class="list-inline-item pn-key-free">Available</li>
