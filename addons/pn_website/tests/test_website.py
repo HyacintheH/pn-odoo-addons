@@ -3,12 +3,13 @@ import re
 
 from odoo.tests import HttpCase, tagged
 
-from ..hooks import PAGE_META
+from ..hooks import PAGE_META, enable_english
 
 PAGES = [
     "/",
     "/a-propos",
     "/activites",
+    "/week-end-normandie",
     "/studio-enregistrement-musique-normandie",
     "/faq",
     "/reserver",
@@ -19,7 +20,7 @@ PAGES = [
 
 
 @tagged("post_install", "-at_install")
-class TestWebsite(HttpCase):
+class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
     def test_pages_are_public(self):
         for path in PAGES:
             with self.subTest(path=path):
@@ -193,3 +194,10 @@ class TestWebsite(HttpCase):
                 body = self.url_open(path).text
                 self.assertIn("tel:+33199000000", body)
                 self.assertIn("https://wa.me/33199000000", body)
+
+    def test_english_can_be_enabled_next_to_french(self):
+        enable_english(self.env)
+        website = self.env.ref("website.default_website")
+        self.assertIn("en_US", website.language_ids.mapped("code"))
+        body = self.url_open("/week-end-normandie").text
+        self.assertIn("A weekend in Normandy", body)

@@ -330,6 +330,9 @@
                                 <p>A picturesque region of hills, gorges and deep valleys around the Roche d'Oëtre, part of the regional park. Hiking, kayaking on the Rouvre, climbing, the Rouvre gorges and the village of Clécy.</p>
                             </div>
                         </div>
+                        <p class="pt16">
+                            <a href="/week-end-normandie">More ideas: a weekend in Normandy</a>
+                        </p>
                     </div>
                 </section>
                 <section class="pt48 pb32">
@@ -386,6 +389,66 @@
                             <li><a href="https://commons.wikimedia.org/wiki/File:Saint-Cen%C3%A9ri-Le-Gerei_Pont_sur_la_Sarthe.jpg" rel="noopener" target="_blank">Saint-Céneri-le-Gérei</a> · Martpan · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li>
                             <li><a href="https://commons.wikimedia.org/wiki/File:Lac_de_Rabodanges_-_Swimming_area.jpg" rel="noopener" target="_blank">Lac de Rabodanges</a> · Babylon77 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></li>
                         </ul>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <!-- Weekend ideas around Sées -->
+    <template id="weekend" name="A weekend in Normandy">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/suisse-normande.webp');">
+                    <div class="container">
+                        <h1>A weekend in Normandy</h1>
+                    </div>
+                </section>
+                <section class="pt48 pb32">
+                    <div class="container">
+                        <p class="lead">Sées is a good base for a weekend: the town itself, then Alençon, the Perche and, for a long day out, the Mont-Saint-Michel.</p>
+                        <div class="row pt16">
+                            <div class="col-md-6 pb16">
+                                <div class="card pn-card h-100">
+                                    <div class="card-body">
+                                        <h5>Sées, on foot</h5>
+                                        <p>Start from the house: the Gothic cathedral, the old streets, the parks and the museum of religious art are all within walking distance.</p>
+                                        <p>
+                                            <a href="/activites">See what to do in Sées</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 pb16">
+                                <div class="card pn-card h-100">
+                                    <div class="card-body">
+                                        <h5>Alençon</h5>
+                                        <p>The prefecture of the Orne, about 25 minutes from Sées by car. It is known for its lace, a craft listed by UNESCO as intangible cultural heritage, and has a museum of fine arts and lace, a Gothic basilica and a pleasant old centre.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 pb16">
+                                <div class="card pn-card h-100">
+                                    <div class="card-body">
+                                        <h5>The Perche</h5>
+                                        <p>To the east, the Parc naturel régional du Perche: hedged farmland, manor houses and forests, with the small towns of Mortagne-au-Perche and Bellême. Allow about 45 minutes from Sées.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 pb16">
+                                <div class="card pn-card h-100">
+                                    <div class="card-body">
+                                        <h5>Mont-Saint-Michel</h5>
+                                        <p>A long day trip, roughly two hours by car each way. Leave early and plan the visit of the abbey and the bay.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Questions? We reply within 24 hours.</p>
+                        <t t-set="pn_contact" t-value="website.pn_contact()" />
+                        <p t-if="pn_contact">
+                            <a class="btn btn-primary pn-icon-phone" t-att-href="pn_contact['tel']">Call us</a>
+                            <a class="btn btn-outline-primary pn-icon-whatsapp" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank">WhatsApp</a>
+                        </p>
                     </div>
                 </section>
             </div>
@@ -669,6 +732,17 @@
                         </t>
                     </div>
                 </section>
+                <section id="pn_calendar" class="pt32 pb48 o_cc o_cc2">
+                    <div class="container">
+                        <h2 class="pn-section-title">Availability</h2>
+                        <p>The calendar is indicative and updated regularly. Contact us to confirm your dates.</p>
+                        <div id="pn_calendar_grid" class="pn-cal-months" />
+                        <ul class="list-inline small pt16">
+                            <li class="list-inline-item pn-key-free">Available</li>
+                            <li class="list-inline-item pn-key-busy">Not available</li>
+                        </ul>
+                    </div>
+                </section>
             </div>
         </t>
     </template>
@@ -700,6 +774,9 @@
                             </div>
                             <div class="col-lg-6 pt16 pb16">
                                 <ul class="list-unstyled">
+                                    <li>
+                                        <a href="/week-end-normandie">A weekend in Normandy</a>
+                                    </li>
                                     <li>
                                         <a href="/faq">FAQ</a>
                                     </li>
@@ -769,6 +846,11 @@
         <field name="url">/reserver</field>
         <field name="is_published" eval="True" />
         <field name="view_id" ref="booking" />
+    </record>
+    <record id="page_weekend" model="website.page">
+        <field name="url">/week-end-normandie</field>
+        <field name="is_published" eval="True" />
+        <field name="view_id" ref="weekend" />
     </record>
     <record id="page_faq" model="website.page">
         <field name="url">/faq</field>

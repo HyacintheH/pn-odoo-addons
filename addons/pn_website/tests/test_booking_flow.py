@@ -184,3 +184,24 @@ class TestBookingFlow(HttpCase):
         booking.hold_until = fields.Datetime.now() - timedelta(minutes=1)
         self.env["pn.booking"]._cron_release_holds()
         self.assertEqual(booking.state, "confirmed")
+
+    def test_calendar_is_public_and_shows_dates_only(self):
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_param("pn_website.booking_open", "0")
+        self.env["pn.channel.event"].create(
+            {
+                "channel_id": self.airbnb.id,
+                "date_from": self._day(100),
+                "date_to": self._day(104),
+                "summary": "Reserved by someone",
+            }
+        )
+        body = self.url_open("/pn/calendar")
+        self.assertEqual(body.status_code, 200)
+        self.assertIn(
+            {"from": str(self._day(100)), "to": str(self._day(104))},
+            body.json()["busy"],
+        )
+        self.assertNotIn("someone", body.text)
+        page = self.url_open("/reserver").text
+        self.assertIn("pn_calendar_grid", page)
