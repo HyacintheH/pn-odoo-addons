@@ -73,6 +73,12 @@ class TestWebsite(HttpCase):
         response = self.url_open(css[0])
         self.assertEqual(response.status_code, 200)
         self.assertIn("pn-hero", response.text)
+        for path in PAGES:
+            for src in set(re.findall(r"/pn_website/static/src/img/[\w.-]+", self.url_open(path).text)):
+                with self.subTest(path=path, src=src):
+                    image = self.url_open(src)
+                    self.assertEqual(image.status_code, 200)
+                    self.assertTrue(image.headers["Content-Type"].startswith("image/"))
 
     def test_default_footer_and_signin_are_hidden(self):
         body = self.url_open("/").text
@@ -145,12 +151,13 @@ class TestWebsite(HttpCase):
     def test_activities_photos_are_served_and_credited(self):
         body = self.url_open("/activites").text
         for image in ("roche-d-oetre", "carrouges", "saint-ceneri", "rabodanges"):
-            path = f"/pn_website/static/src/img/{image}.jpg"
+            path = f"/pn_website/static/src/img/{image}.webp"
             with self.subTest(image=image):
                 self.assertIn(path, body)
                 response = self.url_open(path)
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.content[:2], b"\xff\xd8")
+                self.assertEqual(response.content[:4], b"RIFF")
+                self.assertEqual(response.content[8:12], b"WEBP")
         self.assertIn("Photo credits", body)
         self.assertEqual(body.count("creativecommons.org/licenses/by-sa/"), 4)
 
