@@ -74,7 +74,11 @@ class TestWebsite(HttpCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("pn-hero", response.text)
         for path in PAGES:
-            for src in set(re.findall(r"/pn_website/static/src/img/[\w.-]+", self.url_open(path).text)):
+            for src in set(
+                re.findall(
+                    r"/pn_website/static/src/img/[\w.-]+", self.url_open(path).text
+                )
+            ):
                 with self.subTest(path=path, src=src):
                     image = self.url_open(src)
                     self.assertEqual(image.status_code, 200)
