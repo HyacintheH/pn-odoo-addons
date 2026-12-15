@@ -148,6 +148,8 @@ class TestWebsite(HttpCase):
             path = f"/pn_website/static/src/img/{image}.jpg"
             with self.subTest(image=image):
                 self.assertIn(path, body)
-                self.assertEqual(self.url_open(path).status_code, 200)
+                response = self.url_open(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.content[:2], b"\xff\xd8")
         self.assertIn("Photo credits", body)
         self.assertEqual(body.count("creativecommons.org/licenses/by-sa/"), 4)
