@@ -502,6 +502,8 @@ msgstr "Canal"
 #. module: pn_fin_dashboard
 #. odoo-javascript
 #: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: model:ir.model.fields,field_description:pn_fin_dashboard.field_pn_fin_report__nights
+#: model_terms:ir.ui.view,arch_db:pn_fin_dashboard.pn_fin_report_view_list
 msgid "Nights"
 msgstr "Nuits"
 
@@ -540,3 +542,8 @@ msgstr "Factures prévisionnelles"
 #: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
 msgid "pts vs last month"
 msgstr "pts vs mois précédent"
+
+#. module: pn_fin_dashboard
+#: model:ir.model.fields,help:pn_fin_dashboard.field_pn_fin_report__nights
+msgid "Nights sold by the stay invoice, counted once on its first non-tax line, so that sums are not multiplied by the number of lines."
+msgstr "Nuits vendues par la facture du séjour, comptées une seule fois sur sa première ligne hors taxe, pour que les sommes ne soient pas multipliées par le nombre de lignes."

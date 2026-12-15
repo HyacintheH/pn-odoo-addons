@@ -1102,3 +1102,65 @@ msgstr "Un lac sur l'Orne, créé par un barrage dans les années 1960 et entour
 #: model_terms:ir.ui.view,arch_db:pn_website.activities
 msgid "The swimming area of the Rabodanges lake"
 msgstr "La zone de baignade du lac de Rabodanges"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Book direct: no platform fees."
+msgstr "Réservez en direct : sans frais de plateforme."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Why book direct?"
+msgstr "Pourquoi réserver en direct ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "No platform fees"
+msgstr "Sans frais de plateforme"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "You book with us, with no service fees added by an intermediary."
+msgstr "Vous réservez auprès de nous, sans frais de service ajoutés par un intermédiaire."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Direct contact"
+msgstr "Un contact direct"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A question, a late arrival, some advice: we answer personally, within 24 hours."
+msgstr "Une question, une arrivée tardive, un conseil : nous répondons personnellement, sous 24 heures."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Holiday vouchers accepted"
+msgstr "Chèques-vacances acceptés"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Pay with chèques-vacances (ANCV): contact us to arrange it."
+msgstr "Réglez avec des chèques-vacances (ANCV) : contactez-nous pour en convenir."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Questions? We reply within 24 hours."
+msgstr "Une question ? Nous répondons sous 24 heures."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Call us"
+msgstr "Appelez-nous"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Quick contact"
+msgstr "Contact rapide"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Write to us on WhatsApp"
+msgstr "Écrivez-nous sur WhatsApp"

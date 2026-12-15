@@ -157,6 +157,17 @@ class TestFinDashboard(TransactionCase):
         self.assertEqual(totals["purchase"], 90)
         self.assertEqual(totals["tourist_tax"], 10)
 
+    def test_report_counts_the_nights_once_per_stay(self):
+        self._booking(self.airbnb, date(2098, 7, 10), date(2098, 7, 13))
+        rows = self.env["pn.fin.report"]._read_group(
+            [("date", ">=", "2098-07-01"), ("date", "<=", "2098-07-31")],
+            ["kind"],
+            ["nights:sum"],
+        )
+        nights = dict(rows)
+        self.assertEqual(nights["sale"], 3)
+        self.assertEqual(sum(nights.values()), 3)
+
     def test_presets(self):
         keys = [preset["key"] for preset in self.service.period_presets()]
         self.assertEqual(

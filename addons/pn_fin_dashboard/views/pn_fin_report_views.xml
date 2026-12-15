@@ -73,6 +73,7 @@
                 <field name="date" type="row" interval="month" />
                 <field name="kind" type="col" />
                 <field name="amount" type="measure" />
+                <field name="nights" type="measure" />
             </pivot>
         </field>
     </record>
@@ -97,6 +98,7 @@
                 <field name="partner_id" />
                 <field name="account_id" />
                 <field name="kind" />
+                <field name="nights" sum="Nights" />
                 <field name="amount" sum="Total" />
                 <field name="currency_id" column_invisible="1" />
             </list>
