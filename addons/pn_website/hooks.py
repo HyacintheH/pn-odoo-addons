@@ -25,8 +25,8 @@ def set_homepage_meta(env):
     update it. The website also holds its own copy of it: write every page of the
     home URL, in each installed language.
     """
-    homes = env["website.page"].with_context(active_test=False).search(
-        [("url", "=", "/")]
+    homes = (
+        env["website.page"].with_context(active_test=False).search([("url", "=", "/")])
     )
     for code, values in HOME_META.items():
         if env["res.lang"].search_count([("code", "=", code), ("active", "=", True)]):
