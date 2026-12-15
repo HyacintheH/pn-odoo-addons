@@ -112,8 +112,8 @@ msgstr "Sées est une petite ville cathédrale de l'Orne, aux portes du Parc nat
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.about
-msgid "The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Linen can be provided on request."
-msgstr "La maison compte trois chambres, une cuisine équipée, un jardin, la fibre, des jeux de société et un lit bébé. Le linge peut être fourni sur demande."
+msgid "The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Bed linen and towels are included."
+msgstr "La maison compte trois chambres, une cuisine équipée, un jardin, la fibre, des jeux de société et un lit bébé. Le linge de lit et les serviettes sont inclus."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.about
@@ -203,8 +203,8 @@ msgstr "Mentions légales"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.legal
-msgid "The site is hosted in the European Union."
-msgstr "Le site est hébergé dans l'Union européenne."
+msgid "Hosting: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, +49 9831 505-0."
+msgstr "Hébergement : Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne, +49 9831 505-0."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.terms
@@ -219,7 +219,7 @@ msgstr "Réservation et paiement"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.terms
-msgid "A booking is confirmed when the 30% deposit is paid. The balance is paid before the arrival. Prices are in euros, the tourist tax is added per adult and per night."
+msgid "A booking is confirmed when the 30% deposit is paid. The balance is paid before arrival. Prices are in euros; the tourist tax is added per adult and per night."
 msgstr "Une réservation est confirmée au paiement de l'acompte de 30 %. Le solde est réglé avant l'arrivée. Les prix sont en euros, la taxe de séjour s'ajoute par adulte et par nuit."
 
 #. module: pn_website
@@ -854,7 +854,7 @@ msgstr "Plug & play"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Concentrate on the music, the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session."
+msgid "Concentrate on the music: the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session."
 msgstr "Concentrez-vous sur la musique, l'acoustique est déjà prête. Vous n'avez qu'à brancher votre ordinateur, sortir vos micros et vos instruments, et lancer votre session."
 
 #. module: pn_website
@@ -1224,7 +1224,7 @@ msgstr "Mont-Saint-Michel"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.weekend
-msgid "A long day trip, roughly two hours by car each way. Leave early and plan the visit of the abbey and the bay."
+msgid "A long day trip, roughly two hours by car each way. Leave early and plan time for the abbey and the bay."
 msgstr "Une longue journée d'excursion, environ deux heures de voiture à l'aller comme au retour. Partez tôt et prévoyez la visite de l'abbaye et de la baie."
 
 #. module: pn_website
@@ -1356,7 +1356,7 @@ msgstr "Une journée au Mont-Saint-Michel"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
-msgid "The Mont-Saint-Michel is roughly two hours by car from Sées, each way. It is a long day, but one that stays in memory."
+msgid "The Mont-Saint-Michel is roughly two hours by car from Sées, each way. It is a long day, but one you will remember."
 msgstr "Le Mont-Saint-Michel est à environ deux heures de route de Sées, à l'aller comme au retour. La journée est longue, mais elle reste en mémoire."
 
 #. module: pn_website
@@ -1386,7 +1386,7 @@ msgstr "Une option plus courte"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
-msgid "If two hours of road is too much, the Suisse Normande and the Orne valley are much closer."
+msgid "If two hours on the road is too much, the Suisse Normande and the Orne valley are much closer."
 msgstr "Si deux heures de route, c'est trop, la Suisse Normande et la vallée de l'Orne sont bien plus proches."
 
 #. module: pn_website

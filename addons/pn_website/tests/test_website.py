@@ -107,6 +107,10 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
                     self.assertNotIn("owner@example.test", body)
         self.assertIn("/contactus", self.url_open("/mentions-legales").text)
 
+    def test_legal_notice_names_the_host(self):
+        body = self.url_open("/mentions-legales").text
+        self.assertIn("Hetzner Online GmbH", body)
+
     def test_content_sections_are_present(self):
         home = self.url_open("/").text
         self.assertIn("Our services", home)
