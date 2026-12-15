@@ -136,3 +136,14 @@
     color: #fff;
     filter: brightness(0.92);
 }
+.pn-icon-phone::before,
+.pn-icon-whatsapp::before {
+    font-family: FontAwesome;
+    margin-right: 0.4rem;
+}
+.pn-icon-phone::before {
+    content: "\f095";
+}
+.pn-icon-whatsapp::before {
+    content: "\f232";
+}

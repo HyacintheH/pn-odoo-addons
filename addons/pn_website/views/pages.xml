@@ -154,8 +154,8 @@
                         <p>Questions? We reply within 24 hours.</p>
                         <t t-set="pn_contact" t-value="website.pn_contact()" />
                         <p t-if="pn_contact" class="">
-                            <a class="btn btn-primary" t-att-href="pn_contact['tel']"><i class="fa fa-phone" role="img" aria-hidden="true" /> Call us</a>
-                            <a class="btn btn-outline-primary" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank"><i class="fa fa-whatsapp" role="img" aria-hidden="true" /> WhatsApp</a>
+                            <a class="btn btn-primary pn-icon-phone" t-att-href="pn_contact['tel']">Call us</a>
+                            <a class="btn btn-outline-primary pn-icon-whatsapp" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank">WhatsApp</a>
                         </p>
                     </div>
                 </section>
@@ -732,8 +732,8 @@
                     <p>Questions? We reply within 24 hours.</p>
                     <t t-set="pn_contact" t-value="website.pn_contact()" />
                         <p t-if="pn_contact" class="">
-                            <a class="btn btn-primary" t-att-href="pn_contact['tel']"><i class="fa fa-phone" role="img" aria-hidden="true" /> Call us</a>
-                            <a class="btn btn-outline-primary" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank"><i class="fa fa-whatsapp" role="img" aria-hidden="true" /> WhatsApp</a>
+                            <a class="btn btn-primary pn-icon-phone" t-att-href="pn_contact['tel']">Call us</a>
+                            <a class="btn btn-outline-primary pn-icon-whatsapp" t-att-href="pn_contact['whatsapp']" rel="noopener" target="_blank">WhatsApp</a>
                         </p>
                     <h2 class="pn-section-title">Did you know?</h2>
                     <p>To make your getaways even smoother, Pause Normande accepts chèques-vacances (ANCV). We look forward to welcoming you!</p>
