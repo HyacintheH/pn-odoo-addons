@@ -34,6 +34,12 @@
                             <a class="btn btn-primary btn-lg" href="/reserver">Book your stay</a>
                         </p>
                         <p class="pn-hero-note">Book direct: no platform fees.</p>
+                        <div class="pn-hero-stars">
+                            <div class="pn-stars" aria-hidden="true">
+                                <i class="fa fa-star" /><i class="fa fa-star" /><i class="fa fa-star" />
+                            </div>
+                            <p>Classified three-star furnished tourist accommodation</p>
+                        </div>
                     </div>
                 </section>
                 <section class="pn-direct pt32 pb32">
