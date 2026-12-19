@@ -198,3 +198,16 @@
 .pn-key-busy::before {
     background: #d9b99b;
 }
+.pn-hero-stars {
+    margin-top: 1.5rem;
+}
+.pn-hero-stars .pn-stars {
+    color: #f2b84b;
+    font-size: 1.4rem;
+    letter-spacing: 0.15rem;
+}
+.pn-hero-stars p {
+    margin: 0;
+    font-size: 1.05rem;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
