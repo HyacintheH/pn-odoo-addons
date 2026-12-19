@@ -25,5 +25,7 @@ class ResCompany(models.Model):
             value = company.pn_reviews_widget_id
             if value and not re.fullmatch(r"[0-9a-fA-F-]{8,64}", value):
                 raise ValidationError(
-                    self.env._("The reviews widget ID looks like 1a2b3c4d-1234-abcd-...")
+                    self.env._(
+                        "The reviews widget ID looks like 1a2b3c4d-1234-abcd-..."
+                    )
                 )

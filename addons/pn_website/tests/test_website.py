@@ -50,7 +50,10 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         body = self.url_open("/a-propos").text
         self.assertNotIn("elfsightcdn", body)
         self.assertIn("pn-review", body)
-        self.env.company.pn_reviews_widget_id = "1a2b3c4d-0000-4000-8000-123456789abc"
+        self.env.company.write(
+            {"pn_reviews_widget_id": "1a2b3c4d-0000-4000-8000-123456789abc"}
+        )
+        self.env.flush_all()
         body = self.url_open("/a-propos").text
         self.assertIn("elfsight-app-1a2b3c4d-0000-4000-8000-123456789abc", body)
         self.assertIn("https://elfsightcdn.com/platform.js", body)
