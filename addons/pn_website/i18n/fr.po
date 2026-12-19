@@ -1439,3 +1439,18 @@ msgstr ""
 #: code:addons/pn_website/models/res_company.py:0
 msgid "The reviews widget ID looks like 1a2b3c4d-1234-abcd-..."
 msgstr "L'identifiant du widget ressemble à 1a2b3c4d-1234-abcd-..."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "This site uses technical cookies needed for its operation. It has no advertising or audience tracking of its own."
+msgstr "Ce site utilise des cookies techniques nécessaires à son fonctionnement. Il ne fait pas de publicité ni de mesure d'audience par lui-même."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "The About page shows customer reviews through a widget provided by Elfsight. When you open this page, your browser loads the widget from Elfsight servers, which receive your IP address and browser details and may set cookies. See the Elfsight privacy policy for details."
+msgstr "La page À propos affiche les avis voyageurs grâce à un widget fourni par Elfsight. Quand vous ouvrez cette page, votre navigateur charge le widget depuis les serveurs d'Elfsight, qui reçoivent votre adresse IP et des informations sur votre navigateur et peuvent déposer des cookies. Consultez la politique de confidentialité d'Elfsight pour plus de détails."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Customer reviews widget: Elfsight, Inc."
+msgstr "Widget d'avis voyageurs : Elfsight, Inc."
