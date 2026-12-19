@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.addons.pn_booking.models.pn_booking import DEPOSIT_PERCENT
+from odoo.addons.pn_booking.models.pn_stay_mixin import DEPOSIT_PERCENT
 
 HOLD_HOURS = 1
 
