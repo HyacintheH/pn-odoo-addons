@@ -3,9 +3,9 @@ from datetime import date
 
 from dateutil.relativedelta import relativedelta
 from odoo import fields, http
+from odoo.addons.website.controllers.main import Website
 from odoo.exceptions import UserError
 from odoo.http import request
-from odoo.addons.website.controllers.main import Website
 from werkzeug.exceptions import NotFound
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
