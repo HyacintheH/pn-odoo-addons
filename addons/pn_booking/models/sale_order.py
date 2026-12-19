@@ -10,18 +10,20 @@ class SaleOrder(models.Model):
     pn_booking_ids = fields.One2many("pn.booking", "sale_order_id")
     pn_deposit = fields.Boolean(
         string="30% deposit",
-        compute="_compute_pn_deposit",
-        store=True,
-        readonly=False,
+        copy=False,
         help="Ask a 30% deposit to confirm the stay. The quote then shows the "
         "bank details and the guest can also pay the deposit by card.",
     )
 
-    @api.depends("require_payment", "prepayment_percent")
-    def _compute_pn_deposit(self):
-        for order in self:
-            gap = abs(order.prepayment_percent - DEPOSIT_PERCENT)
-            order.pn_deposit = bool(order.require_payment and gap < 1e-6)
+    @api.depends("company_id", "pn_deposit")
+    def _compute_require_payment(self):
+        super()._compute_require_payment()
+        self.filtered("pn_deposit").require_payment = True
+
+    @api.depends("require_payment", "pn_deposit")
+    def _compute_prepayment_percent(self):
+        super()._compute_prepayment_percent()
+        self.filtered("pn_deposit").prepayment_percent = DEPOSIT_PERCENT
 
     @api.onchange("pn_deposit")
     def _onchange_pn_deposit(self):
