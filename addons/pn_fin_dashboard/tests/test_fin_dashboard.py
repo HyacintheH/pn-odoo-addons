@@ -128,11 +128,48 @@ class TestFinDashboard(TransactionCase):
         self.assertEqual(top[0]["amount"], 70)
         self.assertEqual(top[1]["amount"], 20)
 
-    def test_monthly_series_has_twelve_months(self):
+    def test_monthly_series_follows_the_selected_period(self):
         monthly = self._data()["monthly"]
-        self.assertEqual(len(monthly), 12)
-        self.assertEqual(monthly[-1]["month"], "2098-03")
-        self.assertEqual(monthly[-1]["sales"], 350)
+        self.assertEqual([row["month"] for row in monthly], ["2098-03"])
+        self.assertEqual(monthly[0]["sales"], 350)
+        quarter = self._data("2098-01-15", "2098-03-31")["monthly"]
+        self.assertEqual(
+            [row["month"] for row in quarter], ["2098-01", "2098-02", "2098-03"]
+        )
+        self.assertEqual([row["sales"] for row in quarter], [0, 0, 350])
+
+    def test_history_shows_the_same_period_in_previous_years(self):
+        data = self.service.get_dashboard_data("2098-03-01", "2098-03-31", 2)
+        self.assertEqual(data["history_years"], 2)
+        history = data["history"]
+        self.assertEqual([row["label"] for row in history], ["2098", "2097", "2096"])
+        self.assertEqual(history[0]["sales"], 350)
+        self.assertEqual(history[1]["sales"], 100)
+        self.assertEqual(history[1]["date_from"], "2097-03-01")
+        self.assertEqual(history[1]["date_to"], "2097-03-31")
+        self.assertEqual(history[2]["sales"], 0)
+        self.assertEqual(history[1]["monthly_sales"], [100])
+
+    def test_history_has_as_many_months_as_the_period(self):
+        history = self.service.get_dashboard_data("2098-01-01", "2098-03-31", 1)[
+            "history"
+        ]
+        for row in history:
+            self.assertEqual(len(row["monthly_sales"]), 3)
+        self.assertEqual(history[1]["monthly_sales"], [0, 0, 100])
+
+    def test_history_years_setting_and_limits(self):
+        params = self.env["ir.config_parameter"].sudo()
+        self.assertEqual(self.service._history_years(), 2)
+        params.set_param("pn_fin_dashboard.history_years", "4")
+        self.assertEqual(self.service._history_years(), 4)
+        self.assertEqual(self.service._history_years(0), 0)
+        self.assertEqual(self.service._history_years(99), 10)
+        self.assertEqual(self.service._history_years(-3), 0)
+        params.set_param("pn_fin_dashboard.history_years", "oops")
+        self.assertEqual(self.service._history_years(), 2)
+        data = self.service.get_dashboard_data("2098-03-01", "2098-03-31", 0)
+        self.assertEqual(len(data["history"]), 1)
 
     def test_open_amounts_and_overdue(self):
         before = self._data()["kpis"]

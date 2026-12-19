@@ -12,6 +12,10 @@
                 </t>
                 <input type="date" class="form-control w-auto" t-model="state.date_from" t-on-change="onCustomDate" />
                 <input type="date" class="form-control w-auto" t-model="state.date_to" t-on-change="onCustomDate" />
+                <label class="d-flex align-items-center gap-2 ms-2">
+                    <span>Previous years</span>
+                    <input type="number" min="0" max="10" class="form-control" style="width: 5rem" t-model="state.history" t-on-change="onHistory" />
+                </label>
             </div>
             <t t-if="state.data">
                 <t t-set="kpis" t-value="state.data.kpis" />
@@ -152,7 +156,7 @@
                         <div class="card">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between mb-2">
-                                    <h5 class="mb-0">Last 12 months</h5>
+                                    <h5 class="mb-0">Month by month, selected period</h5>
                                     <div class="btn-group btn-group-sm">
                                         <button class="btn" t-att-class="state.mode === 'margin' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setMode('margin')">Margin</button>
                                         <button class="btn" t-att-class="state.mode === 'rate' ? 'btn-primary' : 'btn-outline-secondary'" t-on-click="() => this.setMode('rate')">Rate</button>
@@ -165,10 +169,50 @@
                     <div class="col-12 col-xl-5">
                         <div class="card">
                             <div class="card-body">
-                                <h5>Revenue: this year vs last year</h5>
+                                <h5>Revenue: same period, previous years</h5>
                                 <div class="o_pn_chart"><canvas t-ref="yoyChart" /></div>
                             </div>
                         </div>
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5>Same period, year by year</h5>
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Period</th>
+                                    <th class="text-end">Revenue</th>
+                                    <th class="text-end">Change</th>
+                                    <th class="text-end">Purchases</th>
+                                    <th class="text-end">Gross margin</th>
+                                    <th class="text-end">Profitability</th>
+                                    <th class="text-end">Nights</th>
+                                    <th class="text-end">Average price</th>
+                                    <th class="text-end">Cash in</th>
+                                    <th class="text-end">Cash out</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.history" t-as="year" t-key="year_index" t-att-class="year_index ? '' : 'fw-bold'">
+                                    <td>
+                                        <t t-out="year.label" />
+                                        <span class="small text-muted ms-1"><t t-out="year.date_from" /> / <t t-out="year.date_to" /></span>
+                                    </td>
+                                    <td class="text-end" t-out="money(year.sales)" />
+                                    <td class="text-end">
+                                        <span class="badge" t-att-class="badgeClass(yearGrowth(year_index))"><t t-out="percent(yearGrowth(year_index))" /></span>
+                                    </td>
+                                    <td class="text-end" t-out="money(year.purchases)" />
+                                    <td class="text-end" t-out="money(year.margin)" />
+                                    <td class="text-end" t-out="rate(year.rate)" />
+                                    <td class="text-end" t-out="year.nights" />
+                                    <td class="text-end" t-out="year.adr === null ? '-' : money(year.adr)" />
+                                    <td class="text-end" t-out="money(year.cash_in)" />
+                                    <td class="text-end" t-out="money(year.cash_out)" />
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
                 <div class="card mb-3">

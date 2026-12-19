@@ -10,3 +10,10 @@ class ResConfigSettings(models.TransientModel):
         default=30.0,
         help="A customer or a supplier above this share of the total is flagged.",
     )
+    pn_fin_history_years = fields.Integer(
+        string="Previous years shown",
+        config_parameter="pn_fin_dashboard.history_years",
+        default=2,
+        help="Number of previous years shown next to the selected period "
+        "(same dates, one year earlier each time).",
+    )

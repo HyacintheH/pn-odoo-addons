@@ -1,4 +1,4 @@
-Paramètres > Pilotage financier : seuil d'alerte de dépendance (30 % par défaut).
+Paramètres > Pilotage financier : seuil d'alerte de dépendance (30 % par défaut) et nombre d'années précédentes affichées (2 par défaut).
 Le menu est visible des comptables (groupe « Comptabilité : lecture seule » et
 supérieurs) et des administrateurs.
 
