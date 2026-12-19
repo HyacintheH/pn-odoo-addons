@@ -19,21 +19,60 @@ class PnStayMixin(models.AbstractModel):
     pn_adults = fields.Integer(string="Adults", copy=False)
     pn_children = fields.Integer(string="Children", copy=False)
     pn_guest_notes = fields.Text(string="Remarks", copy=False)
+    # Guest contact details, edited on the document and stored on the contact.
     pn_partner_phone = fields.Char(
-        string="Guest phone", related="partner_id.phone", readonly=False
+        string="Guest phone",
+        compute="_compute_pn_partner_details",
+        inverse="_inverse_pn_partner_details",
     )
     pn_partner_email = fields.Char(
-        string="Guest e-mail", related="partner_id.email", readonly=False
+        string="Guest e-mail",
+        compute="_compute_pn_partner_details",
+        inverse="_inverse_pn_partner_details",
     )
     pn_partner_street = fields.Char(
-        string="Guest street", related="partner_id.street", readonly=False
+        string="Guest street",
+        compute="_compute_pn_partner_details",
+        inverse="_inverse_pn_partner_details",
     )
     pn_partner_zip = fields.Char(
-        string="Guest ZIP", related="partner_id.zip", readonly=False
+        string="Guest ZIP",
+        compute="_compute_pn_partner_details",
+        inverse="_inverse_pn_partner_details",
     )
     pn_partner_city = fields.Char(
-        string="Guest city", related="partner_id.city", readonly=False
+        string="Guest city",
+        compute="_compute_pn_partner_details",
+        inverse="_inverse_pn_partner_details",
     )
+
+    @api.depends(
+        "partner_id.phone",
+        "partner_id.email",
+        "partner_id.street",
+        "partner_id.zip",
+        "partner_id.city",
+    )
+    def _compute_pn_partner_details(self):
+        for record in self:
+            partner = record.partner_id
+            record.pn_partner_phone = partner.phone
+            record.pn_partner_email = partner.email
+            record.pn_partner_street = partner.street
+            record.pn_partner_zip = partner.zip
+            record.pn_partner_city = partner.city
+
+    def _inverse_pn_partner_details(self):
+        for record in self.filtered("partner_id"):
+            record.partner_id.write(
+                {
+                    "phone": record.pn_partner_phone,
+                    "email": record.pn_partner_email,
+                    "street": record.pn_partner_street,
+                    "zip": record.pn_partner_zip,
+                    "city": record.pn_partner_city,
+                }
+            )
 
     @api.depends("pn_date_from", "pn_date_to")
     def _compute_pn_nights(self):

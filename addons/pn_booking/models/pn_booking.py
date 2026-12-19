@@ -3,8 +3,6 @@ from datetime import timedelta
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 
-from .pn_stay_mixin import DEPOSIT_PERCENT
-
 CLEANING_RATE_PARAM = "pn_booking.cleaning_hourly_rate"
 DEFAULT_CLEANING_RATE = 15.0
 BALANCE_REMINDER_DAYS = 30

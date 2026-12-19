@@ -62,10 +62,9 @@ class TestStayDocuments(TransactionCase):
         self.assertFalse(
             order.order_line.filtered(lambda line: line.product_id == self.tax)
         )
-        with Form(order) as form:
-            with form.order_line.new() as line:
-                line.product_id = self.tax
-                line.product_uom_qty = 5
+        with Form(order) as form, form.order_line.new() as line:
+            line.product_id = self.tax
+            line.product_uom_qty = 5
         self.assertEqual(self._qty(order.order_line, self.tax, "product_uom_qty"), 5)
 
     def test_invoice_tourist_tax_follows_adults_and_nights(self):
