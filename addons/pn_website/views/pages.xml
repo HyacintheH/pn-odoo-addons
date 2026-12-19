@@ -95,6 +95,10 @@
                                 <h2 class="pn-section-title">The house</h2>
                                 <p>Maison Joly welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot.</p>
                                 <p>It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées.</p>
+                                <div class="pn-labels">
+                                    <img src="/pn_website/static/src/img/logo-meuble-tourisme-3-etoiles.png" alt="Official logo of classified furnished tourist accommodation, three stars" width="150" height="113" loading="lazy" />
+                                    <img src="/pn_website/static/src/img/logo-ancv-cheque-vacances.jpg" alt="Chèques-Vacances ANCV accepted" width="150" height="96" loading="lazy" />
+                                </div>
                             </div>
                             <div class="col-lg-6 pb16">
                                 <img class="pn-photo" src="/pn_website/static/src/img/kitchen.webp" alt="The fitted kitchen" loading="lazy" />

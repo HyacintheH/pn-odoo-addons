@@ -79,6 +79,15 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         self.assertNotIn("Elfsight", self.url_open("/confidentialite").text)
         self.assertNotIn("Elfsight", self.url_open("/mentions-legales").text)
 
+    def test_home_shows_the_official_labels(self):
+        body = self.url_open("/").text
+        self.assertIn("logo-meuble-tourisme-3-etoiles.png", body)
+        self.assertIn("logo-ancv-cheque-vacances.jpg", body)
+        names = ("logo-meuble-tourisme-3-etoiles.png", "logo-ancv-cheque-vacances.jpg")
+        for name in names:
+            image = self.url_open(f"/pn_website/static/src/img/{name}")
+            self.assertEqual(image.status_code, 200)
+
     def test_legal_notice_reads_the_company(self):
         company = self.env.company
         company.write({"name": "Test Company", "pn_registration_number": "TEST-123"})

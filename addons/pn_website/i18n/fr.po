@@ -1454,3 +1454,13 @@ msgstr "La page À propos affiche les avis voyageurs grâce à un widget fourni 
 #: model_terms:ir.ui.view,arch_db:pn_website.legal
 msgid "Customer reviews widget: Elfsight, Inc."
 msgstr "Widget d'avis voyageurs : Elfsight, Inc."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Official logo of classified furnished tourist accommodation, three stars"
+msgstr "Logo officiel du meublé de tourisme classé, trois étoiles"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Chèques-Vacances ANCV accepted"
+msgstr "Chèques-Vacances ANCV acceptés"

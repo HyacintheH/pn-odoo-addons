@@ -211,3 +211,14 @@
     font-size: 1.05rem;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
+.pn-labels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+.pn-labels img {
+    width: 150px;
+    height: auto;
+}
