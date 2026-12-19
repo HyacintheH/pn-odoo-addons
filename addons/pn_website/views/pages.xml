@@ -231,6 +231,14 @@
                     <div class="container">
                         <h2 class="pn-section-title">Customer reviews</h2>
                         <p>Extracts from reviews published on our listings. Choose your favourite platform and enjoy a stay in the Normandie-Maine natural park.</p>
+                        <t t-if="res_company.pn_reviews_widget_id">
+                            <div
+                                t-attf-class="elfsight-app-#{res_company.pn_reviews_widget_id}"
+                                data-elfsight-app-lazy=""
+                            />
+                            <script src="https://elfsightcdn.com/platform.js" async="async" />
+                        </t>
+                        <t t-else="">
                         <div class="row">
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
@@ -257,6 +265,7 @@
                                 </blockquote>
                             </div>
                         </div>
+                        </t>
                         <p>
                             <a class="btn btn-primary" href="/reserver">Book your stay</a>
                         </p>

@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <field name="company_registry" position="after">
                 <field name="pn_registration_number" />
+                <field name="pn_reviews_widget_id" />
             </field>
         </field>
     </record>
