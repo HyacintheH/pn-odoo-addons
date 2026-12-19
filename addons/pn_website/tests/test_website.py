@@ -46,10 +46,12 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         self.assertEqual(body.count("fa fa-star"), 3)
         self.assertIn("three-star furnished tourist accommodation", body)
 
-    def test_reviews_widget_replaces_extracts_when_configured(self):
+    def test_reviews_extracts_without_widget(self):
         body = self.url_open("/a-propos").text
         self.assertNotIn("elfsightcdn", body)
         self.assertIn("pn-review", body)
+
+    def test_reviews_widget_replaces_extracts_when_configured(self):
         self.env.company.write(
             {"pn_reviews_widget_id": "1a2b3c4d-0000-4000-8000-123456789abc"}
         )
