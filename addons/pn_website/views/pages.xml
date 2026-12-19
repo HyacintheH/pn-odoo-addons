@@ -549,23 +549,23 @@
                 <section class="pt48 pb48">
                     <div class="container">
                         <h1>Frequently asked questions</h1>
-                        <h3>How many people can the house sleep?</h3>
+                        <h2 class="h4">How many people can the house sleep?</h2>
                         <p>Six guests and a baby, in three bedrooms.</p>
-                        <h3>What are your rates?</h3>
+                        <h2 class="h4">What are your rates?</h2>
                         <p>Our rates depend on the season and the length of your stay. The booking page shows the price of your dates. Cleaning, bed linen and towels are included.</p>
-                        <h3>What equipment is in the bedrooms?</h3>
+                        <h2 class="h4">What equipment is in the bedrooms?</h2>
                         <p>All bedrooms have quality bedding, wardrobes, cupboards and bedside tables.</p>
-                        <h3>Can we bring our pet?</h3>
+                        <h2 class="h4">Can we bring our pet?</h2>
                         <p>Unfortunately pets are not accepted.</p>
-                        <h3>What is provided?</h3>
+                        <h2 class="h4">What is provided?</h2>
                         <p>Bed linen, towels and soap are provided. See the full list on the About page.</p>
-                        <h3>How do I book and pay?</h3>
+                        <h2 class="h4">How do I book and pay?</h2>
                         <p>Choose your dates on the booking page and pay a 30% deposit by card. The balance is due before your arrival.</p>
-                        <h3>Do you accept holiday vouchers?</h3>
+                        <h2 class="h4">Do you accept holiday vouchers?</h2>
                         <p>Yes, chèques-vacances ANCV are accepted. Contact us to arrange the payment.</p>
-                        <h3>Is the tourist tax included?</h3>
+                        <h2 class="h4">Is the tourist tax included?</h2>
                         <p>It is added to the price per adult and per night, and paid to the municipality. Minors are exempt.</p>
-                        <h3>How do I reach the house?</h3>
+                        <h2 class="h4">How do I reach the house?</h2>
                         <p>Sées is a few minutes from the A28 and the A88. The access details are sent to you before your arrival.</p>
                     </div>
                 </section>
@@ -603,11 +603,11 @@
                 <section class="pt48 pb48">
                     <div class="container">
                         <p class="lead">Alençon is the prefecture of the Orne, about 25 minutes from Sées by car. It is an easy half-day or day trip.</p>
-                        <h3>Lace</h3>
+                        <h2 class="h4">Lace</h2>
                         <p>Alençon lace (point d'Alençon) is a needle-lace craft listed by UNESCO as intangible cultural heritage. The museum of fine arts and lace tells its history and shows beautiful pieces.</p>
-                        <h3>In the town</h3>
+                        <h2 class="h4">In the town</h2>
                         <p>Stroll through the old centre and visit the Gothic Notre-Dame basilica. Alençon is also the birthplace of Saint Thérèse of Lisieux, and her family home can be visited.</p>
-                        <h3>Good to know</h3>
+                        <h2 class="h4">Good to know</h2>
                         <p>Opening days of museums and sites vary: check them before you go.</p>
                         <p class="pt16">
                             <a class="btn btn-primary" href="/reserver">Check the availability</a>
@@ -632,11 +632,11 @@
                 <section class="pt48 pb48">
                     <div class="container">
                         <p class="lead">East of Sées, the Perche is a countryside of hedged fields, forests and manor houses, protected as a regional nature park. Allow about 45 minutes by car.</p>
-                        <h3>Small towns</h3>
+                        <h2 class="h4">Small towns</h2>
                         <p>Mortagne-au-Perche, the historic capital of the Perche, and Bellême, with its old streets and its forest, are pleasant places for a stroll and a lunch.</p>
-                        <h3>Outdoors</h3>
+                        <h2 class="h4">Outdoors</h2>
                         <p>Walking and cycling routes cross the park, and its manors and farms are a pleasure to discover by car.</p>
-                        <h3>Good to know</h3>
+                        <h2 class="h4">Good to know</h2>
                         <p>Plan a full day and book your lunch in advance in the high season.</p>
                         <p class="pt16">
                             <a class="btn btn-primary" href="/reserver">Check the availability</a>
@@ -661,11 +661,11 @@
                 <section class="pt48 pb48">
                     <div class="container">
                         <p class="lead">The Mont-Saint-Michel is roughly two hours by car from Sées, each way. It is a long day, but one you will remember.</p>
-                        <h3>Before you go</h3>
+                        <h2 class="h4">Before you go</h2>
                         <p>Leave early to avoid the crowds, and check the tide times, the parking and the shuttle on the official website.</p>
-                        <h3>On site</h3>
+                        <h2 class="h4">On site</h2>
                         <p>Allow time for the abbey, the ramparts and a walk in the bay. Wear good shoes: the streets are steep.</p>
-                        <h3>A shorter option</h3>
+                        <h2 class="h4">A shorter option</h2>
                         <p>If two hours on the road is too much, the Suisse Normande and the Orne valley are much closer.</p>
                         <p class="pt16">
                             <a class="btn btn-primary" href="/reserver">Check the availability</a>
@@ -686,13 +686,13 @@
                 <section class="pt48 pb48">
                     <div class="container">
                         <h1>Rental terms</h1>
-                        <h3>Booking and payment</h3>
+                        <h2 class="h4">Booking and payment</h2>
                         <p>A booking is confirmed when the 30% deposit is paid. The balance is paid before arrival. Prices are in euros; the tourist tax is added per adult and per night.</p>
-                        <h3>Cancellation</h3>
+                        <h2 class="h4">Cancellation</h2>
                         <p>The cancellation conditions are those displayed at the time of booking and in the confirmation e-mail.</p>
-                        <h3>Stay</h3>
+                        <h2 class="h4">Stay</h2>
                         <p>The house is rented for up to six guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance.</p>
-                        <h3>Disputes</h3>
+                        <h2 class="h4">Disputes</h2>
                         <p>These terms are governed by French law. In case of dispute, you can contact a consumer mediator before going to court.</p>
                     </div>
                 </section>
@@ -706,13 +706,13 @@
                 <section class="pt48 pb48">
                     <div class="container">
                         <h1>Privacy and cookies</h1>
-                        <h3>Data we collect</h3>
+                        <h2 class="h4">Data we collect</h2>
                         <p>To handle your booking we keep your name, e-mail address, phone number and the details of your stay. Payments are processed by Stripe: we never see your card number.</p>
-                        <h3>Use and retention</h3>
+                        <h2 class="h4">Use and retention</h2>
                         <p>Your data is used only to manage your stay, to meet our accounting obligations and to contact you about your booking. It is kept for the legal retention periods and never sold.</p>
-                        <h3>Your rights</h3>
+                        <h2 class="h4">Your rights</h2>
                         <p>You can ask to access, correct or delete your data by writing to us through the contact page.</p>
-                        <h3>Cookies</h3>
+                        <h2 class="h4">Cookies</h2>
                         <p>This site only uses technical cookies needed for its operation. It has no advertising or audience tracking.</p>
                     </div>
                 </section>
