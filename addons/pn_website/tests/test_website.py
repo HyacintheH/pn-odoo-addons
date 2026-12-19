@@ -43,7 +43,7 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         body = self.url_open("/").text
         self.assertIn("pn-hero-stars", body)
         self.assertEqual(body.count("fa fa-star"), 3)
-        self.assertIn("Meublé de tourisme classé 3 étoiles", body)
+        self.assertIn("three-star furnished tourist accommodation", body)
 
     def test_legal_notice_reads_the_company(self):
         company = self.env.company
