@@ -1,6 +1,7 @@
 import json
 import re
 
+from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, tagged
 
 from ..hooks import PAGE_META, enable_english
@@ -44,6 +45,20 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         self.assertIn("pn-hero-stars", body)
         self.assertEqual(body.count("fa fa-star"), 3)
         self.assertIn("three-star furnished tourist accommodation", body)
+
+    def test_reviews_widget_replaces_extracts_when_configured(self):
+        body = self.url_open("/a-propos").text
+        self.assertNotIn("elfsightcdn", body)
+        self.assertIn("pn-review", body)
+        self.env.company.pn_reviews_widget_id = "1a2b3c4d-0000-4000-8000-123456789abc"
+        body = self.url_open("/a-propos").text
+        self.assertIn("elfsight-app-1a2b3c4d-0000-4000-8000-123456789abc", body)
+        self.assertIn("https://elfsightcdn.com/platform.js", body)
+        self.assertNotIn("pn-review", body)
+
+    def test_reviews_widget_id_is_validated(self):
+        with self.assertRaises(ValidationError):
+            self.env.company.pn_reviews_widget_id = '"><script>x</script>'
 
     def test_legal_notice_reads_the_company(self):
         company = self.env.company

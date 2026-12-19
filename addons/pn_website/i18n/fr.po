@@ -1418,3 +1418,24 @@ msgstr "Mois suivants"
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 msgid "Classified three-star furnished tourist accommodation"
 msgstr "Meublé de tourisme classé 3 étoiles"
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_res_company__pn_reviews_widget_id
+msgid "Reviews widget ID"
+msgstr "Identifiant du widget d'avis"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_res_company__pn_reviews_widget_id
+msgid ""
+"Identifier of the Elfsight reviews widget (the part after 'elfsight-app-' in "
+"its embed code). When set, the widget replaces the review extracts of the "
+"website."
+msgstr ""
+"Identifiant du widget d'avis Elfsight (la partie après « elfsight-app- » dans "
+"son code d'intégration). S'il est renseigné, le widget remplace les extraits "
+"d'avis du site."
+
+#. module: pn_website
+#: code:addons/pn_website/models/res_company.py:0
+msgid "The reviews widget ID looks like 1a2b3c4d-1234-abcd-..."
+msgstr "L'identifiant du widget ressemble à 1a2b3c4d-1234-abcd-..."
