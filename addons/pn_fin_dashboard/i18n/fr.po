@@ -203,7 +203,6 @@ msgstr "Cette année"
 #. odoo-python
 #. odoo-javascript
 #: code:addons/pn_fin_dashboard/models/pn_fin_dashboard_service.py:0
-#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
 msgid "Last 12 months"
 msgstr "12 derniers mois"
 
@@ -284,12 +283,6 @@ msgstr "Marge"
 #: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
 msgid "Rate"
 msgstr "Taux"
-
-#. module: pn_fin_dashboard
-#. odoo-javascript
-#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
-msgid "Revenue: this year vs last year"
-msgstr "Chiffre d'affaires : cette année et l'année précédente"
 
 #. module: pn_fin_dashboard
 #. odoo-javascript
@@ -547,3 +540,71 @@ msgstr "pts vs mois précédent"
 #: model:ir.model.fields,help:pn_fin_dashboard.field_pn_fin_report__nights
 msgid "Nights sold by the stay invoice, counted once on its first non-tax line, so that sums are not multiplied by the number of lines."
 msgstr "Nuits vendues par la facture du séjour, comptées une seule fois sur sa première ligne hors taxe, pour que les sommes ne soient pas multipliées par le nombre de lignes."
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:pn_fin_dashboard.res_config_settings_view_form
+msgid "Previous years"
+msgstr "Années précédentes"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Month by month, selected period"
+msgstr "Mois par mois, période choisie"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Revenue: same period, previous years"
+msgstr "Chiffre d'affaires : même période, années précédentes"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Same period, year by year"
+msgstr "Même période, année par année"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Period"
+msgstr "Période"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Change"
+msgstr "Évolution"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Cash in"
+msgstr "Encaissements"
+
+#. module: pn_fin_dashboard
+#. odoo-javascript
+#: code:addons/pn_fin_dashboard/static/src/dashboard/pn_fin_dashboard.xml:0
+msgid "Cash out"
+msgstr "Décaissements"
+
+#. module: pn_fin_dashboard
+#: model:ir.model.fields,field_description:pn_fin_dashboard.field_res_config_settings__pn_fin_history_years
+msgid "Previous years shown"
+msgstr "Années précédentes affichées"
+
+#. module: pn_fin_dashboard
+#: model:ir.model.fields,help:pn_fin_dashboard.field_res_config_settings__pn_fin_history_years
+msgid ""
+"Number of previous years shown next to the selected period (same dates, one "
+"year earlier each time)."
+msgstr ""
+"Nombre d'années précédentes affichées à côté de la période choisie (mêmes "
+"dates, un an plus tôt à chaque fois)."
+
+#. module: pn_fin_dashboard
+#: model_terms:ir.ui.view,arch_db:pn_fin_dashboard.res_config_settings_view_form
+msgid "Number of previous years shown next to the selected period, with the same dates."
+msgstr "Nombre d'années précédentes affichées à côté de la période choisie, avec les mêmes dates."

@@ -20,6 +20,7 @@ export class PnFinDashboard extends Component {
             date_from: "",
             date_to: "",
             mode: "margin",
+            history: null,
             data: null,
         });
         onWillStart(async () => {
@@ -61,7 +62,34 @@ export class PnFinDashboard extends Component {
         this.state.data = await this.orm.call("pn.fin.dashboard", "get_dashboard_data", [
             this.state.date_from,
             this.state.date_to,
+            this.state.history,
         ]);
+        this.state.history = this.state.data.history_years;
+    }
+
+    async onHistory() {
+        const value = parseInt(this.state.history, 10);
+        this.state.history = Number.isNaN(value) ? 0 : Math.max(0, Math.min(value, 10));
+        await this.load();
+    }
+
+    monthName(month) {
+        const lang = (document.documentElement.lang || "fr").replace("_", "-");
+        const [year, number] = month.split("-").map(Number);
+        const label = new Date(year, number - 1, 1).toLocaleDateString(lang, {
+            month: "short",
+            year: "2-digit",
+        });
+        return label;
+    }
+
+    yearGrowth(index) {
+        const rows = this.state.data.history;
+        const next = rows[index + 1];
+        if (!next || !next.sales) {
+            return null;
+        }
+        return ((rows[index].sales - next.sales) / Math.abs(next.sales)) * 100;
     }
 
     setMode(mode) {
@@ -138,7 +166,7 @@ export class PnFinDashboard extends Component {
             return;
         }
         this.destroyCharts();
-        const labels = data.monthly.map((m) => m.month);
+        const labels = data.monthly.map((m) => this.monthName(m.month));
         const useRate = this.state.mode === "rate";
         this.charts.push(
             new window.Chart(this.monthlyRef.el, {
@@ -198,27 +226,19 @@ export class PnFinDashboard extends Component {
                 },
             })
         );
-        const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
+        const colors = ["#2e7d6b", "#9aa5b1", "#d98e3f", "#7a6fb0", "#1f3a5f", "#b5651d"];
         this.charts.push(
             new window.Chart(this.yoyRef.el, {
                 type: "line",
                 data: {
-                    labels: months,
-                    datasets: [
-                        {
-                            label: String(data.yoy.year),
-                            data: data.yoy.current,
-                            borderColor: "#2e7d6b",
-                            backgroundColor: "#2e7d6b",
-                        },
-                        {
-                            label: String(data.yoy.year - 1),
-                            data: data.yoy.previous,
-                            borderColor: "#9aa5b1",
-                            backgroundColor: "#9aa5b1",
-                            borderDash: [6, 4],
-                        },
-                    ],
+                    labels,
+                    datasets: data.history.map((year, index) => ({
+                        label: year.label,
+                        data: year.monthly_sales,
+                        borderColor: colors[index % colors.length],
+                        backgroundColor: colors[index % colors.length],
+                        borderDash: index ? [6, 4] : [],
+                    })),
                 },
                 options: { responsive: true, maintainAspectRatio: false },
             })

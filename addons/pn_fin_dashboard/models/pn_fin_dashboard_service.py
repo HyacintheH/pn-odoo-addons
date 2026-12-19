@@ -8,6 +8,9 @@ SALE_TYPES = ["out_invoice", "out_refund"]
 PURCHASE_TYPES = ["in_invoice", "in_refund"]
 THRESHOLD_PARAM = "pn_fin_dashboard.concentration_threshold"
 DEFAULT_THRESHOLD = 30.0
+HISTORY_PARAM = "pn_fin_dashboard.history_years"
+DEFAULT_HISTORY = 2
+MAX_HISTORY = 10
 TOP_LIMIT = 10
 
 
@@ -18,9 +21,31 @@ def growth(current, previous):
     return round((current - previous) / abs(previous) * 100, 2)
 
 
+def shift_years(day, years):
+    """Same day ``years`` earlier, the 29th of February becoming the 28th."""
+    return day - relativedelta(years=years)
+
+
 def previous_year(day):
-    """Same day one year earlier, the 29th of February becoming the 28th."""
-    return day - relativedelta(years=1)
+    """Same day one year earlier."""
+    return shift_years(day, 1)
+
+
+def month_starts(start, end):
+    """First day of every month touched by the period."""
+    month = start.replace(day=1)
+    months = []
+    while month <= end:
+        months.append(month)
+        month += relativedelta(months=1)
+    return months
+
+
+def period_label(start, end):
+    """Year of a period, or both years when it straddles a year end."""
+    if start.year == end.year:
+        return str(end.year)
+    return f"{start.year}-{end.year}"
 
 
 class PnFinDashboard(models.AbstractModel):
@@ -163,25 +188,25 @@ class PnFinDashboard(models.AbstractModel):
             )
         return top
 
-    def _monthly(self, date_to):
-        start = date_to.replace(day=1) - relativedelta(months=11)
-        end = date_to + relativedelta(day=31)
+    def _monthly_series(self, start, end):
+        """Realised sales and purchases of every month of the period."""
         rows = self.env["pn.fin.report"]._read_group(
-            self._company_domain()
-            + [("is_forecast", "=", False), ("date", ">=", start), ("date", "<=", end)],
+            self._period_domain(start, end),
             ["date:month", "kind"],
             ["amount:sum"],
         )
-        forecast = self._forecast_by_month(start, end)
         by_month = {}
         for month, kind, amount in rows:
             by_month.setdefault(month, {"sale": 0.0, "purchase": 0.0})
             if kind in ("sale", "purchase"):
                 by_month[month][kind] = amount
-        months = [start + relativedelta(months=index) for index in range(12)]
+        return [(month, by_month.get(month, {})) for month in month_starts(start, end)]
+
+    def _monthly(self, date_from, date_to):
+        forecast = self._forecast_by_month(date_from, date_to)
         return [
-            self._month_row(month, by_month.get(month, {}), forecast.get(month, {}))
-            for month in months
+            self._month_row(month, realised, forecast.get(month, {}))
+            for month, realised in self._monthly_series(date_from, date_to)
         ]
 
     @staticmethod
@@ -199,25 +224,53 @@ class PnFinDashboard(models.AbstractModel):
             "rate": round(margin / sales * 100, 2) if sales else None,
         }
 
-    def _yoy(self, date_to):
-        year = date_to.year
-        rows = self.env["pn.fin.report"]._read_group(
-            self._company_domain()
-            + [
-                ("kind", "=", "sale"),
-                ("is_forecast", "=", False),
-                ("date", ">=", date(year - 1, 1, 1)),
-                ("date", "<=", date(year, 12, 31)),
-            ],
-            ["date:month"],
-            ["amount:sum"],
-        )
-        sales = dict(rows)
+    # Same period in the previous years
+
+    def _history_years(self, history=None):
+        """Number of previous years shown: the argument, else the setting."""
+        if history is None:
+            value = self.env["ir.config_parameter"].sudo().get_param(HISTORY_PARAM)
+            try:
+                history = int(float(value)) if value else DEFAULT_HISTORY
+            except ValueError:
+                history = DEFAULT_HISTORY
+        return max(0, min(int(history), MAX_HISTORY))
+
+    def _year_figures(self, date_from, date_to, shift):
+        """Figures of the selected period, ``shift`` years earlier."""
+        start = shift_years(date_from, shift)
+        end = shift_years(date_to, shift)
+        totals = self._totals(start, end)
+        sales = totals["sale"]
+        purchases = totals["purchase"]
+        margin = sales - purchases
+        series = self._monthly_series(start, end)
+        cash = self._cash(start, end)
+        adr = self._adr(start, end)
         return {
-            "year": year,
-            "current": [sales.get(date(year, m, 1), 0.0) for m in range(1, 13)],
-            "previous": [sales.get(date(year - 1, m, 1), 0.0) for m in range(1, 13)],
+            "label": period_label(start, end),
+            "date_from": fields.Date.to_string(start),
+            "date_to": fields.Date.to_string(end),
+            "sales": sales,
+            "purchases": purchases,
+            "margin": margin,
+            "rate": round(margin / sales * 100, 2) if sales else None,
+            "tourist_tax": totals["tourist_tax"],
+            "adr": adr["value"],
+            "nights": adr["nights"],
+            "cash_in": cash["inbound"],
+            "cash_out": cash["outbound"],
+            "monthly_sales": [row.get("sale", 0.0) for _month, row in series],
+            "monthly_margin": [
+                row.get("sale", 0.0) - row.get("purchase", 0.0)
+                for _month, row in series
+            ],
         }
+
+    def _history(self, date_from, date_to, years):
+        return [
+            self._year_figures(date_from, date_to, shift) for shift in range(years + 1)
+        ]
 
     # Forecast
 
@@ -395,33 +448,34 @@ class PnFinDashboard(models.AbstractModel):
         ]
 
     @api.model
-    def get_dashboard_data(self, date_from, date_to):
+    def get_dashboard_data(self, date_from, date_to, history=None):
         self._check_access()
         date_from = fields.Date.to_date(date_from)
         date_to = fields.Date.to_date(date_to)
         today = fields.Date.context_today(self)
         current = self._totals(date_from, date_to)
         before = self._totals(previous_year(date_from), previous_year(date_to))
-        month_start = date_to.replace(day=1)
-        month_now = self._totals(month_start, date_to)
+        month_now = self._totals(date_to.replace(day=1), date_to)
         month_before = self._totals(
-            month_start - relativedelta(months=1), date_to - relativedelta(months=1)
+            date_to.replace(day=1) - relativedelta(months=1),
+            date_to - relativedelta(months=1),
         )
         sales = current["sale"]
         purchases = current["purchase"]
-        margin = sales - purchases
         forecast = self._forecast(date_from, date_to, sales, purchases)
         adr_kpis, adr_channels = self._adr_kpis(date_from, date_to)
+        years = self._history_years(history)
         return {
             "currency": self.env.company.currency_id.name,
             "date_from": fields.Date.to_string(date_from),
             "date_to": fields.Date.to_string(date_to),
             "threshold": self._threshold(),
+            "history_years": years,
             "kpis": {
                 "sales": sales,
                 "purchases": purchases,
-                "margin": margin,
-                "rate": round(margin / sales * 100, 2) if sales else None,
+                "margin": sales - purchases,
+                "rate": round((sales - purchases) / sales * 100, 2) if sales else None,
                 "tourist_tax": current["tourist_tax"],
                 "sales_growth": growth(sales, before["sale"]),
                 "purchases_growth": growth(purchases, before["purchase"]),
@@ -439,8 +493,8 @@ class PnFinDashboard(models.AbstractModel):
                 **adr_kpis,
             },
             "adr_channels": adr_channels,
-            "monthly": self._monthly(date_to),
-            "yoy": self._yoy(date_to),
+            "monthly": self._monthly(date_from, date_to),
+            "history": self._history(date_from, date_to, years),
             "top_customers": self._top("sale", date_from, date_to, sales),
             "top_suppliers": self._top("purchase", date_from, date_to, purchases),
             "domains": {

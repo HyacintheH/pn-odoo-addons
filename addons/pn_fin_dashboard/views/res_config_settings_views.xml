@@ -11,6 +11,9 @@
                         <setting string="Dependency alert" help="Share of the total above which a customer or a supplier is flagged.">
                             <field name="pn_fin_concentration_threshold" />
                         </setting>
+                        <setting string="Previous years" help="Number of previous years shown next to the selected period, with the same dates.">
+                            <field name="pn_fin_history_years" />
+                        </setting>
                     </block>
                 </app>
             </xpath>

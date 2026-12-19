@@ -1,7 +1,7 @@
 {
     "name": "Pause Normande - Financial dashboard",
     "summary": "Sales, purchases, margin, growth and concentration of the partners",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Accounting",
     "website": "https://github.com/HyacintheH/pn-odoo-addons",
     "author": "Pause Normande",
