@@ -65,6 +65,20 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         with self.assertRaises(ValidationError):
             self.env.company.pn_reviews_widget_id = '"><script>x</script>'
 
+    def test_privacy_and_legal_pages_name_the_reviews_widget(self):
+        self.env.company.write(
+            {"pn_reviews_widget_id": "1a2b3c4d-0000-4000-8000-123456789abc"}
+        )
+        self.env.flush_all()
+        privacy = self.url_open("/confidentialite").text
+        self.assertIn("provided by Elfsight", privacy)
+        legal = self.url_open("/mentions-legales").text
+        self.assertIn("Elfsight, Inc.", legal)
+
+    def test_privacy_and_legal_pages_silent_without_widget(self):
+        self.assertNotIn("Elfsight", self.url_open("/confidentialite").text)
+        self.assertNotIn("Elfsight", self.url_open("/mentions-legales").text)
+
     def test_legal_notice_reads_the_company(self):
         company = self.env.company
         company.write({"name": "Test Company", "pn_registration_number": "TEST-123"})

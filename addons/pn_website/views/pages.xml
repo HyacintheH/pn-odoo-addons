@@ -602,6 +602,7 @@
                         <p t-if="res_company.pn_registration_number">Tourist accommodation registration number: <span t-out="res_company.pn_registration_number" />.</p>
                         <p>Contact: <a href="/contactus">contact form</a>.</p>
                         <p>Hosting: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, +49 9831 505-0.</p>
+                        <p t-if="res_company.pn_reviews_widget_id">Customer reviews widget: Elfsight, Inc.</p>
                     </div>
                 </section>
             </div>
@@ -728,7 +729,13 @@
                         <h2 class="h4">Your rights</h2>
                         <p>You can ask to access, correct or delete your data by writing to us through the contact page.</p>
                         <h2 class="h4">Cookies</h2>
-                        <p>This site only uses technical cookies needed for its operation. It has no advertising or audience tracking.</p>
+                        <t t-if="res_company.pn_reviews_widget_id">
+                            <p>This site uses technical cookies needed for its operation. It has no advertising or audience tracking of its own.</p>
+                            <p>The About page shows customer reviews through a widget provided by Elfsight. When you open this page, your browser loads the widget from Elfsight servers, which receive your IP address and browser details and may set cookies. See the Elfsight privacy policy for details.</p>
+                        </t>
+                        <t t-else="">
+                            <p>This site only uses technical cookies needed for its operation. It has no advertising or audience tracking.</p>
+                        </t>
                     </div>
                 </section>
             </div>
