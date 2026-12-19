@@ -65,26 +65,41 @@ msgstr "Voyageur"
 
 #. module: pn_booking
 #: model:ir.model.fields,field_description:pn_booking.field_pn_booking__date_from
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_date_from
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_date_from
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
 msgid "Arrival"
 msgstr "Arrivée"
 
 #. module: pn_booking
 #: model:ir.model.fields,field_description:pn_booking.field_pn_booking__date_to
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_date_to
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_date_to
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
 msgid "Departure"
 msgstr "Départ"
 
 #. module: pn_booking
 #: model:ir.model.fields,field_description:pn_booking.field_pn_booking__nights
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_nights
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_nights
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
 msgid "Nights"
 msgstr "Nuits"
 
 #. module: pn_booking
 #: model:ir.model.fields,field_description:pn_booking.field_pn_booking__adults
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_adults
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_adults
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
 msgid "Adults"
 msgstr "Adultes"
 
 #. module: pn_booking
 #: model:ir.model.fields,field_description:pn_booking.field_pn_booking__children
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_children
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_children
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
 msgid "Children"
 msgstr "Enfants"
 
@@ -328,3 +343,119 @@ msgstr "Prévisionnel"
 #: model:ir.cron,name:pn_booking.cron_booking_forecast
 msgid "Bookings: refresh the forecast invoices"
 msgstr "Réservations : mettre à jour les factures prévisionnelles"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_guest_notes
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_guest_notes
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Remarks"
+msgstr "Remarques"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_partner_phone
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_partner_phone
+msgid "Guest phone"
+msgstr "Téléphone du client"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_partner_email
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_partner_email
+msgid "Guest e-mail"
+msgstr "E-mail du client"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_partner_street
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_partner_street
+msgid "Guest street"
+msgstr "Rue du client"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_partner_zip
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_partner_zip
+msgid "Guest ZIP"
+msgstr "Code postal du client"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_partner_city
+#: model:ir.model.fields,field_description:pn_booking.field_account_move__pn_partner_city
+msgid "Guest city"
+msgstr "Ville du client"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_sale_order__pn_deposit
+msgid "30% deposit"
+msgstr "Acompte de 30 %"
+
+#. module: pn_booking
+#: model:ir.model.fields,help:pn_booking.field_sale_order__pn_deposit
+msgid ""
+"Ask a 30% deposit to confirm the stay. The quote then shows the bank details "
+"and the guest can also pay the deposit by card."
+msgstr ""
+"Demander un acompte de 30 % pour confirmer le séjour. Le devis affiche alors "
+"le RIB et le client peut aussi payer l'acompte par carte."
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.sale_order_view_form_stay
+msgid "Stay"
+msgstr "Séjour"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.sale_order_view_form_stay
+msgid "Address"
+msgstr "Adresse"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.sale_order_view_form_stay
+msgid "Street..."
+msgstr "Rue..."
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.sale_order_view_form_stay
+msgid "ZIP"
+msgstr "Code postal"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.sale_order_view_form_stay
+msgid "City"
+msgstr "Ville"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Your stay"
+msgstr "Votre séjour"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Bank details"
+msgstr "Coordonnées bancaires"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Account holder"
+msgstr "Titulaire du compte"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "IBAN"
+msgstr "IBAN"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "BIC"
+msgstr "BIC"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Bank"
+msgstr "Banque"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Transfer reference"
+msgstr "Référence du virement"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.report_saleorder_document
+msgid "Deposit to pay:"
+msgstr "Acompte à régler :"

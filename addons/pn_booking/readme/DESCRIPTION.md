@@ -15,3 +15,6 @@ Une fiche **réservation** pour tous les séjours, quelle que soit la source
   plateforme, à la facture mensuelle de commission). Tant qu'un séjour n'est pas
   facturé pour de bon, une **facture prévisionnelle** en brouillon le représente ;
   elle suit la réservation et devient réelle quand on la valide.
+- **Devis et factures de séjour** : dates, adultes et enfants sur le devis et la
+  facture, taxe de séjour calculée (adultes × nuits), acompte de 30 % optionnel,
+  RIB sur les PDF.

@@ -34,3 +34,18 @@ Une facture validée n'est plus jamais modifiée automatiquement.
 Réglages par canal (Location > Configuration > Canaux) : partenaire comptable,
 taux de commission et de frais de paiement, taxe de séjour collectée ou non par
 la plateforme.
+
+**Devis et factures de séjour**
+
+Sur un devis (Ventes > Devis) comme sur une facture client, le groupe « Séjour »
+reprend les dates d'arrivée et de départ, les adultes, les enfants et des
+remarques ; tout est facultatif. Dès que les dates et le nombre d'adultes sont
+saisis, la ligne « Nuitée » prend le nombre de nuits et la ligne « Taxe de
+séjour » prend adultes × nuits (les mineurs sont exonérés). Sans adultes
+saisis, les lignes restent libres. Téléphone, e-mail et adresse du client se
+modifient directement sur le document et sont enregistrés dans sa fiche.
+
+La case « Acompte de 30 % » (devis) exige l'acompte à la confirmation : le PDF
+affiche le montant de l'acompte et le RIB pour le virement, et le client peut
+aussi payer par carte. Le PDF de la facture affiche toujours le RIB (compte
+bancaire de la facture, sinon premier compte de la société).
