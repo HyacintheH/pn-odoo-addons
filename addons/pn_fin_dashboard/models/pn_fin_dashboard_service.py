@@ -455,14 +455,13 @@ class PnFinDashboard(models.AbstractModel):
         today = fields.Date.context_today(self)
         current = self._totals(date_from, date_to)
         before = self._totals(previous_year(date_from), previous_year(date_to))
-        month_start = date_to.replace(day=1)
-        month_now = self._totals(month_start, date_to)
+        month_now = self._totals(date_to.replace(day=1), date_to)
         month_before = self._totals(
-            month_start - relativedelta(months=1), date_to - relativedelta(months=1)
+            date_to.replace(day=1) - relativedelta(months=1),
+            date_to - relativedelta(months=1),
         )
         sales = current["sale"]
         purchases = current["purchase"]
-        margin = sales - purchases
         forecast = self._forecast(date_from, date_to, sales, purchases)
         adr_kpis, adr_channels = self._adr_kpis(date_from, date_to)
         years = self._history_years(history)
@@ -475,8 +474,8 @@ class PnFinDashboard(models.AbstractModel):
             "kpis": {
                 "sales": sales,
                 "purchases": purchases,
-                "margin": margin,
-                "rate": round(margin / sales * 100, 2) if sales else None,
+                "margin": sales - purchases,
+                "rate": round((sales - purchases) / sales * 100, 2) if sales else None,
                 "tourist_tax": current["tourist_tax"],
                 "sales_growth": growth(sales, before["sale"]),
                 "purchases_growth": growth(purchases, before["purchase"]),
