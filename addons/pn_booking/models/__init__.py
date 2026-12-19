@@ -1,3 +1,4 @@
+from . import pn_stay_mixin  # isort: skip
 from . import (
     account_move,
     pn_booking,

@@ -1,1 +1,1 @@
-from . import test_booking, test_forecast
+from . import test_booking, test_forecast, test_stay_documents

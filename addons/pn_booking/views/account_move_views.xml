@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="account_move_view_form_stay" model="ir.ui.view">
+        <field name="name">account.move.form.stay</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_left_group']" position="inside">
+                <field
+                    name="pn_partner_phone"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_partner_email"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_partner_street"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_partner_zip"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_partner_city"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field
+                    name="pn_date_from"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_date_to"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_nights"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_adults"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_children"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+                <field
+                    name="pn_guest_notes"
+                    invisible="move_type not in ('out_invoice', 'out_refund')"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

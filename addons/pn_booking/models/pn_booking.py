@@ -5,7 +5,6 @@ from odoo.exceptions import UserError
 
 CLEANING_RATE_PARAM = "pn_booking.cleaning_hourly_rate"
 DEFAULT_CLEANING_RATE = 15.0
-DEPOSIT_PERCENT = 0.3
 BALANCE_REMINDER_DAYS = 30
 ARRIVAL_MAIL_DAYS = 2
 
@@ -256,8 +255,11 @@ class PnBooking(models.Model):
                 "partner_id": self.partner_id.id,
                 "origin": self.name,
                 "note": self.env._("Cleaning included, bed linen and towels provided."),
-                "require_payment": True,
-                "prepayment_percent": DEPOSIT_PERCENT,
+                "pn_deposit": True,
+                "pn_date_from": self.date_from,
+                "pn_date_to": self.date_to,
+                "pn_adults": self.adults,
+                "pn_children": self.children,
                 "order_line": lines,
             }
         )

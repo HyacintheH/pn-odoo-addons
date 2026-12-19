@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="pn_stay_block">
+        <div
+            t-if="doc.pn_date_from or doc.pn_date_to or doc.pn_adults or doc.pn_children or doc.pn_guest_notes"
+            class="pn_stay mb-3"
+        >
+            <h5>Your stay</h5>
+            <table class="table table-sm table-borderless w-auto">
+                <tr t-if="doc.pn_date_from">
+                    <th>Arrival</th>
+                    <td t-out="doc.pn_date_from" t-options="{'widget': 'date'}" />
+                </tr>
+                <tr t-if="doc.pn_date_to">
+                    <th>Departure</th>
+                    <td t-out="doc.pn_date_to" t-options="{'widget': 'date'}" />
+                </tr>
+                <tr t-if="doc.pn_nights">
+                    <th>Nights</th>
+                    <td t-out="doc.pn_nights" />
+                </tr>
+                <tr t-if="doc.pn_adults">
+                    <th>Adults</th>
+                    <td t-out="doc.pn_adults" />
+                </tr>
+                <tr t-if="doc.pn_children">
+                    <th>Children</th>
+                    <td t-out="doc.pn_children" />
+                </tr>
+                <tr t-if="doc.pn_guest_notes">
+                    <th>Remarks</th>
+                    <td t-out="doc.pn_guest_notes" />
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="pn_bank_details">
+        <div t-if="bank" class="pn_bank_details mb-3">
+            <h5>Bank details</h5>
+            <table class="table table-sm table-borderless w-auto">
+                <tr>
+                    <th>Account holder</th>
+                    <td t-out="bank.acc_holder_name or bank.partner_id.name" />
+                </tr>
+                <tr>
+                    <th>IBAN</th>
+                    <td t-out="bank.acc_number" />
+                </tr>
+                <tr t-if="bank.bank_bic">
+                    <th>BIC</th>
+                    <td t-out="bank.bank_bic" />
+                </tr>
+                <tr t-if="bank.bank_id">
+                    <th>Bank</th>
+                    <td t-out="bank.bank_id.name" />
+                </tr>
+                <tr t-if="reference">
+                    <th>Transfer reference</th>
+                    <td t-out="reference" />
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_saleorder_document" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@id='informations']" position="after">
+            <t t-call="pn_booking.pn_stay_block" />
+        </xpath>
+        <xpath expr="//div[@name='so_total_summary']" position="after">
+            <div t-if="doc.pn_deposit" class="pn_deposit mt-3">
+                <p>
+                    <strong>Deposit to pay:</strong>
+                    <span
+                        t-out="doc.currency_id.round(doc.amount_total * doc.prepayment_percent)"
+                        t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"
+                    />
+                    (<span t-out="int(round(doc.prepayment_percent * 100))" /> %)
+                </p>
+                <t t-call="pn_booking.pn_bank_details">
+                    <t
+                        t-set="bank"
+                        t-value="doc.company_id.partner_id.bank_ids[:1]"
+                    />
+                    <t t-set="reference" t-value="doc.name" />
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='informations']" position="after">
+            <t t-set="doc" t-value="o" />
+            <t t-call="pn_booking.pn_stay_block" />
+        </xpath>
+        <xpath expr="//div[@id='payment_term']" position="inside">
+            <t t-call="pn_booking.pn_bank_details">
+                <t
+                    t-set="bank"
+                    t-value="o.partner_bank_id or o.company_id.partner_id.bank_ids[:1]"
+                />
+                <t t-set="reference" t-value="o.name" />
+            </t>
+        </xpath>
+    </template>
+</odoo>
