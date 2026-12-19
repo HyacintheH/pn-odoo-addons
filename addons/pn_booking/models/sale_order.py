@@ -17,13 +17,15 @@ class SaleOrder(models.Model):
 
     @api.depends("company_id", "pn_deposit")
     def _compute_require_payment(self):
-        super()._compute_require_payment()
+        result = super()._compute_require_payment()
         self.filtered("pn_deposit").require_payment = True
+        return result
 
     @api.depends("require_payment", "pn_deposit")
     def _compute_prepayment_percent(self):
-        super()._compute_prepayment_percent()
+        result = super()._compute_prepayment_percent()
         self.filtered("pn_deposit").prepayment_percent = DEPOSIT_PERCENT
+        return result
 
     @api.onchange("pn_deposit")
     def _onchange_pn_deposit(self):
