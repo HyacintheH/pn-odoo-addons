@@ -43,14 +43,17 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "Alençon: lace and old streets near Sées",
             "website_meta_description": (
-                "Visit Alençon, 25 minutes from Sées: its lace, its museum and its old centre."
+                "Visit Alençon, 25 minutes from Sées: its famous lace and the lace "
+                "museum, the Gothic basilica and the old centre. Ideas for a day "
+                "out from the house."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Alençon : dentelle et vieilles rues près de Sées",
             "website_meta_description": (
-                "Visiter Alençon à 25 minutes de Sées : sa dentelle, son musée "
-                "et son centre ancien."
+                "Visiter Alençon à 25 minutes de Sées : sa dentelle réputée et son "
+                "musée, la basilique gothique et le centre ancien. Idées pour une "
+                "journée depuis la maison."
             ),
         },
     },
@@ -58,13 +61,17 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "The Perche near Sées: manors, forests and small towns",
             "website_meta_description": (
-                "Discover the Perche regional nature park, 45 minutes from Sées."
+                "Discover the Perche regional nature park, 45 minutes from Sées: "
+                "hedged farmland, forests, manors and the small towns of "
+                "Mortagne-au-Perche and Bellême."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Le Perche près de Sées : manoirs, forêts et petites villes",
             "website_meta_description": (
-                "Découvrir le parc naturel régional du Perche, à 45 minutes de Sées."
+                "Découvrir le parc naturel régional du Perche à 45 minutes de Sées "
+                ": bocage, forêts, manoirs et les petites villes de "
+                "Mortagne-au-Perche et Bellême."
             ),
         },
     },
@@ -72,14 +79,17 @@ PAGE_META = {
         "en_US": {
             "website_meta_title": "Mont-Saint-Michel from Sées: a day trip",
             "website_meta_description": (
-                "Plan a day at the Mont-Saint-Michel from Sées, about two hours by car."
+                "Plan a day at the Mont-Saint-Michel from Sées, about two hours by "
+                "car: when to leave, tides, parking, and a closer alternative if "
+                "the road is too long."
             ),
         },
         "fr_FR": {
             "website_meta_title": "Mont-Saint-Michel depuis Sées : une journée",
             "website_meta_description": (
                 "Organiser une journée au Mont-Saint-Michel depuis Sées, à environ "
-                "deux heures de route."
+                "deux heures de route : heure de départ, marées, parking et une "
+                "option plus proche."
             ),
         },
     },
@@ -102,17 +112,18 @@ PAGE_META = {
     },
     "/activites": {
         "en_US": {
-            "website_meta_title": "What to do around Sées",
+            "website_meta_title": "What to do in Sées and around: sights and walks",
             "website_meta_description": (
-                "Cathedral, museums, parks, the Normandie-Maine natural park, "
-                "Haras national du Pin: ideas for visits and walks around Sées."
+                "Cathedral, museums, parks, the Normandie-Maine natural park, the "
+                "Haras national du Pin and the Suisse Normande: ideas for your stay "
+                "in Sées."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Que faire autour de Sées",
+            "website_meta_title": "À voir et à faire à Sées et autour : visites, balades",
             "website_meta_description": (
-                "Cathédrale, musée, parcs, parc naturel régional Normandie-Maine, "
-                "haras national du Pin : idées de visites et de balades autour de "
+                "Cathédrale, musées, parcs, parc naturel Normandie-Maine, Haras "
+                "national du Pin et Suisse Normande : des idées pour votre séjour à "
                 "Sées."
             ),
         },
@@ -136,96 +147,107 @@ PAGE_META = {
     },
     "/reserver": {
         "en_US": {
-            "website_meta_title": "Book your stay",
+            "website_meta_title": "Book your stay in the holiday house in Sées",
             "website_meta_description": (
-                "Book the holiday house in Sées: dates, price and booking conditions."
+                "Book the holiday house in Sées directly: choose your dates, see "
+                "the price and pay a 30% deposit. Up to six guests and a baby, "
+                "garden and garage."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Réserver votre séjour",
+            "website_meta_title": "Réserver la maison de vacances à Sées en direct",
             "website_meta_description": (
-                "Réservez la maison de vacances à Sées : dates, tarif et "
-                "conditions de réservation."
+                "Réservez en direct la maison de vacances à Sées : choisissez vos "
+                "dates, voyez le prix et réglez un acompte de 30 %. Jusqu'à six "
+                "voyageurs et un bébé."
             ),
         },
     },
     "/faq": {
         "en_US": {
-            "website_meta_title": "Frequently asked questions",
+            "website_meta_title": "FAQ: holiday house in Sées, rates, pets, booking",
             "website_meta_description": (
                 "Capacity, rates, equipment, pets, holiday vouchers, tourist tax "
-                "and how to book: answers about the house in Sées."
+                "and how to book: answers to the usual questions about the house in "
+                "Sées."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Questions fréquentes",
+            "website_meta_title": "FAQ de la maison à Sées : tarifs, animaux, réservation",
             "website_meta_description": (
                 "Capacité, tarifs, équipements, animaux, chèques-vacances, taxe de "
-                "séjour et réservation : les réponses sur la maison à Sées."
+                "séjour et réservation : les réponses aux questions fréquentes sur "
+                "la maison à Sées."
             ),
         },
     },
     "/mentions-legales": {
         "en_US": {
-            "website_meta_title": "Legal notice",
+            "website_meta_title": "Legal notice | Pause Normande, Sées",
             "website_meta_description": (
-                "Legal notice of Pause Normande: publisher, host and tourist "
-                "accommodation registration."
+                "Legal notice of Pause Normande, furnished tourist accommodation in "
+                "Sées: publisher, registration number, host and contact form."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Mentions légales",
+            "website_meta_title": "Mentions légales | Pause Normande, Sées",
             "website_meta_description": (
-                "Mentions légales de Pause Normande : éditeur, hébergeur et "
-                "enregistrement du meublé de tourisme."
+                "Mentions légales de Pause Normande, meublé de tourisme à Sées : "
+                "éditeur, numéro d'enregistrement, hébergeur et formulaire de "
+                "contact."
             ),
         },
     },
     "/conditions-de-location": {
         "en_US": {
-            "website_meta_title": "Rental terms",
+            "website_meta_title": "Rental terms: holiday house in Sées",
             "website_meta_description": (
-                "Rental terms of the holiday house in Sées: booking, payment, "
-                "cancellation, arrival and house rules."
+                "Rental terms of the holiday house in Sées: booking and 30% "
+                "deposit, payment of the balance, cancellation, stay rules and "
+                "disputes."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Conditions de location",
+            "website_meta_title": "Conditions de location : maison de vacances à Sées",
             "website_meta_description": (
                 "Conditions de location de la maison de vacances à Sées : "
-                "réservation, paiement, annulation, arrivée et règlement."
+                "réservation et acompte de 30 %, solde, annulation, règles du "
+                "séjour et litiges."
             ),
         },
     },
     "/confidentialite": {
         "en_US": {
-            "website_meta_title": "Privacy and cookies",
+            "website_meta_title": "Privacy and cookies | Pause Normande",
             "website_meta_description": (
-                "How Pause Normande handles your personal data and cookies when "
-                "you visit the site or book."
+                "How Pause Normande handles your personal data and cookies when you "
+                "book or contact us: data kept, retention, your rights."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Confidentialité et cookies",
+            "website_meta_title": "Confidentialité et cookies | Pause Normande",
             "website_meta_description": (
                 "Comment Pause Normande traite vos données personnelles et les "
-                "cookies lors de la visite du site ou d'une réservation."
+                "cookies lorsque vous réservez ou nous contactez : données, durée, "
+                "vos droits."
             ),
         },
     },
     "/contactus": {
         "en_US": {
-            "website_meta_title": "Contact us",
+            "website_meta_title": "Contact Pause Normande, holiday house in Sées",
             "website_meta_description": (
                 "Contact Pause Normande: ask about dates, the house or a stay "
-                "dedicated to music, we reply quickly."
+                "dedicated to music. We reply within 24 hours through the contact "
+                "form."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Contactez-nous",
+            "website_meta_title": "Contact : maison de vacances Pause Normande à Sées",
             "website_meta_description": (
-                "Contactez Pause Normande : dates, questions sur la maison ou séjour "
-                "dédié à la musique, nous répondons rapidement."
+                "Contactez Pause Normande : dates, questions sur la maison ou "
+                "séjour dédié à la musique. Nous répondons sous 24 heures grâce au "
+                "formulaire de contact."
             ),
         },
     },
@@ -243,6 +265,7 @@ def set_pages_meta(env):
     active = env["res.lang"].search([("active", "=", True)]).mapped("code")
     for url, languages in PAGE_META.items():
         found = pages.search([("url", "=", url)])
+        found.write({"website_meta_og_img": "/" + SOCIAL_IMAGE})
         for code, values in languages.items():
             if code in active:
                 found.with_context(lang=code).write(values)

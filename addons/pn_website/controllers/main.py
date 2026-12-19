@@ -3,6 +3,7 @@ from datetime import date
 
 from dateutil.relativedelta import relativedelta
 from odoo import fields, http
+from odoo.addons.website.controllers.main import Website
 from odoo.exceptions import UserError
 from odoo.http import request
 from werkzeug.exceptions import NotFound
@@ -174,3 +175,12 @@ class PnWebsiteBooking(http.Controller):
         except UserError:
             return request.redirect("/reserver?error=unavailable")
         return request.redirect(booking.sale_order_id.get_portal_url())
+
+
+class PnWebsite(Website):
+    @http.route(sitemap=False)
+    def website_info(self, **kwargs):
+        """Version and apps of the server: for administrators only."""
+        if not request.env.user.has_group("base.group_system"):
+            raise NotFound()
+        return super().website_info(**kwargs)

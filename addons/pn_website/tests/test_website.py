@@ -113,6 +113,15 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         body = self.url_open("/mentions-legales").text
         self.assertIn("Hetzner Online GmbH", body)
 
+    def test_server_information_page_is_not_public(self):
+        self.assertEqual(self.url_open("/website/info").status_code, 404)
+        self.assertNotIn("/website/info", self.url_open("/sitemap.xml").text)
+
+    def test_share_image_is_full_size_for_both_networks(self):
+        body = self.url_open("/").text
+        self.assertRegex(body, r'og:image" content="[^"]*hero-garden.jpg')
+        self.assertRegex(body, r'twitter:image" content="[^"]*hero-garden.jpg')
+
     def test_content_sections_are_present(self):
         home = self.url_open("/").text
         self.assertIn("Our services", home)
