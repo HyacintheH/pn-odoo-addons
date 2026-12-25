@@ -392,8 +392,13 @@ msgstr "Enfants"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
-msgid "Your name"
-msgstr "Votre nom"
+msgid "Your first name"
+msgstr "Votre prénom"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your last name"
+msgstr "Votre nom de famille"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking

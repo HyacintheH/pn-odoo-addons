@@ -31,7 +31,8 @@ class TestStaffNotifications(HttpCase):
             "date_to": str(today + timedelta(days=63)),
             "adults": "2",
             "children": "0",
-            "name": "Test Guest",
+            "first_name": "Test",
+            "last_name": "Guest",
             "email": "guest@example.test",
             "terms": "1",
         }

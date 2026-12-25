@@ -450,10 +450,11 @@ class PnBooking(models.Model):
         company = self.env.company
         cohost = company.pn_cohost_id
         town = " ".join(part for part in (company.zip, company.city) if part)
-        name = (self.partner_id.name or "").split()
         today = fields.Date.context_today(self)
+        partner = self.partner_id
         return {
-            "first_name": name[0] if name else "",
+            "first_name": partner.pn_first_name or partner.name or "",
+            "review_url": company.pn_review_url or "",
             "address": ", ".join(part for part in (company.street, town) if part),
             "cohost_name": (cohost.name or "").split()[0] if cohost.name else "",
             "cohost_phone": cohost.phone or "",

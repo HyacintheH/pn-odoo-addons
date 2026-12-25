@@ -19,10 +19,24 @@ class ResCompany(models.Model):
         help="Welcomes the guests; the name and the phone number of this contact "
         "are given in the e-mail sent a week before the arrival.",
     )
+    pn_review_url = fields.Char(
+        string="Review page",
+        help="Address of the page where the guests are asked for a review, "
+        "given in the e-mail sent after the stay (for example a Google Maps page).",
+    )
     pn_mail_signature = fields.Char(
         string="E-mail signature",
         help="Name signing the e-mails to the guests. The company name when empty.",
     )
+
+    @api.constrains("pn_review_url")
+    def _check_pn_review_url(self):
+        for company in self:
+            url = company.pn_review_url
+            if url and not url.startswith("https://"):
+                raise ValidationError(
+                    self.env._("The review page must be an https address.")
+                )
 
     @api.constrains("pn_key_box_code")
     def _check_pn_key_box_code(self):

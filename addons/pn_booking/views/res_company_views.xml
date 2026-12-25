@@ -9,6 +9,7 @@
                 <field name="pn_key_box_code" />
                 <field name="pn_cohost_id" />
                 <field name="pn_mail_signature" />
+                <field name="pn_review_url" />
             </field>
         </field>
     </record>
