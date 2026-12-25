@@ -480,8 +480,11 @@ class PnBooking(models.Model):
         self.ensure_one()
         if not self.partner_id.email:
             return False
-        template = self.env.ref(xmlid)
-        template.send_mail(self.id)
+        # The French template has no suffix; other foreigners read English.
+        lang = (self.partner_id.lang or "fr")[:2]
+        if lang != "fr":
+            xmlid += f"_{lang if lang in ('de', 'nl') else 'en'}"
+        self.env.ref(xmlid).send_mail(self.id)
         return True
 
     @api.model

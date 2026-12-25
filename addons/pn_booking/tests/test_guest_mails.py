@@ -148,3 +148,27 @@ class TestGuestMails(TransactionCase):
     def test_key_code_has_four_digits(self):
         with self.assertRaises(ValidationError):
             self.env.company.pn_key_box_code = "12a"
+
+    def test_the_guest_language_picks_the_mail(self):
+        cases = {
+            "de_DE": "Ihre Buchung ist bei uns eingegangen",
+            "nl_NL": "Uw boeking is goed ontvangen",
+            "en_US": "Your booking is confirmed",
+        }
+        for number, (code, text) in enumerate(cases.items()):
+            with self.subTest(code=code):
+                self.env["res.lang"]._activate_lang(code)
+                self.guest.lang = code
+                booking = self._booking(40 + 5 * number)
+                booking.action_confirm()
+                self.assertIn(text, self._mails(booking.name).body_html)
+
+    def test_every_mail_renders_in_every_language(self):
+        booking = self._booking(3)
+        for name in ("booked", "booked_late", "prepare", "keys", "thanks"):
+            for code in ("en", "de", "nl"):
+                with self.subTest(name=name, code=code):
+                    template = self.env.ref(f"pn_booking.mail_template_{name}_{code}")
+                    mail_id = template.send_mail(booking.id)
+                    body = self.env["mail.mail"].browse(mail_id).body_html
+                    self.assertIn("Camille Testeur", body)
