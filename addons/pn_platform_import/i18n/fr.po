@@ -1,0 +1,255 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* pn_platform_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pn_platform_import
+#: model:ir.actions.act_window,name:pn_platform_import.pn_platform_import_action
+#: model:ir.ui.menu,name:pn_platform_import.menu_pn_platform_import
+#: model_terms:ir.ui.view,arch_db:pn_platform_import.pn_platform_import_view_form
+msgid "Import an export"
+msgstr "Importer un export"
+
+#. module: pn_platform_import
+#: model:ir.model,name:pn_platform_import.model_pn_platform_import
+msgid "Import of a platform export"
+msgstr "Import d'un export de plateforme"
+
+#. module: pn_platform_import
+#: model:ir.model,name:pn_platform_import.model_pn_platform_import_line
+msgid "Stay of a platform export"
+msgstr "Séjour d'un export de plateforme"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_account_move__pn_import_commission
+msgid "Imported commission bill"
+msgstr "Facture de commission importée"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,help:pn_platform_import.field_account_move__pn_import_commission
+msgid "Commission bill prepared by the import of a platform export."
+msgstr "Facture de commission préparée par l'import d'un export de plateforme."
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import__platform
+msgid "Platform"
+msgstr "Plateforme"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import__data_file
+msgid "Export file"
+msgstr "Fichier exporté"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import__state
+msgid "State"
+msgstr "État"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import__line_ids
+msgid "Line"
+msgstr "Séjours"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import__unknown_rows
+msgid "Rows not recognised"
+msgstr "Lignes non reconnues"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import__result
+msgid "Result"
+msgstr "Résultat"
+
+#. module: pn_platform_import
+#: model:ir.model.fields.selection,name:pn_platform_import.selection__pn_platform_import__state__upload
+msgid "Upload"
+msgstr "Fichier"
+
+#. module: pn_platform_import
+#: model:ir.model.fields.selection,name:pn_platform_import.selection__pn_platform_import__state__preview
+#: model_terms:ir.ui.view,arch_db:pn_platform_import.pn_platform_import_view_form
+msgid "Preview"
+msgstr "Aperçu"
+
+#. module: pn_platform_import
+#: model:ir.model.fields.selection,name:pn_platform_import.selection__pn_platform_import__state__done
+msgid "Done"
+msgstr "Terminé"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__import_id
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__apply
+msgid "Import"
+msgstr "Importer"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__status
+msgid "Status"
+msgstr "Statut"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__booking_id
+msgid "Booking"
+msgstr "Réservation"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__platform_ref
+msgid "Platform reference"
+msgstr "Référence plateforme"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__date_from
+msgid "Arrival"
+msgstr "Arrivée"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__date_to
+msgid "Departure"
+msgstr "Départ"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__payment_date
+msgid "Payment Date"
+msgstr "Date de versement"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__adults
+msgid "Adults"
+msgstr "Adultes"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__children
+msgid "Children"
+msgstr "Enfants"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__amount_gross
+msgid "Gross amount"
+msgstr "Montant brut"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__commission
+msgid "Commission"
+msgstr "Commission"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__transaction_fee
+msgid "Transaction Fee"
+msgstr "Frais de transaction"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__tourist_tax
+msgid "Tourist Tax"
+msgstr "Taxe de séjour"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__amount_net
+msgid "Net amount"
+msgstr "Montant net"
+
+#. module: pn_platform_import
+#: model:ir.model.fields,field_description:pn_platform_import.field_pn_platform_import_line__booking_gross
+msgid "Gross in Odoo"
+msgstr "Brut dans Odoo"
+
+#. module: pn_platform_import
+#: model:ir.model.fields.selection,name:pn_platform_import.selection__pn_platform_import_line__status__to_complete
+msgid "To complete"
+msgstr "À compléter"
+
+#. module: pn_platform_import
+#: model:ir.model.fields.selection,name:pn_platform_import.selection__pn_platform_import_line__status__imported
+msgid "Already imported"
+msgstr "Déjà importé"
+
+#. module: pn_platform_import
+#: model:ir.model.fields.selection,name:pn_platform_import.selection__pn_platform_import_line__status__difference
+msgid "Difference"
+msgstr "Écart"
+
+#. module: pn_platform_import
+#: model:ir.model.fields.selection,name:pn_platform_import.selection__pn_platform_import_line__status__missing
+msgid "No booking"
+msgstr "Sans réservation"
+
+#. module: pn_platform_import
+#: model_terms:ir.ui.view,arch_db:pn_platform_import.pn_platform_import_view_form
+msgid "Airbnb: Earnings, then download the CSV file in French. Nothing is written before you confirm the preview, and the file is not kept."
+msgstr "Airbnb : Revenus, puis télécharger le fichier CSV en français. Rien n'est écrit avant la validation de l'aperçu, et le fichier n'est pas conservé."
+
+#. module: pn_platform_import
+#: model_terms:ir.ui.view,arch_db:pn_platform_import.pn_platform_import_view_form
+msgid "Import the ticked stays"
+msgstr "Importer les séjours cochés"
+
+#. module: pn_platform_import
+#: model_terms:ir.ui.view,arch_db:pn_platform_import.pn_platform_import_view_form
+msgid "Close"
+msgstr "Fermer"
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "Choose the export file first."
+msgstr "Choisissez d'abord le fichier exporté."
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "This file is not the expected Airbnb export (CSV with French headers). Missing or unreadable: %s"
+msgstr "Ce fichier n'est pas l'export Airbnb attendu (CSV avec des en-têtes en français). Manquant ou illisible : %s"
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "Tick at least one stay."
+msgstr "Cochez au moins un séjour."
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "Stays updated: %s"
+msgstr "Séjours mis à jour : %s"
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "No commission bill: set the accounting partner of %s."
+msgstr "Pas de facture de commission : renseignez le partenaire comptable de %s."
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "%(month)s: a bill of the platform already exists, no commission bill prepared. Check it covers these stays."
+msgstr "%(month)s : une facture de la plateforme existe déjà, aucune facture de commission préparée. Vérifiez qu'elle couvre ces séjours."
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "Service fee"
+msgstr "Frais de service"
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "Payment fee"
+msgstr "Frais de paiement"
+
+#. module: pn_platform_import
+#. odoo-python
+#: code:addons/pn_platform_import/wizard/pn_platform_import.py:0
+msgid "%s: draft commission bill prepared."
+msgstr "%s : facture de commission préparée en brouillon."
