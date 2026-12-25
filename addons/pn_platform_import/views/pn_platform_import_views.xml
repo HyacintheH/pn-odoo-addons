@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="pn_platform_import_view_form" model="ir.ui.view">
+        <field name="name">pn.platform.import.form</field>
+        <field name="model">pn.platform.import</field>
+        <field name="arch" type="xml">
+            <form string="Import an export">
+                <field name="state" invisible="1" />
+                <group invisible="state != 'upload'">
+                    <field name="platform" />
+                    <field name="data_file" />
+                </group>
+                <p invisible="state != 'upload'">
+                    Airbnb: Earnings, then download the CSV file in French. Nothing is written before you confirm the preview, and the file is not kept.
+                </p>
+                <field name="line_ids" invisible="state != 'preview'">
+                    <list
+                        editable="bottom"
+                        create="0"
+                        delete="0"
+                        decoration-muted="status == 'imported'"
+                        decoration-warning="status in ('difference', 'missing')"
+                    >
+                        <field name="apply" />
+                        <field name="status" />
+                        <field name="booking_id" />
+                        <field name="platform_ref" />
+                        <field name="date_from" />
+                        <field name="date_to" />
+                        <field name="adults" optional="show" />
+                        <field name="children" optional="show" />
+                        <field name="booking_gross" optional="show" />
+                        <field name="amount_gross" />
+                        <field name="commission" />
+                        <field name="transaction_fee" optional="hide" />
+                        <field name="tourist_tax" optional="show" />
+                        <field name="amount_net" />
+                        <field name="payment_date" optional="show" />
+                        <field name="currency_id" column_invisible="1" />
+                    </list>
+                </field>
+                <group invisible="state != 'preview' or not unknown_rows">
+                    <field name="unknown_rows" />
+                </group>
+                <group invisible="state != 'done'">
+                    <field name="result" />
+                </group>
+                <footer>
+                    <button
+                        name="action_preview"
+                        type="object"
+                        string="Preview"
+                        class="btn-primary"
+                        invisible="state != 'upload'"
+                    />
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Import the ticked stays"
+                        class="btn-primary"
+                        invisible="state != 'preview'"
+                    />
+                    <button special="cancel" string="Close" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="pn_platform_import_action" model="ir.actions.act_window">
+        <field name="name">Import an export</field>
+        <field name="res_model">pn.platform.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_pn_platform_import"
+        name="Import an export"
+        parent="pn_channel_ical.menu_pn_root"
+        action="pn_platform_import_action"
+        sequence="40"
+        groups="account.group_account_invoice"
+    />
+</odoo>

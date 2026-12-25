@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pn_platform_import,pn.platform.import,model_pn_platform_import,account.group_account_invoice,1,1,1,1
+access_pn_platform_import_line,pn.platform.import.line,model_pn_platform_import_line,account.group_account_invoice,1,1,1,1
