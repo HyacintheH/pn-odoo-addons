@@ -77,6 +77,13 @@ class TestBookingFlow(HttpCase):
         self.assertNotIn("cleaning", quote)
         self.assertEqual(quote["tourist_tax"], 9)
 
+    def test_quote_amounts_are_rounded(self):
+        self.env.ref("pn_base.product_tourist_tax").list_price = 1.1
+        quote = self._quote(self._day(60), self._day(63), adults=2)
+        # 6 * 1.1 is 6.6000000000000005 in floating point.
+        self.assertEqual(str(quote["tourist_tax"]), "6.6")
+        self.assertEqual(str(quote["total"]), "306.6")
+
     def test_children_are_not_taxed(self):
         quote = self._quote(self._day(60), self._day(62), adults=1, children=3)
         self.assertEqual(quote["tourist_tax"], 3)

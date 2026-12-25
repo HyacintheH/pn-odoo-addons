@@ -26,9 +26,10 @@ class PnBooking(models.Model):
         supplement = 0.0
         if studio:
             supplement = max(booking._studio_price(nights) - nights * night_price, 0.0)
-        lodging = nights * night_price + supplement
-        tourist_tax = adults * nights * tax.lst_price
-        total = lodging + tourist_tax
+        # Rounded: floats such as 6.6000000000000005 must never reach the page.
+        lodging = round(nights * night_price + supplement, 2)
+        tourist_tax = round(adults * nights * tax.lst_price, 2)
+        total = round(lodging + tourist_tax, 2)
         return {
             "nights": nights,
             "night_price": night_price,
