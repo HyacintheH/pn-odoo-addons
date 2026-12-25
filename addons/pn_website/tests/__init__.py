@@ -4,5 +4,6 @@ from . import (
     test_booking_page,
     test_languages,
     test_notifications,
+    test_translations,
     test_website,
 )

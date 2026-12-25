@@ -246,28 +246,29 @@
                             <script src="https://elfsightcdn.com/platform.js" async="async" />
                         </t>
                         <t t-else="">
+                        <p class="text-muted small">Reviews written in French are shown translated.</p>
                         <div class="row">
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
-                                    <p>Le logement est bien tenu, bonne literie, cuisine bien équipée et nous avons profité du jardin qui est absolument charmant. Le logement est situé dans le centre-ville de Sées qui est très mignon avec quelques commerces. Très bon séjour. À recommander.</p>
+                                    <p>The accommodation is well kept, the beds are good, the kitchen well equipped, and we enjoyed the garden, which is absolutely charming. It is in the town centre of Sées, a very pretty town with a few shops. A very good stay. Recommended.</p>
                                     <footer>Airbnb, May 2025</footer>
                                 </blockquote>
                             </div>
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
-                                    <p>Charmante et confortable maison au cœur de Sées, parfaite pour visiter à pied la ville ancienne ou comme point de départ pour les nombreuses activités de cette région de Normandie. Beaucoup de suggestions d'endroits à visiter dans le livret d'accueil.</p>
+                                    <p>A charming, comfortable house in the heart of Sées, perfect for exploring the old town on foot or as a base for the many activities in this part of Normandy. Lots of suggestions of places to visit in the welcome booklet.</p>
                                     <footer>Airbnb, July 2025</footer>
                                 </blockquote>
                             </div>
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
-                                    <p>Nous avons passé un excellent séjour dans cette jolie maison idéalement située dans Sées. Les chambres sont spacieuses et confortables, la maison impeccable et bien équipée.</p>
+                                    <p>We had an excellent stay in this pretty house, ideally located in Sées. The bedrooms are spacious and comfortable, the house spotless and well equipped.</p>
                                     <footer>Airbnb, May 2025</footer>
                                 </blockquote>
                             </div>
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
-                                    <p>Séjour agréable. Emplacement, aménagement et propreté.</p>
+                                    <p>Pleasant stay. Location, layout and cleanliness.</p>
                                     <footer>Booking.com, June 2026</footer>
                                 </blockquote>
                             </div>
@@ -637,13 +638,27 @@
                 <section class="pt48 pb48">
                     <div class="container">
                         <h1>Legal notice</h1>
+                        <dl>
+                            <dt>Publisher</dt>
+                            <dd>
+                                <t t-out="res_company.name" />, <t t-out="res_company.street" />, <t t-out="res_company.zip" /> <t t-out="res_company.city" />
+                            </dd>
+                            <t t-if="res_company.company_registry">
+                                <dt>Company registration number</dt>
+                                <dd t-out="res_company.company_registry" />
+                            </t>
+                            <t t-if="res_company.vat">
+                                <dt>VAT number</dt>
+                                <dd t-out="res_company.vat" />
+                            </t>
+                            <t t-if="res_company.pn_registration_number">
+                                <dt>Tourist accommodation registration number</dt>
+                                <dd t-out="res_company.pn_registration_number" />
+                            </t>
+                        </dl>
                         <p>
-                            This site is published by <strong t-out="res_company.name" />, <span t-out="res_company.street" /> <span t-out="res_company.zip" /> <span t-out="res_company.city" />.
+                            <a href="/contactus">Contact form</a>
                         </p>
-                        <p t-if="res_company.company_registry">Registration number: <span t-out="res_company.company_registry" />.</p>
-                        <p t-if="res_company.vat">VAT number: <span t-out="res_company.vat" />.</p>
-                        <p t-if="res_company.pn_registration_number">Tourist accommodation registration number: <span t-out="res_company.pn_registration_number" />.</p>
-                        <p>Contact: <a href="/contactus">contact form</a>.</p>
                         <p>Hosting: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, +49 9831 505-0.</p>
                         <p t-if="res_company.pn_reviews_widget_id">Customer reviews widget: Elfsight, Inc.</p>
                     </div>
@@ -992,6 +1007,22 @@
             </div>
         </xpath>
     </template>
+    <!-- Odoo shows a sample company with a fake address on this page -->
+    <record id="contactus_thanks_pn" model="ir.ui.view">
+        <field name="name">No sample company</field>
+        <field name="type">qweb</field>
+        <field name="key">pn_website.contactus_thanks_pn</field>
+        <field name="mode">extension</field>
+        <field
+            name="inherit_id"
+            model="ir.ui.view"
+            eval="obj().env.ref('website.contactus_thanks').view_id.id"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('col-lg-4')]" position="replace" />
+        </field>
+    </record>
+
     <!-- Contact: access and holiday vouchers added to the standard page -->
     <template id="contactus_extra" inherit_id="website.contactus" name="Contact details">
         <!-- Remove the placeholder company block (fake address, phone and e-mail) -->

@@ -106,9 +106,11 @@ class PnBooking(models.Model):
     def _forecast_lines(self):
         self.ensure_one()
         night = self.env.ref("pn_base.product_night").product_variant_id
+        lang = self._forecast_partner().lang or "fr_FR"
+        translate = self.with_context(lang=lang).env._
         if self.amount_gross:
             amount = self.amount_gross
-            label = self.env._(
+            label = translate(
                 "Nights %(start)s to %(end)s (%(count)s)",
                 start=self.date_from,
                 end=self.date_to,
@@ -117,7 +119,7 @@ class PnBooking(models.Model):
         else:
             price = self.channel_id._average_night_price() or self.price_night
             amount = round(price * self.nights, 2)
-            label = self.env._(
+            label = translate(
                 "Nights %(start)s to %(end)s (%(count)s), estimate",
                 start=self.date_from,
                 end=self.date_to,

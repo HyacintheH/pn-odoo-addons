@@ -1,0 +1,96 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: zh_CN\n"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Your stay"
+msgstr "您的住宿"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Arrival"
+msgstr "抵达"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Departure"
+msgstr "离开"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Nights"
+msgstr "晚数"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Adults"
+msgstr "成人"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Children"
+msgstr "儿童"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Remarks"
+msgstr "备注"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Bank details"
+msgstr "银行信息"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Account holder"
+msgstr "账户持有人"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "IBAN"
+msgstr "IBAN"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "BIC"
+msgstr "BIC"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Bank"
+msgstr "银行"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Transfer reference"
+msgstr "转账参考号"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.report_saleorder_document
+msgid "Deposit to pay"
+msgstr "应付定金"
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "Cleaning included, bed linen and towels provided."
+msgstr "含清洁费，提供床单和毛巾。"
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking_invoice.py:0
+msgid "Nights %(start)s to %(end)s (%(count)s)"
+msgstr "住宿 %(start)s 至 %(end)s（%(count)s 晚）"
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking_invoice.py:0
+msgid "Nights %(start)s to %(end)s (%(count)s), estimate"
+msgstr "住宿 %(start)s 至 %(end)s（%(count)s 晚），预估"

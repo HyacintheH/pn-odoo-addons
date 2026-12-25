@@ -13,6 +13,7 @@ msgstr ""
 
 #. module: pn_website
 #: model:ir.model.fields,field_description:pn_website.field_res_company__pn_registration_number
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
 msgid "Tourist accommodation registration number"
 msgstr "Registrierungsnummer der Ferienunterkunft"
 
@@ -310,6 +311,7 @@ msgstr "Kontakt: <a href=\"/contactus\">Kontaktformular</a>."
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
 msgid "Contact us"
 msgstr "Kontaktieren Sie uns"
 
@@ -1549,3 +1551,48 @@ msgstr "Klicken Sie auf den Anreisetag und dann auf den Abreisetag. Durchgestric
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 msgid "Your stay"
 msgstr "Ihr Aufenthalt"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Publisher"
+msgstr "Herausgeber"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Company registration number"
+msgstr "Handelsregisternummer (SIRET)"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "VAT number"
+msgstr "USt-IdNr."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Contact form"
+msgstr "Kontaktformular"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "The accommodation is well kept, the beds are good, the kitchen well equipped, and we enjoyed the garden, which is absolutely charming. It is in the town centre of Sées, a very pretty town with a few shops. A very good stay. Recommended."
+msgstr "Die Unterkunft ist gepflegt, die Betten sind gut, die Küche gut ausgestattet, und wir haben den absolut bezaubernden Garten genossen. Die Unterkunft liegt im Zentrum von Sées, einer sehr hübschen Stadt mit einigen Geschäften. Ein sehr guter Aufenthalt. Empfehlenswert."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "A charming, comfortable house in the heart of Sées, perfect for exploring the old town on foot or as a base for the many activities in this part of Normandy. Lots of suggestions of places to visit in the welcome booklet."
+msgstr "Ein charmantes, komfortables Haus im Herzen von Sées, ideal, um die Altstadt zu Fuß zu erkunden oder als Ausgangspunkt für die vielen Aktivitäten in dieser Gegend der Normandie. Viele Ausflugstipps in der Willkommensmappe."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "We had an excellent stay in this pretty house, ideally located in Sées. The bedrooms are spacious and comfortable, the house spotless and well equipped."
+msgstr "Wir hatten einen ausgezeichneten Aufenthalt in diesem hübschen, ideal gelegenen Haus in Sées. Die Zimmer sind geräumig und komfortabel, das Haus tadellos und gut ausgestattet."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Pleasant stay. Location, layout and cleanliness."
+msgstr "Angenehmer Aufenthalt. Lage, Einrichtung und Sauberkeit."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Reviews written in French are shown translated."
+msgstr "Die auf Französisch verfassten Bewertungen werden übersetzt angezeigt."

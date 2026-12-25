@@ -3,6 +3,7 @@ import base64
 from odoo.tools import file_open
 
 from . import seo_translations
+from .customer_texts import translate_customer_texts
 
 # Pages of the website module (or created by the website itself): a data file of
 # this module cannot update them, so their SEO texts are written by code.
@@ -310,6 +311,7 @@ def enable_extra_languages(env):
     env["ir.module.module"].search([("name", "=", "pn_website")])._update_translations(
         list(EXTRA_LANGUAGES), overwrite=True
     )
+    translate_customer_texts(env)
 
 
 def set_seo(env):
