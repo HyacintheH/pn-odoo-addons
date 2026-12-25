@@ -60,7 +60,7 @@ class Website(models.Model):
             "@type": "LodgingBusiness",
             "name": company.name or self.name,
             "description": self.env._(
-                "Furnished tourist accommodation facing the cathedral of Sées, "
+                "Furnished tourist accommodation close to the cathedral of Sées, "
                 "Normandy."
             ),
             "url": base,

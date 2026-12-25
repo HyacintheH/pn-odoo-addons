@@ -7,17 +7,17 @@ from odoo.tools import file_open
 PAGE_META = {
     "/": {
         "en_US": {
-            "website_meta_title": "Holiday house facing Sées cathedral",
+            "website_meta_title": "Holiday house next to Sées cathedral",
             "website_meta_description": (
-                "Bright holiday house facing the cathedral of Sées, Normandy: "
+                "Bright holiday house close to the cathedral of Sées, Normandy: "
                 "3 bedrooms, garden, garage, fibre Wi-Fi. Up to 6 guests and a baby. "
                 "Book direct."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Hébergement à Sées, maison face à la cathédrale",
+            "website_meta_title": "Hébergement à Sées, maison à deux pas de la cathédrale",
             "website_meta_description": (
-                "Maison de vacances face à la cathédrale de Sées (Orne) : 3 chambres, "
+                "Maison de vacances à deux pas de la cathédrale de Sées (Orne) : 3 chambres, "
                 "jardin, garage, Wi-Fi fibre, 6 voyageurs et un bébé. "
                 "Réservez en direct."
             ),

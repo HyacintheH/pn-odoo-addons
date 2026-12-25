@@ -57,8 +57,8 @@ msgstr "Réservez votre séjour"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
-msgid "A bright house facing the cathedral of Sées, for a few days in the heart of Normandy."
-msgstr "Une maison lumineuse face à la cathédrale de Sées, pour quelques jours au cœur de la Normandie."
+msgid "A bright house a stone's throw from the cathedral of Sées, for a few days in the heart of Normandy."
+msgstr "Une maison lumineuse à deux pas de la cathédrale de Sées, pour quelques jours au cœur de la Normandie."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
@@ -67,8 +67,8 @@ msgstr "La maison"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
-msgid "Maison Joly welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot."
-msgstr "La Maison Joly accueille jusqu'à six voyageurs et un bébé dans trois chambres. Elle dispose d'une cuisine équipée, d'un jardin, de la fibre, de jeux de société et d'un lit bébé."
+msgid "Pause Normande welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot."
+msgstr "La Pause Normande accueille jusqu'à six voyageurs et un bébé dans trois chambres. Elle dispose d'une cuisine équipée, d'un jardin, de la fibre, de jeux de société et d'un lit bébé."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
@@ -317,8 +317,8 @@ msgstr "Contactez-nous"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
-msgid "Furnished tourist accommodation facing the cathedral of Sées."
-msgstr "Meublé de tourisme face à la cathédrale de Sées."
+msgid "Furnished tourist accommodation a stone's throw from the cathedral of Sées."
+msgstr "Meublé de tourisme à deux pas de la cathédrale de Sées."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
@@ -1045,8 +1045,8 @@ msgstr "Paris : 2 h 15 (par l'A28 et l'A11)"
 #. module: pn_website
 #. odoo-python
 #: code:addons/pn_website/models/website.py:0
-msgid "Furnished tourist accommodation facing the cathedral of Sées, Normandy."
-msgstr "Meublé de tourisme face à la cathédrale de Sées, en Normandie."
+msgid "Furnished tourist accommodation close to the cathedral of Sées, Normandy."
+msgstr "Meublé de tourisme à deux pas de la cathédrale de Sées, en Normandie."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.activities

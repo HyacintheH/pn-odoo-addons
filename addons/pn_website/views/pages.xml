@@ -29,7 +29,7 @@
                 <section class="pn-hero" style="background-image: url('/pn_website/static/src/img/hero-garden.jpg');">
                     <div class="container">
                         <h1>Pause Normande</h1>
-                        <p class="lead">A bright house facing the cathedral of Sées, for a few days in the heart of Normandy.</p>
+                        <p class="lead">A bright house a stone's throw from the cathedral of Sées, for a few days in the heart of Normandy.</p>
                         <p>
                             <a class="btn btn-primary btn-lg" href="/reserver">Book your stay</a>
                         </p>
@@ -93,7 +93,7 @@
                         <div class="row align-items-center">
                             <div class="col-lg-6 pb16">
                                 <h2 class="pn-section-title">The house</h2>
-                                <p>Maison Joly welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot.</p>
+                                <p>Pause Normande welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot.</p>
                                 <p>It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées.</p>
                                 <div class="pn-labels">
                                     <img src="/pn_website/static/src/img/logo-meuble-tourisme-3-etoiles.png" alt="Official logo of classified furnished tourist accommodation, three stars" width="150" height="113" loading="lazy" />
@@ -105,14 +105,11 @@
                             </div>
                         </div>
                         <div class="row pn-gallery pt16">
-                            <div class="col-md-4 pb16">
+                            <div class="col-md-6 pb16">
                                 <img src="/pn_website/static/src/img/bedroom-1.webp" alt="A bedroom" loading="lazy" />
                             </div>
-                            <div class="col-md-4 pb16">
+                            <div class="col-md-6 pb16">
                                 <img src="/pn_website/static/src/img/bedroom-2.webp" alt="Another bedroom" loading="lazy" />
-                            </div>
-                            <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/cathedral.webp" alt="The cathedral of Sées seen from the park" loading="lazy" />
                             </div>
                         </div>
                     </div>
@@ -932,7 +929,7 @@
                         <div class="row">
                             <div class="col-lg-6 pt16 pb16">
                                 <h5>Pause Normande</h5>
-                                <p>Furnished tourist accommodation facing the cathedral of Sées.</p>
+                                <p>Furnished tourist accommodation a stone's throw from the cathedral of Sées.</p>
                                 <p t-if="res_company.city">
                                     <i class="fa fa-map-marker" role="img" aria-hidden="true" /> <span t-out="res_company.city" />
                                 </p>
