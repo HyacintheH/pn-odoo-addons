@@ -793,6 +793,20 @@
                 <section class="pt48 pb48">
                     <div class="container">
                         <h1>Book your stay</h1>
+                        <div t-if="booking_open or request.env.user._is_internal()" id="pn_calendar" class="pb32">
+                            <h2 class="pn-section-title">Choose your dates</h2>
+                            <p>Click your arrival day, then your departure day. Crossed-out days are not available.</p>
+                            <div class="pn-cal-nav">
+                                <button type="button" id="pn_cal_prev" class="btn btn-outline-primary btn-sm" title="Previous months">‹</button>
+                                <button type="button" id="pn_cal_next" class="btn btn-outline-primary btn-sm" title="Next months">›</button>
+                            </div>
+                            <div id="pn_calendar_grid" class="pn-cal-months" />
+                            <ul class="list-inline small pt16">
+                                <li class="list-inline-item pn-key-free">Available</li>
+                                <li class="list-inline-item pn-key-busy">Not available</li>
+                                <li class="list-inline-item pn-key-chosen">Your stay</li>
+                            </ul>
+                        </div>
                         <t t-if="booking_open">
                             <div t-if="booking_error == 'unavailable'" class="alert alert-danger">These dates are no longer available. Please choose other dates.</div>
                             <div t-elif="booking_error == 'dates'" class="alert alert-danger">Please check your dates.</div>
@@ -823,15 +837,17 @@
                                 </div>
                                 <div class="col-12 form-check ms-2">
                                     <input id="pn_studio" type="checkbox" name="studio" value="1" class="form-check-input" />
-                                    <label for="pn_studio" class="form-check-label">Add the recording studio (house and studio package, <a href="/studio-enregistrement-musique-normandie" target="_blank">see the studio</a>).</label>
+                                    <label for="pn_studio" class="form-check-label">Add the recording studio (house and studio package).</label>
+                                    <a href="/studio-enregistrement-musique-normandie" target="_blank" class="ms-2 small">See the studio</a>
                                 </div>
                                 <div class="d-none">
-                                    <span id="pn_msg_dates">Please check your dates.</span>
-                                    <span id="pn_msg_nights">The minimum stay is two nights.</span>
-                                    <span id="pn_msg_guests">The house sleeps six guests at most, with at least one adult.</span>
-                                    <span id="pn_msg_unavailable">These dates are not available.</span>
-                                    <span id="pn_msg_price_studio">{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR.</span>
-                                    <span id="pn_msg_price">{nights} nights at {night_price} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR.</span>
+                                    <div id="pn_msg_terms">Please accept the rental terms to continue.</div>
+                                    <div id="pn_msg_dates">Please check your dates.</div>
+                                    <div id="pn_msg_nights">The minimum stay is two nights.</div>
+                                    <div id="pn_msg_guests">The house sleeps six guests at most, with at least one adult.</div>
+                                    <div id="pn_msg_unavailable">These dates are not available.</div>
+                                    <div id="pn_msg_price_studio">{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR.</div>
+                                    <div id="pn_msg_price">{nights} nights at {night_price} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR.</div>
                                 </div>
                                 <div class="col-12">
                                     <div id="pn_quote" class="alert alert-info" aria-live="polite">Choose your dates to see the price.</div>
@@ -857,7 +873,8 @@
                                 </div>
                                 <div class="col-12 form-check ms-2">
                                     <input id="pn_terms" type="checkbox" name="terms" value="1" class="form-check-input" required="required" />
-                                    <label for="pn_terms" class="form-check-label">I accept the <a href="/conditions-de-location" target="_blank">rental terms</a>.</label>
+                                    <label for="pn_terms" class="form-check-label">I accept the rental terms.</label>
+                                    <a href="/conditions-de-location" target="_blank" class="ms-2 small">Read the rental terms</a>
                                 </div>
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-primary btn-lg">Continue to payment</button>
@@ -888,6 +905,12 @@
     ["date_from", "date_to", "adults", "children", "studio"].forEach(function (n) {
         form[n].addEventListener("change", update);
     });
+    // Browser validation bubbles follow the browser language: use ours.
+    [[form.terms, "terms"], [form.date_from, "dates"], [form.date_to, "dates"]].forEach(function (pair) {
+        pair[0].addEventListener("invalid", function () { pair[0].setCustomValidity(message(pair[1])); });
+        pair[0].addEventListener("input", function () { pair[0].setCustomValidity(""); });
+        pair[0].addEventListener("change", function () { pair[0].setCustomValidity(""); });
+    });
 })();
                             </script>
                         </t>
@@ -908,21 +931,6 @@
                                 <a class="btn btn-primary" href="/contactus">Contact us</a>
                             </p>
                         </t>
-                    </div>
-                </section>
-                <section t-if="booking_open or request.env.user._is_internal()" id="pn_calendar" class="pt32 pb48 o_cc o_cc2">
-                    <div class="container">
-                        <h2 class="pn-section-title">Availability</h2>
-                        <p>The calendar is indicative and updated regularly. Contact us to confirm your dates.</p>
-                        <div class="pn-cal-nav">
-                            <button type="button" id="pn_cal_prev" class="btn btn-outline-primary btn-sm" title="Previous months">‹</button>
-                            <button type="button" id="pn_cal_next" class="btn btn-outline-primary btn-sm" title="Next months">›</button>
-                        </div>
-                        <div id="pn_calendar_grid" class="pn-cal-months" />
-                        <ul class="list-inline small pt16">
-                            <li class="list-inline-item pn-key-free">Available</li>
-                            <li class="list-inline-item pn-key-busy">Not available</li>
-                        </ul>
                     </div>
                 </section>
             </div>

@@ -1,4 +1,4 @@
-/* Availability calendar of the booking page: dates only, nothing else. */
+/* Availability calendar of the booking page, also used to pick the stay dates. */
 (function () {
     "use strict";
     var box = document.getElementById("pn_calendar_grid");
@@ -12,6 +12,9 @@
     var start = 0;
     var lang = document.documentElement.lang || "fr-FR";
     var busy = {};
+    var inputFrom = document.getElementById("pn_date_from");
+    var inputTo = document.getElementById("pn_date_to");
+    var picked = {from: "", to: ""};
 
     function pad(n) {
         return String(n).padStart(2, "0");
@@ -42,6 +45,41 @@
             node.textContent = text;
         }
         return node;
+    }
+    function crosses(from, to) {
+        // True when a booked night lies between arrival and departure.
+        var day = parse(from);
+        while (key(day) !== to) {
+            if (busy[key(day)]) {
+                return true;
+            }
+            day.setDate(day.getDate() + 1);
+        }
+        return false;
+    }
+    function pick(id) {
+        if (!inputFrom || !inputTo) {
+            return;
+        }
+        if (!picked.from || picked.to || id <= picked.from) {
+            if (busy[id]) {
+                return;
+            }
+            picked = {from: id, to: ""};
+        } else if (crosses(picked.from, id)) {
+            picked = busy[id] ? {from: "", to: ""} : {from: id, to: ""};
+        } else {
+            picked.to = id;
+        }
+        inputFrom.value = picked.from;
+        inputTo.value = picked.to;
+        inputFrom.dispatchEvent(new Event("change", {bubbles: true}));
+        inputTo.dispatchEvent(new Event("change", {bubbles: true}));
+        render();
+    }
+    function sync() {
+        picked = {from: inputFrom.value, to: inputTo.value};
+        render();
     }
     function render() {
         var now = new Date();
@@ -75,7 +113,20 @@
                 } else if (busy[id]) {
                     classes += " pn-cal-busy";
                 }
+                if (picked.from && id === picked.from) {
+                    classes += " pn-cal-chosen pn-cal-start";
+                } else if (picked.to && id === picked.to) {
+                    classes += " pn-cal-chosen pn-cal-end";
+                } else if (picked.to && id > picked.from && id < picked.to) {
+                    classes += " pn-cal-chosen";
+                }
                 var cell = element("span", classes, String(n));
+                if (id >= today && inputFrom && (!busy[id] || id === picked.from || (picked.from && !picked.to && id > picked.from && !crosses(picked.from, id)))) {
+                    cell.classList.add("pn-cal-pick");
+                    cell.setAttribute("role", "button");
+                    cell.setAttribute("tabindex", "0");
+                    cell.dataset.day = id;
+                }
                 if (busy[id] && id >= today) {
                     cell.setAttribute("aria-label", n + ": " + busyLabel);
                 }
@@ -90,6 +141,23 @@
     function move(step) {
         start = Math.max(0, Math.min(AHEAD - SHOWN, start + step));
         render();
+    }
+    box.addEventListener("click", function (event) {
+        var day = event.target.dataset && event.target.dataset.day;
+        if (day) {
+            pick(day);
+        }
+    });
+    box.addEventListener("keydown", function (event) {
+        var day = event.target.dataset && event.target.dataset.day;
+        if (day && (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            pick(day);
+        }
+    });
+    if (inputFrom && inputTo) {
+        inputFrom.addEventListener("change", sync);
+        inputTo.addEventListener("change", sync);
     }
     prev.addEventListener("click", function () {
         move(-SHOWN);
