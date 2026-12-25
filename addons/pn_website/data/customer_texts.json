@@ -91,6 +91,17 @@
     "zh_CN": "房屋加录音棚套餐附加费。"
    }
   },
+  "website.contactus_thanks": {
+   "website_meta_title": {
+    "en_US": "Message sent | Pause Normande",
+    "fr_FR": "Message envoyé | Pause Normande",
+    "de_DE": "Nachricht gesendet | Pause Normande",
+    "nl_NL": "Bericht verzonden | Pause Normande",
+    "it_IT": "Messaggio inviato | Pause Normande",
+    "es_ES": "Mensaje enviado | Pause Normande",
+    "zh_CN": "留言已发送 | Pause Normande"
+   }
+  },
   "sale.email_template_edi_sale": {
    "subject": {
     "en_US": "Your quote {{ object.name or 'n/a' }} - Pause Normande",

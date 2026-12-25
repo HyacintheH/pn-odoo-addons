@@ -1006,16 +1006,23 @@
             </div>
         </xpath>
     </template>
-    <!-- Contact: access and holiday vouchers added to the standard page -->
     <!-- Odoo shows a sample company with a fake address on this page -->
-    <template
-        id="contactus_thanks_pn"
-        inherit_id="website.contactus_thanks"
-        name="No sample company"
-    >
-        <xpath expr="//div[hasclass('col-lg-4')]" position="replace" />
-    </template>
+    <record id="contactus_thanks_pn" model="ir.ui.view">
+        <field name="name">No sample company</field>
+        <field name="type">qweb</field>
+        <field name="key">pn_website.contactus_thanks_pn</field>
+        <field name="mode">extension</field>
+        <field
+            name="inherit_id"
+            model="ir.ui.view"
+            eval="obj().env.ref('website.contactus_thanks').view_id.id"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('col-lg-4')]" position="replace" />
+        </field>
+    </record>
 
+    <!-- Contact: access and holiday vouchers added to the standard page -->
     <template id="contactus_extra" inherit_id="website.contactus" name="Contact details">
         <!-- Remove the placeholder company block (fake address, phone and e-mail) -->
         <xpath expr="//div[hasclass('offset-lg-1')]" position="replace" />
