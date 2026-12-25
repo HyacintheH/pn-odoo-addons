@@ -431,11 +431,6 @@ msgid "Choose your dates to see the price."
 msgstr "Choisissez vos dates pour voir le prix."
 
 #. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.booking
-msgid "I accept the <a href=\"/conditions-de-location\" target=\"_blank\">rental terms</a>."
-msgstr "J'accepte les <a href=\"/conditions-de-location\" target=\"_blank\">conditions de location</a>."
-
-#. module: pn_website
 #: model:ir.model.fields,field_description:pn_website.field_pn_booking__hold_until
 msgid "Hold Until"
 msgstr "Dates gardées jusqu'à"
@@ -1239,16 +1234,6 @@ msgstr "D'autres idées : un week-end en Normandie"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
-msgid "Availability"
-msgstr "Disponibilités"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.booking
-msgid "The calendar is indicative and updated regularly. Contact us to confirm your dates."
-msgstr "Le calendrier est indicatif et mis à jour régulièrement. Contactez-nous pour confirmer vos dates."
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.booking
 msgid "Available"
 msgstr "Disponible"
 
@@ -1507,11 +1492,6 @@ msgstr "Réserver avec le studio"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
-msgid "Add the recording studio (house and studio package, <a href=\"/studio-enregistrement-musique-normandie\" target=\"_blank\">see the studio</a>)."
-msgstr "Ajouter le studio d'enregistrement (forfait maison et studio, <a href=\"/studio-enregistrement-musique-normandie\" target=\"_blank\">voir le studio</a>)."
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.booking
 msgid "{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
 msgstr "{nights} nuits avec le studio d'enregistrement : {lodging} € + {tourist_tax} € de taxe de séjour = {total} €. Ménage, draps et serviettes compris. Acompte à régler aujourd'hui : {deposit} €."
 
@@ -1534,3 +1514,43 @@ msgstr "Une chambre avec deux lits simples"
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 msgid "A baby cot on request"
 msgstr "Un lit bébé sur demande"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "I accept the rental terms."
+msgstr "J'accepte les conditions de location."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Read the rental terms"
+msgstr "Lire les conditions de location"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Add the recording studio (house and studio package)."
+msgstr "Ajouter le studio d'enregistrement (forfait maison et studio)."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "See the studio"
+msgstr "Voir le studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please accept the rental terms to continue."
+msgstr "Veuillez accepter les conditions de location pour continuer."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates"
+msgstr "Choisissez vos dates"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Click your arrival day, then your departure day. Crossed-out days are not available."
+msgstr "Cliquez sur votre jour d'arrivée, puis sur votre jour de départ. Les jours barrés ne sont pas disponibles."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your stay"
+msgstr "Votre séjour"
