@@ -1,7 +1,9 @@
 from datetime import timedelta
 
+from markupsafe import escape
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import format_amount
 
 CLEANING_RATE_PARAM = "pn_booking.cleaning_hourly_rate"
 DEFAULT_CLEANING_RATE = 15.0
@@ -385,6 +387,57 @@ class PnBooking(models.Model):
         return True
 
     # E-mails
+
+    def _notification_texts(self, kind):
+        """Subject and lines of the internal e-mail about a website booking."""
+        self.ensure_one()
+        if kind == "confirmed":
+            subject = self.env._("Booking confirmed: %s", self.name)
+        else:
+            subject = self.env._("New booking request: %s", self.name)
+        lines = [
+            self.env._("Guest: %s", self.partner_id.name),
+            self.env._(
+                "Stay: %(start)s to %(end)s (%(nights)s nights)",
+                start=self.date_from,
+                end=self.date_to,
+                nights=self.nights,
+            ),
+            self.env._(
+                "Guests: %(adults)s adults, %(children)s children",
+                adults=self.adults,
+                children=self.children,
+            ),
+        ]
+        if self.studio:
+            lines.append(self.env._("With the recording studio"))
+        order = self.sale_order_id
+        if order:
+            total = format_amount(self.env, order.amount_total, order.currency_id)
+            lines.append(self.env._("Total: %s", total))
+        return subject, lines
+
+    def _notify_staff(self, kind):
+        """E-mail the notification group about a website booking."""
+        self.ensure_one()
+        url = f"{self.get_base_url()}/odoo/pn.booking/{self.id}"
+        link = f'<p><a href="{url}">{escape(self.name)}</a></p>'
+        for user in self.env["pn.channel.event"]._notified_users():
+            if not user.email:
+                continue
+            booking = self.with_context(lang=user.lang)
+            subject, lines = booking._notification_texts(kind)
+            body = "".join(f"<p>{escape(line)}</p>" for line in lines)
+            self.env["mail.mail"].sudo().create(
+                {
+                    "subject": subject,
+                    "body_html": body + link,
+                    "email_from": self.env.company.email_formatted
+                    or user.email_formatted,
+                    "email_to": user.email,
+                    "auto_delete": True,
+                }
+            )
 
     def _send_template(self, xmlid):
         self.ensure_one()

@@ -273,3 +273,8 @@ msgstr "%s nuit"
 #: code:addons/pn_channel_ical/models/pn_channel_event.py:0
 msgid "%s nights"
 msgstr "%s nuits"
+
+#. module: pn_channel_ical
+#: model:res.groups,name:pn_channel_ical.group_notified
+msgid "Booking notifications"
+msgstr "Notifications de réservation"

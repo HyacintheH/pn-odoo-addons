@@ -1,7 +1,7 @@
 {
     "name": "Pause Normande - iCal channels",
     "summary": "Synchronise Airbnb, Booking and Abritel calendars through iCal",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Sales",
     "website": "https://github.com/HyacintheH/pn-odoo-addons",
     "author": "Pause Normande",
@@ -9,6 +9,7 @@
     "depends": ["mail"],
     "external_dependencies": {"python": ["icalendar", "requests"]},
     "data": [
+        "security/pn_security.xml",
         "security/ir.model.access.csv",
         "data/pn_channel_data.xml",
         "data/ir_cron.xml",

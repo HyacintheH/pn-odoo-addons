@@ -110,7 +110,12 @@ class PnChannelEvent(models.Model):
     # Overlap detection
 
     @api.model
-    def _notified_user(self):
+    def _notified_users(self):
+        """Members of the notification group, the administrator when it is empty."""
+        group = self.env.ref("pn_channel_ical.group_notified")
+        users = group.sudo().user_ids.filtered("active")
+        if users:
+            return users
         return (
             self.env.ref("base.user_admin", raise_if_not_found=False) or self.env.user
         )
@@ -140,7 +145,6 @@ class PnChannelEvent(models.Model):
 
     def _notify_overlap(self, other):
         self.ensure_one()
-        user = self._notified_user()
         subject = self.env._("Double booking detected")
         text = self.env._(
             "%(first)s (%(first_from)s to %(first_to)s) overlaps %(second)s "
@@ -152,20 +156,21 @@ class PnChannelEvent(models.Model):
             second_from=other.date_from,
             second_to=other.date_to,
         )
-        self.channel_id.activity_schedule(
-            "mail.mail_activity_data_todo",
-            summary=subject,
-            note=text,
-            user_id=user.id,
-        )
-        if user.email:
-            self.env["mail.mail"].sudo().create(
-                {
-                    "subject": subject,
-                    "body_html": f"<p>{escape(text)}</p>",
-                    "email_from": self.env.company.email_formatted
-                    or user.email_formatted,
-                    "email_to": user.email,
-                    "auto_delete": True,
-                }
+        for user in self._notified_users():
+            self.channel_id.activity_schedule(
+                "mail.mail_activity_data_todo",
+                summary=subject,
+                note=text,
+                user_id=user.id,
             )
+            if user.email:
+                self.env["mail.mail"].sudo().create(
+                    {
+                        "subject": subject,
+                        "body_html": f"<p>{escape(text)}</p>",
+                        "email_from": self.env.company.email_formatted
+                        or user.email_formatted,
+                        "email_to": user.email,
+                        "auto_delete": True,
+                    }
+                )

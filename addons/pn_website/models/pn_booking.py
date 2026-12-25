@@ -43,6 +43,16 @@ class PnBooking(models.Model):
     def _hold(self):
         until = fields.Datetime.now() + timedelta(hours=HOLD_HOURS)
         self.write({"hold_until": until})
+        for booking in self:
+            booking._notify_staff("request")
+
+    def action_confirm(self):
+        """Tell the notification group when a website booking is paid."""
+        website = self.filtered(lambda b: b.hold_until and b.state != "confirmed")
+        result = super().action_confirm()
+        for booking in website:
+            booking._notify_staff("confirmed")
+        return result
 
     @api.model
     def _cron_release_holds(self):

@@ -11,3 +11,9 @@ Les adresses des flux sont des secrets : elles se saisissent dans l'interface
    « Régénérer l'adresse d'export » invalide l'ancienne adresse.
 
 Les adresses d'export utilisent le paramètre système `web.base.url`.
+
+**Qui reçoit les alertes** : les membres du groupe « Notifications de réservation »
+(Paramètres > Utilisateurs, onglet des droits de l'utilisateur) reçoivent les
+alertes de double réservation, d'échec de synchronisation et, avec `pn_booking`
+et `pn_website`, les e-mails sur les réservations du site. Tant que le groupe est
+vide, c'est l'administrateur qui les reçoit.
