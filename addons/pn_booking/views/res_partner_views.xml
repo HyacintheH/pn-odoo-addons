@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_partner_form_pn_booking" model="ir.ui.view">
+        <field name="name">res.partner.form.pn.booking</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <field name="phone" position="before">
+                <field name="pn_first_name" invisible="is_company" />
+            </field>
+        </field>
+    </record>
+</odoo>

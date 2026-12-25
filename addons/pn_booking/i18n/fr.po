@@ -549,3 +549,36 @@ msgstr ""
 #: code:addons/pn_booking/models/res_company.py:0
 msgid "The key box code must have exactly four digits."
 msgstr "Le code de la boîte à clés doit comporter exactement quatre chiffres."
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_res_partner__pn_first_name
+msgid "First name"
+msgstr "Prénom"
+
+#. module: pn_booking
+#: model:ir.model.fields,help:pn_booking.field_res_partner__pn_first_name
+msgid ""
+"Used to greet the guest in the e-mails. The full name is used when it is "
+"empty."
+msgstr ""
+"Sert à saluer le voyageur dans les e-mails. Le nom complet est utilisé s'il "
+"est vide."
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_res_company__pn_review_url
+msgid "Review page"
+msgstr "Page d'avis"
+
+#. module: pn_booking
+#: model:ir.model.fields,help:pn_booking.field_res_company__pn_review_url
+msgid ""
+"Address of the page where the guests are asked for a review, given in the "
+"e-mail sent after the stay (for example a Google Maps page)."
+msgstr ""
+"Adresse de la page où les voyageurs sont invités à laisser un avis, donnée "
+"dans l'e-mail envoyé après le séjour (par exemple une page Google Maps)."
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/res_company.py:0
+msgid "The review page must be an https address."
+msgstr "La page d'avis doit être une adresse en https."

@@ -180,26 +180,11 @@
                 sommes sensibles à votre satisfaction alors votre retour est
                 très important pour nous ⭐
             </p>
-            <p>
-                Pour anticiper votre appréciation sur le déroulement de votre
-                séjour, petit rappel sur le système (pas toujours juste 😉) de
-                notation Airbnb. C'est un système à deux niveaux :
+            <p t-if="v['review_url']">
+                Si vous avez un petit moment, vous pouvez partager votre
+                expérience sur Google : <a t-att-href="v['review_url']">laisser un avis</a>.
+                Un grand merci d'avance 🙏
             </p>
-            <ul>
-                <li>le premier niveau, j'ai aimé mon séjour : 5*</li>
-                <li>
-                    le second niveau, je n'ai pas aimé mon séjour, gradué de 1 à
-                    4*, ces notes entraînent des sanctions…
-                </li>
-            </ul>
-            <p>Voici une traduction faite maison 😇</p>
-            <ul>
-                <li>5* - J'ai aimé mon séjour</li>
-                <li>4* - Je n'ai pas aimé mon séjour</li>
-                <li>3* - Mon séjour a été atroce</li>
-                <li>2* - J'ai envie de te mettre sur la paille</li>
-                <li>1* - J'aurais préféré dormir sous un pont</li>
-            </ul>
             <p>
                 Nous restons à votre entière disposition pour échanger et
                 sommes preneurs de toute suggestion pour améliorer votre

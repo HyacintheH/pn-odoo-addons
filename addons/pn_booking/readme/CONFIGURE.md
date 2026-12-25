@@ -26,3 +26,7 @@
    cela n'est dans le dépôt. Les cinq modèles « Booking: … » se retouchent dans
    Paramètres > Technique > Modèles d'e-mail. L'envoi se fait par une tâche
    planifiée quotidienne, vers 17 h.
+   Pour l'e-mail d'après séjour, saisir aussi la « Page d'avis » (adresse https,
+   par exemple la page Google Maps de la maison). Le prénom du voyageur
+   (« Prénom » sur sa fiche contact) sert à la formule d'appel ; le formulaire du
+   site le demande, et à défaut c'est le nom complet qui est utilisé.

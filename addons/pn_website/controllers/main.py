@@ -48,6 +48,13 @@ class PnWebsiteBooking(http.Controller):
         return None
 
     @staticmethod
+    def _guest_names(post):
+        """First name and full name typed on the booking form."""
+        first = (post.get("first_name") or "").strip()
+        last = (post.get("last_name") or "").strip()
+        return first, f"{first} {last}".strip()
+
+    @staticmethod
     def _int(value, default=0):
         try:
             return int(value)
@@ -126,9 +133,9 @@ class PnWebsiteBooking(http.Controller):
             self._int(post.get("adults")),
             self._int(post.get("children")),
         )
-        name = (post.get("name") or "").strip()
+        first, name = self._guest_names(post)
         email = (post.get("email") or "").strip().lower()
-        if not name or not EMAIL_RE.match(email):
+        if not first or name == first or not EMAIL_RE.match(email):
             return request.redirect("/reserver?error=invalid")
         if not post.get("terms"):
             return request.redirect("/reserver?error=terms")
@@ -153,12 +160,15 @@ class PnWebsiteBooking(http.Controller):
                 .create(
                     {
                         "name": name,
+                        "pn_first_name": first,
                         "email": email,
                         "phone": (post.get("phone") or "").strip()[:40],
                         "lang": request.lang.code,
                     }
                 )
             )
+        if not partner.pn_first_name:
+            partner.pn_first_name = first
         try:
             with request.env.cr.savepoint():
                 booking = Booking.create(

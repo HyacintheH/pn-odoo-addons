@@ -6,5 +6,6 @@ from . import (
     pn_channel,
     pn_channel_event,
     res_company,
+    res_partner,
     sale_order,
 )

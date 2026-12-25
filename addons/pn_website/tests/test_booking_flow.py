@@ -36,7 +36,8 @@ class TestBookingFlow(HttpCase):
             "date_to": str(self._day(63)),
             "adults": "2",
             "children": "1",
-            "name": "Test Guest",
+            "first_name": "Test",
+            "last_name": "Guest",
             "email": "guest@example.test",
             "terms": "1",
         }

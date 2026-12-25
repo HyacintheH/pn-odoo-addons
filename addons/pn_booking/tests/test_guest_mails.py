@@ -53,11 +53,18 @@ class TestGuestMails(TransactionCase):
         mails = self._mails(booking.name)
         self.assertEqual(len(mails), 1)
         body = mails.body_html
-        self.assertIn("Bonjour Camille,", body)
+        # Without a first name the full name is used: nothing is guessed.
+        self.assertIn("Bonjour Camille Testeur,", body)
         self.assertIn("a bien été prise en compte", body)
         self.assertIn("Signataire", body)
         self.assertNotIn("Testville", body)
         self.assertFalse(booking.arrival_mail_sent)
+
+    def test_first_name_greets_the_guest(self):
+        self.guest.pn_first_name = "Camille"
+        booking = self._booking(40)
+        booking.action_confirm()
+        self.assertIn("Bonjour Camille,", self._mails(booking.name).body_html)
 
     def test_late_booking_gets_one_single_mail(self):
         booking = self._booking(3, adults=5)
@@ -117,8 +124,21 @@ class TestGuestMails(TransactionCase):
         mails = self._mails("Votre séjour à Sées")
         self.assertEqual(len(mails), 1)
         self.assertIn("agréable séjour", mails.body_html)
+        self.assertNotIn("laisser un avis", mails.body_html)
         self._send_cron()
         self.assertEqual(len(self._mails("Votre séjour à Sées")), 1)
+
+    def test_thanks_mail_gives_the_review_page(self):
+        self.env.company.pn_review_url = "https://example.test/avis"
+        booking = self._booking(-2, nights=2)
+        booking.action_confirm()
+        self._send_cron()
+        mails = self._mails("Votre séjour à Sées")
+        self.assertIn("https://example.test/avis", mails.body_html)
+
+    def test_review_page_must_be_https(self):
+        with self.assertRaises(ValidationError):
+            self.env.company.pn_review_url = "http://example.test/avis"
 
     def test_no_mail_for_a_past_booking_entered_afterwards(self):
         booking = self._booking(-20)
