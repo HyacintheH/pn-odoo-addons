@@ -32,6 +32,17 @@ class Website(models.Model):
             "whatsapp": f"https://wa.me/{international}",
         }
 
+    def pn_studio_offer(self):
+        """Prices of the house and studio package, for the studio page."""
+        self.ensure_one()
+        booking = self.env["pn.booking"].sudo()
+        return {
+            "two": booking._studio_price(2),
+            "three": booking._studio_price(3),
+            "seven": booking._studio_price(7),
+            "extra": booking._studio_param("night_price"),
+        }
+
     def pn_json_ld(self):
         """Structured data of the house for the search engines, from the company."""
         self.ensure_one()

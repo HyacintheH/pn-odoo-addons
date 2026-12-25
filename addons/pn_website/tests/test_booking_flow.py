@@ -211,3 +211,35 @@ class TestBookingFlow(HttpCase):
         self.authenticate("admin", "admin")
         self.assertEqual(self.url_open("/pn/calendar").status_code, 200)
         self.assertIn("pn_calendar_grid", self.url_open("/reserver").text)
+
+    def test_studio_quote(self):
+        params = f"date_from={self._day(60)}&date_to={self._day(63)}&adults=2"
+        quote = self.url_open(f"/pn/quote?{params}&studio=1").json()
+        # The package costs 500 for 3 nights, the tourist tax is added.
+        self.assertTrue(quote["studio"])
+        self.assertEqual(quote["studio_supplement"], 200)
+        self.assertEqual(quote["lodging"], 500)
+        self.assertEqual(quote["total"], 509)
+        self.assertEqual(quote["deposit"], 152.7)
+        plain = self.url_open(f"/pn/quote?{params}").json()
+        self.assertFalse(plain["studio"])
+        self.assertEqual(plain["total"], 309)
+
+    def test_submit_with_the_studio(self):
+        response = self._post(studio="1")
+        self.assertEqual(response.status_code, 303)
+        booking = self.env["pn.booking"].search(
+            [("partner_id.email", "=", "guest@example.test")]
+        )
+        self.assertTrue(booking.studio)
+        self.assertEqual(booking.sale_order_id.amount_total, 500 + 2 * 3 * 1.5)
+
+    def test_booking_form_offers_the_studio(self):
+        page = self.url_open("/reserver").text
+        self.assertIn("pn_studio", page)
+
+    def test_studio_page_shows_the_package(self):
+        page = self.url_open("/studio-enregistrement-musique-normandie").text
+        self.assertIn("House and studio package", page)
+        self.assertIn("500", page)
+        self.assertIn("1,000", page)

@@ -459,3 +459,17 @@ msgstr "Référence du virement"
 #: model_terms:ir.ui.view,arch_db:pn_booking.report_saleorder_document
 msgid "Deposit to pay:"
 msgstr "Acompte à régler :"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__studio
+msgid "Recording studio"
+msgstr "Studio d'enregistrement"
+
+#. module: pn_booking
+#: model:ir.model.fields,help:pn_booking.field_pn_booking__studio
+msgid ""
+"House and recording studio package: the studio supplement is added to the "
+"nights, and the cleaning takes longer."
+msgstr ""
+"Forfait maison et studio d'enregistrement : le supplément du studio s'ajoute "
+"aux nuits, et le ménage est plus long."

@@ -10,3 +10,12 @@
 4. **Paiement par carte** : installer `payment_stripe`, puis saisir les clés
    Stripe dans Facturation > Configuration > Fournisseurs de paiement (mode
    test d'abord). Les clés ne se saisissent que dans l'interface.
+5. **Forfait maison et studio d'enregistrement** : la case « Studio
+   d'enregistrement » d'une réservation directe ajoute au devis une ligne
+   « Studio d'enregistrement » qui complète les nuitées pour atteindre le prix
+   du forfait : 500 € pour 3 nuits, puis 125 € par nuit supplémentaire (donc
+   375 € pour 2 nuits et 1 000 € pour 7 nuits). Les paramètres système
+   `pn_booking.studio_base_price` (500), `pn_booking.studio_base_nights` (3)
+   et `pn_booking.studio_night_price` (125) les modifient. Le ménage du studio
+   ajoute `pn_booking.studio_cleaning_hours` (2 h par défaut) aux heures de
+   ménage de la réservation.

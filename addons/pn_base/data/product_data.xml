@@ -51,6 +51,19 @@
         <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
         <field name="description_sale">Par personne.</field>
     </record>
+    <record id="product_studio" model="product.template">
+        <field name="name">Studio d'enregistrement</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="product_category_rental" />
+        <field name="list_price">0</field>
+        <field name="sale_ok" eval="True" />
+        <field name="purchase_ok" eval="False" />
+        <field name="taxes_id" eval="[(5, 0, 0)]" />
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]" />
+        <field
+            name="description_sale"
+        >Supplément du forfait maison et studio d'enregistrement.</field>
+    </record>
     <!-- Purchases -->
     <record id="product_cleaning_service" model="product.template">
         <field name="name">Prestation de ménage</field>

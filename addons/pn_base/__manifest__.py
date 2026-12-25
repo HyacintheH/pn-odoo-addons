@@ -1,7 +1,7 @@
 {
     "name": "Pause Normande - Base",
     "summary": "Standard sales, purchase and HR setup for a short-term rental",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Sales",
     "website": "https://github.com/HyacintheH/pn-odoo-addons",
     "author": "Pause Normande",

@@ -5,6 +5,15 @@ from odoo.exceptions import UserError
 
 CLEANING_RATE_PARAM = "pn_booking.cleaning_hourly_rate"
 DEFAULT_CLEANING_RATE = 15.0
+# House + recording studio package: a price for the base number of nights, then a
+# price per extra night (fewer nights lose that price per night). Cleaning of the
+# studio adds hours for the housekeeper.
+STUDIO_PARAMS = {
+    "base_price": ("pn_booking.studio_base_price", 500.0),
+    "base_nights": ("pn_booking.studio_base_nights", 3.0),
+    "night_price": ("pn_booking.studio_night_price", 125.0),
+    "cleaning_hours": ("pn_booking.studio_cleaning_hours", 2.0),
+}
 BALANCE_REMINDER_DAYS = 30
 ARRIVAL_MAIL_DAYS = 2
 
@@ -65,6 +74,11 @@ class PnBooking(models.Model):
     transaction_fee = fields.Monetary()
     tourist_tax = fields.Monetary()
     payment_date = fields.Date()
+    studio = fields.Boolean(
+        string="Recording studio",
+        help="House and recording studio package: the studio supplement is added "
+        "to the nights, and the cleaning takes longer.",
+    )
     cleaning_hours = fields.Float(default=6.0)
     cleaning_cost = fields.Monetary(compute="_compute_cleaning_cost", store=True)
     profit = fields.Monetary(compute="_compute_profit", store=True)
@@ -85,6 +99,48 @@ class PnBooking(models.Model):
     def _default_price_night(self):
         product = self.env.ref("pn_base.product_night", raise_if_not_found=False)
         return product.list_price if product else 0.0
+
+    @api.model
+    def _studio_param(self, key):
+        name, default = STUDIO_PARAMS[key]
+        value = self.env["ir.config_parameter"].sudo().get_param(name)
+        try:
+            return float(value) if value else default
+        except ValueError:
+            return default
+
+    @api.model
+    def _studio_price(self, nights):
+        """Price of a stay of this many nights with the studio, nights included."""
+        base_price = self._studio_param("base_price")
+        base_nights = self._studio_param("base_nights")
+        night_price = self._studio_param("night_price")
+        price = base_price + (nights - base_nights) * night_price
+        return max(round(price, 2), 0.0)
+
+    def _studio_supplement(self):
+        """What the studio adds to the nights of this booking."""
+        self.ensure_one()
+        if not self.studio:
+            return 0.0
+        price = self._studio_price(self.nights)
+        return max(price - self.nights * self.price_night, 0.0)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        hours = self._studio_param("cleaning_hours")
+        usual = self.default_get(["cleaning_hours"])["cleaning_hours"]
+        for vals in vals_list:
+            if vals.get("studio") and "cleaning_hours" not in vals:
+                vals["cleaning_hours"] = usual + hours
+        return super().create(vals_list)
+
+    @api.onchange("studio")
+    def _onchange_studio(self):
+        hours = self._studio_param("cleaning_hours")
+        for booking in self:
+            booking.cleaning_hours += hours if booking.studio else -hours
+            booking.cleaning_hours = max(booking.cleaning_hours, 0.0)
 
     @api.model
     def _cleaning_rate(self):
@@ -245,6 +301,18 @@ class PnBooking(models.Model):
                 }
             ),
         ]
+        supplement = self._studio_supplement()
+        if supplement:
+            studio = self.env.ref("pn_base.product_studio").product_variant_id
+            lines.append(
+                Command.create(
+                    {
+                        "product_id": studio.id,
+                        "product_uom_qty": 1,
+                        "price_unit": supplement,
+                    }
+                )
+            )
         taxed_persons = self.adults * self.nights
         if taxed_persons:
             lines.append(
@@ -266,7 +334,7 @@ class PnBooking(models.Model):
         self.write(
             {
                 "sale_order_id": order.id,
-                "amount_gross": self.nights * self.price_night,
+                "amount_gross": self.nights * self.price_night + supplement,
                 "tourist_tax": taxed_persons * tax.lst_price,
             }
         )
