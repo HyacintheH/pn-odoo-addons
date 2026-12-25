@@ -19,3 +19,10 @@
    et `pn_booking.studio_night_price` (125) les modifient. Le ménage du studio
    ajoute `pn_booking.studio_cleaning_hours` (2 h par défaut) aux heures de
    ménage de la réservation.
+6. **E-mails aux voyageurs (réservations directes)** : renseigner la société
+   (Paramètres > Sociétés) : adresse, « Code de la boîte à clés » (4 chiffres,
+   envoyé la veille de l'arrivée), « Co-hôte » (contact dont le nom et le
+   téléphone figurent dans l'e-mail) et « Signature des e-mails ». Rien de
+   cela n'est dans le dépôt. Les cinq modèles « Booking: … » se retouchent dans
+   Paramètres > Technique > Modèles d'e-mail. L'envoi se fait par une tâche
+   planifiée quotidienne, vers 17 h.
