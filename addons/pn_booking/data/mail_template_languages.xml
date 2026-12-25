@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    English, German and Dutch versions of the guest e-mails. The French ones are
+    in mail_template_data.xml; the booking picks one from the guest language.
+-->
+<odoo noupdate="1">
+    <record id="mail_template_booked_en" model="mail.template">
+        <field name="name">Booking: booked (English)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Your booking {{ object.name }}</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hello <t t-out="v['first_name']" />,</p>
+            <p>Your booking is confirmed in our records. We will contact you one week before your stay to organise your arrival.</p>
+            <p>Kind regards<br />
+                <t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_booked_late_en" model="mail.template">
+        <field name="name">Booking: booked shortly before the arrival (English)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Your booking {{ object.name }} and your arrival</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hello <t t-out="v['first_name']" />,</p>
+            <p>Your booking is recorded, and as your stay in Sées is already close, here is what you need to prepare your visit.</p>
+            <p t-if="v['address']">The house is located at <t t-out="v['address']" />.</p>
+            <p>The house can be ready from 5 pm. Around what time would you like to arrive? 🕰️</p>
+            <p>The house has three bedrooms. How many bedrooms and made-up beds would you like for
+                <t t-if="object.adults &gt; 1">the <t t-out="object.adults" /> adults</t>
+                <t t-elif="object.adults == 1">the adult</t>
+                <t t-else="">your group</t>?</p>
+            <p t-if="v['cohost_name']"><t t-out="v['cohost_name']" />, our co-host, will welcome you.
+                <t t-if="v['cohost_phone']">You can text <t t-out="v['cohost_name']" /> on <t t-out="v['cohost_phone']" /> on the day to confirm your arrival time.</t></p>
+            <p>In the house you will find a welcome booklet with a few practical instructions and rules, as well as our favourite places in Sées. 💚</p>
+            <p>Do not hesitate to ask if you have any questions.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_prepare_en" model="mail.template">
+        <field name="name">Booking: a week before the arrival (English)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Your stay in Sées is coming up</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hello <t t-out="v['first_name']" />,</p>
+            <p>Your stay in Sées is coming up!</p>
+            <p t-if="v['address']">The house is located at <t t-out="v['address']" />.</p>
+            <p>The house can be ready from 5 pm. Around what time would you like to arrive? 🕰️</p>
+            <p>The house has three bedrooms. How many bedrooms and made-up beds would you like for
+                <t t-if="object.adults &gt; 1">the <t t-out="object.adults" /> adults</t>
+                <t t-elif="object.adults == 1">the adult</t>
+                <t t-else="">your group</t>?</p>
+            <p t-if="v['cohost_name']"><t t-out="v['cohost_name']" />, our co-host, will welcome you.
+                <t t-if="v['cohost_phone']">You can text <t t-out="v['cohost_name']" /> on <t t-out="v['cohost_phone']" /> on the day to confirm your arrival time.</t></p>
+            <p>In the house you will find a welcome booklet with a few practical instructions and rules, as well as our favourite places in Sées. 💚</p>
+            <p>Do not hesitate to ask if you have any questions.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_keys_en" model="mail.template">
+        <field name="name">Booking: keys (English)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Your arrival in Sées</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Good evening <t t-out="v['first_name']" />,</p>
+            <p>When you arrive, you will find the keys in the key box. Its code is <t t-out="v['key_code']" />.</p>
+            <p>I wish you a safe journey
+                <t t-if="v['arrives_tomorrow']">tomorrow</t>
+                and a pleasant stay in our home.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_thanks_en" model="mail.template">
+        <field name="name">Booking: after the stay (English)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Your stay in Sées</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hello <t t-out="v['first_name']" />,</p>
+            <p>We hope you enjoyed your stay. Your satisfaction matters to us, so your feedback is very important ⭐</p>
+            <p t-if="v['review_url']">If you have a moment, you can share your experience on Google: <a t-att-href="v['review_url']">leave a review</a>. Thank you very much in advance 🙏</p>
+            <p>We remain at your disposal and welcome any suggestion to improve your experience 😊</p>
+            <p>We hope to see you again soon.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_booked_de" model="mail.template">
+        <field name="name">Booking: booked (Deutsch)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Ihre Buchung {{ object.name }}</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hallo <t t-out="v['first_name']" />,</p>
+            <p>Ihre Buchung ist bei uns eingegangen. Eine Woche vor Ihrem Aufenthalt melden wir uns bei Ihnen, um Ihre Anreise zu organisieren.</p>
+            <p>Mit freundlichen Grüßen<br />
+                <t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_booked_late_de" model="mail.template">
+        <field name="name">Booking: booked shortly before the arrival (Deutsch)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Ihre Buchung {{ object.name }} und Ihre Anreise</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hallo <t t-out="v['first_name']" />,</p>
+            <p>Ihre Buchung ist bei uns eingegangen, und da Ihr Aufenthalt in Sées schon bald beginnt, finden Sie hier alles zur Vorbereitung.</p>
+            <p t-if="v['address']">Das Haus befindet sich hier: <t t-out="v['address']" />.</p>
+            <p>Die Unterkunft kann ab 17 Uhr bereit sein. Gegen wie viel Uhr möchten Sie ankommen? 🕰️</p>
+            <p>Das Haus hat drei Schlafzimmer. Wie viele Schlafzimmer und bezogene Betten wünschen Sie für
+                <t t-if="object.adults &gt; 1">die <t t-out="object.adults" /> Erwachsenen</t>
+                <t t-elif="object.adults == 1">eine erwachsene Person</t>
+                <t t-else="">Ihre Gruppe</t>?</p>
+            <p t-if="v['cohost_name']"><t t-out="v['cohost_name']" />, unser Co-Gastgeber, wird Sie empfangen.
+                <t t-if="v['cohost_phone']">Sie können <t t-out="v['cohost_name']" /> am Anreisetag per SMS unter <t t-out="v['cohost_phone']" /> Ihre Ankunftszeit mitteilen.</t></p>
+            <p>Im Haus finden Sie eine Willkommensmappe mit einigen Hinweisen und Regeln sowie unseren Lieblingsadressen in Sées. 💚</p>
+            <p>Bei Fragen melden Sie sich gern.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_prepare_de" model="mail.template">
+        <field name="name">Booking: a week before the arrival (Deutsch)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Ihr Aufenthalt in Sées rückt näher</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hallo <t t-out="v['first_name']" />,</p>
+            <p>Ihr Aufenthalt in Sées rückt näher!</p>
+            <p t-if="v['address']">Das Haus befindet sich hier: <t t-out="v['address']" />.</p>
+            <p>Die Unterkunft kann ab 17 Uhr bereit sein. Gegen wie viel Uhr möchten Sie ankommen? 🕰️</p>
+            <p>Das Haus hat drei Schlafzimmer. Wie viele Schlafzimmer und bezogene Betten wünschen Sie für
+                <t t-if="object.adults &gt; 1">die <t t-out="object.adults" /> Erwachsenen</t>
+                <t t-elif="object.adults == 1">eine erwachsene Person</t>
+                <t t-else="">Ihre Gruppe</t>?</p>
+            <p t-if="v['cohost_name']"><t t-out="v['cohost_name']" />, unser Co-Gastgeber, wird Sie empfangen.
+                <t t-if="v['cohost_phone']">Sie können <t t-out="v['cohost_name']" /> am Anreisetag per SMS unter <t t-out="v['cohost_phone']" /> Ihre Ankunftszeit mitteilen.</t></p>
+            <p>Im Haus finden Sie eine Willkommensmappe mit einigen Hinweisen und Regeln sowie unseren Lieblingsadressen in Sées. 💚</p>
+            <p>Bei Fragen melden Sie sich gern.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_keys_de" model="mail.template">
+        <field name="name">Booking: keys (Deutsch)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Ihre Anreise nach Sées</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Guten Abend <t t-out="v['first_name']" />,</p>
+            <p>Bei Ihrer Ankunft finden Sie die Schlüssel im Schlüsselkasten. Der Code lautet <t t-out="v['key_code']" />.</p>
+            <p>Ich wünsche Ihnen eine gute Fahrt
+                <t t-if="v['arrives_tomorrow']">morgen</t>
+                und einen schönen Aufenthalt in unserem Haus.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_thanks_de" model="mail.template">
+        <field name="name">Booking: after the stay (Deutsch)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Ihr Aufenthalt in Sées</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hallo <t t-out="v['first_name']" />,</p>
+            <p>Wir hoffen, Sie hatten einen angenehmen Aufenthalt. Ihre Zufriedenheit liegt uns am Herzen, daher ist uns Ihre Rückmeldung sehr wichtig ⭐</p>
+            <p t-if="v['review_url']">Wenn Sie einen Moment Zeit haben, können Sie Ihre Erfahrung auf Google teilen: <a t-att-href="v['review_url']">Bewertung schreiben</a>. Vielen Dank im Voraus 🙏</p>
+            <p>Wir stehen Ihnen gern zur Verfügung und freuen uns über jeden Vorschlag, wie wir Ihren Aufenthalt verbessern können 😊</p>
+            <p>Wir hoffen, Sie bald wiederzusehen.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_booked_nl" model="mail.template">
+        <field name="name">Booking: booked (Nederlands)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Uw boeking {{ object.name }}</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hallo <t t-out="v['first_name']" />,</p>
+            <p>Uw boeking is goed ontvangen. Een week voor uw verblijf nemen we contact met u op om uw komst te regelen.</p>
+            <p>Met vriendelijke groet<br />
+                <t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_booked_late_nl" model="mail.template">
+        <field name="name">Booking: booked shortly before the arrival (Nederlands)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Uw boeking {{ object.name }} en uw aankomst</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hallo <t t-out="v['first_name']" />,</p>
+            <p>Uw boeking is goed ontvangen, en omdat uw verblijf in Sées al snel begint, vindt u hier alles om uw komst voor te bereiden.</p>
+            <p t-if="v['address']">Het huis staat op dit adres: <t t-out="v['address']" />.</p>
+            <p>De woning kan vanaf 17.00 uur klaar zijn. Hoe laat wilt u ongeveer aankomen? 🕰️</p>
+            <p>Het huis heeft drie slaapkamers. Hoeveel slaapkamers en opgemaakte bedden wenst u voor
+                <t t-if="object.adults &gt; 1">de <t t-out="object.adults" /> volwassenen</t>
+                <t t-elif="object.adults == 1">de volwassene</t>
+                <t t-else="">uw gezelschap</t>?</p>
+            <p t-if="v['cohost_name']"><t t-out="v['cohost_name']" />, onze co-host, zal u verwelkomen.
+                <t t-if="v['cohost_phone']">U kunt <t t-out="v['cohost_name']" /> op de dag zelf per sms uw aankomsttijd doorgeven op <t t-out="v['cohost_phone']" />.</t></p>
+            <p>In het huis vindt u een welkomstboekje met enkele praktische aanwijzingen en regels, en onze favoriete adressen in Sées. 💚</p>
+            <p>Heeft u vragen, aarzel dan niet.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_prepare_nl" model="mail.template">
+        <field name="name">Booking: a week before the arrival (Nederlands)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Uw verblijf in Sées komt eraan</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hallo <t t-out="v['first_name']" />,</p>
+            <p>Uw verblijf in Sées komt eraan!</p>
+            <p t-if="v['address']">Het huis staat op dit adres: <t t-out="v['address']" />.</p>
+            <p>De woning kan vanaf 17.00 uur klaar zijn. Hoe laat wilt u ongeveer aankomen? 🕰️</p>
+            <p>Het huis heeft drie slaapkamers. Hoeveel slaapkamers en opgemaakte bedden wenst u voor
+                <t t-if="object.adults &gt; 1">de <t t-out="object.adults" /> volwassenen</t>
+                <t t-elif="object.adults == 1">de volwassene</t>
+                <t t-else="">uw gezelschap</t>?</p>
+            <p t-if="v['cohost_name']"><t t-out="v['cohost_name']" />, onze co-host, zal u verwelkomen.
+                <t t-if="v['cohost_phone']">U kunt <t t-out="v['cohost_name']" /> op de dag zelf per sms uw aankomsttijd doorgeven op <t t-out="v['cohost_phone']" />.</t></p>
+            <p>In het huis vindt u een welkomstboekje met enkele praktische aanwijzingen en regels, en onze favoriete adressen in Sées. 💚</p>
+            <p>Heeft u vragen, aarzel dan niet.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_keys_nl" model="mail.template">
+        <field name="name">Booking: keys (Nederlands)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Uw aankomst in Sées</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Goedenavond <t t-out="v['first_name']" />,</p>
+            <p>Bij aankomst vindt u de sleutels in het sleutelkastje. De code is <t t-out="v['key_code']" />.</p>
+            <p>Ik wens u
+                <t t-if="v['arrives_tomorrow']">morgen</t>
+                een goede reis en een prettig verblijf in ons huis.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+    <record id="mail_template_thanks_nl" model="mail.template">
+        <field name="name">Booking: after the stay (Nederlands)</field>
+        <field name="model_id" ref="model_pn_booking" />
+        <field name="subject">Uw verblijf in Sées</field>
+        <field
+            name="email_from"
+        >{{ user.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+            <t t-set="v" t-value="object.pn_mail_values()" />
+            <p>Hallo <t t-out="v['first_name']" />,</p>
+            <p>We hopen dat u een prettig verblijf heeft gehad. Uw tevredenheid is belangrijk voor ons, dus we horen graag uw mening ⭐</p>
+            <p t-if="v['review_url']">Heeft u even tijd, dan kunt u uw ervaring delen op Google: <a t-att-href="v['review_url']">schrijf een beoordeling</a>. Alvast hartelijk dank 🙏</p>
+            <p>We staan graag voor u klaar en horen graag elk idee om uw verblijf te verbeteren 😊</p>
+            <p>We hopen u snel weer te zien.</p>
+            <p><t t-out="v['signature']" /></p>
+        </field>
+    </record>
+</odoo>
