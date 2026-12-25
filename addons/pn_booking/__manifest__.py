@@ -1,7 +1,7 @@
 {
     "name": "Pause Normande - Bookings",
     "summary": "Bookings of all sources, quotes, deposit and revenue tracking",
-    "version": "19.0.1.8.0",
+    "version": "19.0.1.9.0",
     "category": "Sales",
     "website": "https://github.com/HyacintheH/pn-odoo-addons",
     "author": "Pause Normande",

@@ -483,7 +483,7 @@ class PnBooking(models.Model):
         # The French template has no suffix; other foreigners read English.
         lang = (self.partner_id.lang or "fr")[:2]
         if lang != "fr":
-            xmlid += f"_{lang if lang in ('de', 'nl') else 'en'}"
+            xmlid += f"_{lang if lang in ('de', 'nl', 'it', 'es', 'zh') else 'en'}"
         self.env.ref(xmlid).send_mail(self.id)
         return True
 

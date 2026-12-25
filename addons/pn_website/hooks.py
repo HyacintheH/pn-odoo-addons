@@ -2,7 +2,7 @@ import base64
 
 from odoo.tools import file_open
 
-from . import seo_de_nl
+from . import seo_translations
 
 # Pages of the website module (or created by the website itself): a data file of
 # this module cannot update them, so their SEO texts are written by code.
@@ -254,9 +254,15 @@ PAGE_META = {
         },
     },
 }
-seo_de_nl.add_to(PAGE_META)
+seo_translations.add_to(PAGE_META)
 SOCIAL_IMAGE = "pn_website/static/src/img/hero-garden.jpg"
-EXTRA_LANGUAGES = {"de_DE": "Deutsch", "nl_NL": "Nederlands"}
+EXTRA_LANGUAGES = {
+    "de_DE": "Deutsch",
+    "nl_NL": "Nederlands",
+    "it_IT": "Italiano",
+    "es_ES": "Español",
+    "zh_CN": "中文",
+}
 
 
 def set_pages_meta(env):
@@ -291,8 +297,8 @@ def enable_english(env):
         website.language_ids |= english
 
 
-def enable_german_dutch(env):
-    """Offer the site in German and Dutch, with the texts of every module."""
+def enable_extra_languages(env):
+    """Offer the site in more languages, with the texts of every module."""
     for code, name in EXTRA_LANGUAGES.items():
         language = env["res.lang"]._activate_lang(code)
         language.name = name
@@ -312,7 +318,7 @@ def set_seo(env):
 
 
 def post_init_hook(env):
-    """French by default, three other languages, cookie notice on."""
+    """French by default, six other languages, cookie notice on."""
     website = env.ref("website.default_website")
     langs = env["res.lang"].search([("code", "in", ["fr_FR", "en_US"])])
     website.language_ids = [(6, 0, langs.ids)]
@@ -320,5 +326,5 @@ def post_init_hook(env):
     if french:
         website.default_lang_id = french
     website.cookies_bar = True
-    enable_german_dutch(env)
+    enable_extra_languages(env)
     set_seo(env)

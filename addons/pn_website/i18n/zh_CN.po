@@ -1,0 +1,1551 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* pn_website
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_res_company__pn_registration_number
+msgid "Tourist accommodation registration number"
+msgstr "旅游住宿登记号"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_res_company__pn_registration_number
+msgid ""
+"Number given by the town hall for a furnished tourist accommodation. It is "
+"shown in the legal notice."
+msgstr "市政厅为带家具旅游住宿分配的编号，显示在法律声明中。"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_about
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "About"
+msgstr "房屋"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_activities
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Activities"
+msgstr "活动"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_studio
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Artist residency"
+msgstr "艺术家驻留"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_booking
+msgid "Book"
+msgstr "预订"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Book your stay"
+msgstr "预订您的住宿"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A bright house a stone's throw from the cathedral of Sées, for a few days in the heart of Normandy."
+msgstr "一栋明亮的房屋，距塞镇（Sées）大教堂仅几步之遥，让您在诺曼底腹地度过几天美好时光。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The house"
+msgstr "房屋"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Pause Normande welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot on request."
+msgstr "Pause Normande 设有三间卧室，可接待最多六位客人和一名婴儿。配有整体厨房、花园、光纤网络、桌面游戏，并可按需提供婴儿床。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées."
+msgstr "这是一处三星级带家具旅游住宿，距塞镇大教堂和商店仅几步路。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Around Sées"
+msgstr "塞镇周边"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Between the Parc naturel régional Normandie-Maine, the Haras national du Pin and the Suisse Normande, there is plenty to see within an hour of the house."
+msgstr "诺曼底-缅因地区自然公园、潘国家种马场和诺曼底瑞士之间，距房屋一小时车程内有许多可看之处。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Discover the activities"
+msgstr "探索活动"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Book directly"
+msgstr "直接预订"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Choose your dates, see the price and pay a 30% deposit by card. The balance is paid before your arrival. Holiday vouchers (chèques-vacances ANCV) are accepted: contact us."
+msgstr "选择日期，查看价格，并用银行卡支付 30% 定金。余款在抵达前支付。接受法国度假支票（chèques-vacances ANCV）：请联系我们。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "See availability"
+msgstr "查看空房情况"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Sées is a small cathedral city in the Orne, on the edge of the Parc naturel régional Normandie-Maine. It is reached in a few minutes from the A28 and the A88."
+msgstr "塞镇是奥恩省的一座小型主教座堂城市，位于诺曼底-缅因地区自然公园边缘。从 A28 和 A88 高速公路几分钟即可到达。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot on request. Bed linen and towels are included."
+msgstr "房屋设有三间卧室、整体厨房、花园、光纤网络、桌面游戏，并可按需提供婴儿床。含床单和毛巾。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "We are happy to help you plan your stay: ask us for our favourite places."
+msgstr "我们很乐意帮您规划行程：欢迎向我们询问我们最喜欢的地方。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "In Sées, start with the Gothic cathedral and the basilica, then walk to the abbey church and the town parks."
+msgstr "在塞镇，可从哥特式大教堂和圣殿开始，然后步行前往修道院教堂和城市公园。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away."
+msgstr "稍远处，诺曼底-缅因地区自然公园提供步行和骑行路线。家庭游客喜欢 RustiK 公园，爱马人士喜欢潘国家种马场。诺曼底瑞士约一小时车程。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project."
+msgstr "本房屋也接待音乐人：现场配有即插即用的录音棚及设备，让您的住宿专注于您的创作项目。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Contact us to prepare your residency"
+msgstr "联系我们筹备您的驻留"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Frequently asked questions"
+msgstr "常见问题"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How many people can the house sleep?"
+msgstr "房屋可住几人？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Six guests and a baby, in three bedrooms: two with a queen-size double bed and one with two single beds. A baby cot is available on request."
+msgstr "三间卧室可住六位客人和一名婴儿：两间各配一张大号双人床（Queen），一间配两张单人床。可按需提供婴儿床。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How do I book and pay?"
+msgstr "如何预订和付款？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Choose your dates on the booking page and pay a 30% deposit by card. The balance is due before your arrival."
+msgstr "在预订页面选择日期，用银行卡支付 30% 定金。余款须在抵达前支付。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Do you accept holiday vouchers?"
+msgstr "接受度假支票吗？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Yes, chèques-vacances ANCV are accepted. Contact us to arrange the payment."
+msgstr "是的，接受 chèques-vacances ANCV。请联系我们安排付款。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Is the tourist tax included?"
+msgstr "价格含旅游税吗？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "It is added to the price per adult and per night, and paid to the municipality. Minors are exempt."
+msgstr "旅游税按每位成人每晚另行加收，并上缴市政府。未成年人免征。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How do I reach the house?"
+msgstr "如何到达房屋？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Sées is a few minutes from the A28 and the A88. The access details are sent to you before your arrival."
+msgstr "塞镇距 A28 和 A88 高速公路仅几分钟车程。抵达前我们会向您发送进入房屋的说明。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Legal notice"
+msgstr "法律声明"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Hosting: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, +49 9831 505-0."
+msgstr "网站托管：Hetzner Online GmbH，Industriestr. 25, 91710 Gunzenhausen，德国，+49 9831 505-0。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Rental terms"
+msgstr "租赁条款"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Booking and payment"
+msgstr "预订与付款"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "A booking is confirmed when the 30% deposit is paid. The balance is paid before arrival. Prices are in euros; the tourist tax is added per adult and per night."
+msgstr "支付 30% 定金后预订即确认。余款在抵达前支付。价格以欧元计；旅游税按每位成人每晚另行加收。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Cancellation"
+msgstr "取消"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "The cancellation conditions are those displayed at the time of booking and in the confirmation e-mail."
+msgstr "取消条件以预订时及确认邮件中显示的内容为准。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Stay"
+msgstr "住宿"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "The house is rented for up to six guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance."
+msgstr "房屋最多接待六位客人和一名婴儿。抵达和离开时间在抵达通知邮件中告知。除非事先约定，不允许携带宠物、举办聚会或在室内吸烟。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Disputes"
+msgstr "争议"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "These terms are governed by French law. In case of dispute, you can contact a consumer mediator before going to court."
+msgstr "本条款适用法国法律。如发生争议，您可在诉诸法院之前联系消费者调解员。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Privacy and cookies"
+msgstr "隐私与 Cookie"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Data we collect"
+msgstr "我们收集的数据"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "To handle your booking we keep your name, e-mail address, phone number and the details of your stay. Payments are processed by Stripe: we never see your card number."
+msgstr "为处理您的预订，我们会保存您的姓名、电子邮箱、电话号码和住宿详情。付款由 Stripe 处理：我们从不接触您的银行卡号。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Use and retention"
+msgstr "使用与保存"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Your data is used only to manage your stay, to meet our accounting obligations and to contact you about your booking. It is kept for the legal retention periods and never sold."
+msgstr "您的数据仅用于管理您的住宿、履行我们的会计义务以及就预订事宜与您联系。数据按法定期限保存，绝不出售。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Your rights"
+msgstr "您的权利"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "You can ask to access, correct or delete your data by writing to us through the contact page."
+msgstr "您可通过联系页面来信，要求查阅、更正或删除您的数据。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Cookies"
+msgstr "Cookie"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "This site only uses technical cookies needed for its operation. It has no advertising or audience tracking."
+msgstr "本网站仅使用运行所需的技术性 Cookie，没有广告或访问跟踪。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Online booking opens soon. Meanwhile you can book through one of our partner platforms, or contact us for a direct booking."
+msgstr "在线预订即将开放。在此期间，您可通过我们的合作平台预订，或联系我们直接预订。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Contact: <a href=\"/contactus\">contact form</a>."
+msgstr "联系方式：<a href=\"/contactus\">联系表单</a>。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Contact us"
+msgstr "联系我们"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Furnished tourist accommodation a stone's throw from the cathedral of Sées."
+msgstr "距塞镇大教堂仅几步之遥的带家具旅游住宿。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "FAQ"
+msgstr "常见问题"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "These dates are no longer available. Please choose other dates."
+msgstr "这些日期已无法预订，请选择其他日期。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please check your dates."
+msgstr "请检查您的日期。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "The minimum stay is two nights."
+msgstr "最短住宿时间为两晚。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "The house sleeps six guests at most, with at least one adult."
+msgstr "房屋最多可住六人，其中至少一名成人。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please enter your name and a valid e-mail address."
+msgstr "请输入您的姓名和有效的电子邮箱。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please accept the rental terms."
+msgstr "请接受租赁条款。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "A booking is already waiting for its payment with this e-mail address. Please finish it or try again in an hour."
+msgstr "该电子邮箱已有一个等待付款的预订。请完成该预订，或一小时后再试。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your request could not be processed. Please try again or contact us."
+msgstr "无法处理您的请求。请重试或联系我们。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates and pay a 30% deposit by card to confirm your stay. Your dates are kept for one hour while you pay."
+msgstr "选择日期并用银行卡支付 30% 定金即可确认住宿。付款期间日期为您保留一小时。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Arrival"
+msgstr "抵达"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Departure"
+msgstr "离开"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Adults"
+msgstr "成人"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Children"
+msgstr "儿童"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your first name"
+msgstr "您的名字"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your last name"
+msgstr "您的姓氏"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your e-mail"
+msgstr "您的电子邮箱"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your phone (optional)"
+msgstr "您的电话（选填）"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Continue to payment"
+msgstr "继续付款"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "These dates are not available."
+msgstr "这些日期不可预订。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "{nights} nights at {night_price} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
+msgstr "{nights} 晚，每晚 {night_price} € + 旅游税 {tourist_tax} € = {total} €。含清洁费、床单和毛巾。今日应付定金：{deposit} €。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates to see the price."
+msgstr "选择日期即可查看价格。"
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_pn_booking__hold_until
+msgid "Hold Until"
+msgstr "保留至"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_pn_booking__hold_until
+msgid "A booking made on the website keeps its dates until then; if the deposit is not paid by then the dates are released."
+msgstr "网站上的预订会将日期保留至该时间；届时如未支付定金，日期将被释放。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Three bedrooms"
+msgstr "三间卧室"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Fitted kitchen"
+msgstr "整体厨房"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Garden"
+msgstr "花园"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Fibre internet"
+msgstr "光纤网络"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The fitted kitchen"
+msgstr "整体厨房"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "A bedroom"
+msgstr "一间卧室"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Another bedroom"
+msgstr "另一间卧室"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The cathedral of Sées seen from the park"
+msgstr "从公园眺望塞镇大教堂"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "An old street of Sées"
+msgstr "塞镇的一条老街"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The forest"
+msgstr "森林"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The Haras national du Pin"
+msgstr "潘国家种马场"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Horse lovers should not miss the Haras national du Pin, the 'Versailles of the horse'."
+msgstr "爱马人士不可错过潘国家种马场，即“马的凡尔赛宫”。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio desk"
+msgstr "录音棚工作台"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Guitar and armchair"
+msgstr "吉他与扶手椅"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio lounge corner"
+msgstr "录音棚休息区"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Our services"
+msgstr "我们的服务"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "High-speed fibre Wi-Fi to stay connected."
+msgstr "高速光纤 Wi-Fi，让您随时在线。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Quality comfort"
+msgstr "品质舒适"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Enjoy a peaceful night in comfortable, fully furnished bedrooms."
+msgstr "在舒适、家具齐全的卧室里享受安宁的夜晚。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The kitchen is fully equipped: hob, fan oven, dishwasher..."
+msgstr "厨房设备齐全：灶台、热风烤箱、洗碗机……"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Garage and garden"
+msgstr "车库与花园"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The garden is a haven of peace in the town centre. The garage stores bikes and motorbikes."
+msgstr "花园是市中心的一片宁静绿洲。车库可停放自行车和摩托车。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Our bedrooms"
+msgstr "我们的卧室"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Each bedroom has wardrobes, cupboards and bedside tables, and its own touches: bookshelves, board games..."
+msgstr "每间卧室都配有衣橱、储物柜和床头柜，并各具特色：书架、桌面游戏……"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A warm welcome"
+msgstr "热情接待"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Enjoy a friendly atmosphere and personal service."
+msgstr "享受友好的氛围和贴心的服务。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Ideal location"
+msgstr "理想位置"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Close to the main sights and everyday shops of the town centre."
+msgstr "靠近市中心的主要景点和日常商店。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Or book through your favourite platform:"
+msgstr "或通过您喜欢的平台预订："
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Personal advice"
+msgstr "个性化建议"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "We are happy to recommend the best places to visit, restaurants to try and activities not to miss during your stay."
+msgstr "我们很乐意向您推荐住宿期间值得游览的地方、值得品尝的餐厅和不可错过的活动。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "House equipment"
+msgstr "房屋设施"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Cleaning, bed linen and towels are included."
+msgstr "含清洁费、床单和毛巾。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Fibre internet access"
+msgstr "光纤宽带"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Television"
+msgstr "电视"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Games console"
+msgstr "游戏机"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "DVD / Blu-ray player"
+msgstr "DVD / 蓝光播放机"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Board games"
+msgstr "桌面游戏"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Bluetooth speaker"
+msgstr "蓝牙音箱"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Coffee maker"
+msgstr "咖啡机"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Dishwasher"
+msgstr "洗碗机"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Washing machine"
+msgstr "洗衣机"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Garage for motorbikes and bikes"
+msgstr "摩托车和自行车车库"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Garden table and chairs"
+msgstr "花园桌椅"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Garden loungers"
+msgstr "花园躺椅"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Baby cot on request"
+msgstr "可按需提供婴儿床"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Desks"
+msgstr "书桌"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Bed linen"
+msgstr "床上用品"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Towels"
+msgstr "毛巾"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Soap"
+msgstr "香皂"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Vacuum cleaner"
+msgstr "吸尘器"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Customer reviews"
+msgstr "住客评价"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Extracts from reviews published on our listings. Choose your favourite platform and enjoy a stay in the Normandie-Maine natural park."
+msgstr "以下摘自我们房源上发布的评价。选择您喜欢的平台，在诺曼底-缅因自然公园享受住宿时光。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Airbnb, May 2025"
+msgstr "Airbnb，2025 年 5 月"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Airbnb, July 2025"
+msgstr "Airbnb，2025 年 7 月"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Booking.com, June 2026"
+msgstr "Booking.com，2026 年 6 月"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "To see in Sées"
+msgstr "塞镇看点"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Notre-Dame Cathedral"
+msgstr "圣母大教堂"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The majestic Gothic cathedral is the historic heart of the town. Built between the 12th and 13th centuries, it impresses with its height, its two slender spires and its stunning stained glass. Do not miss the monumental organ and the choir windows. A guided tour is often offered."
+msgstr "这座雄伟的哥特式大教堂是城市的历史中心。它建于 12 至 13 世纪之间，以高耸的穹顶、两座纤细的尖塔和精美的彩色玻璃令人赞叹。不要错过宏伟的管风琴和唱经楼的花窗。通常提供导览。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Basilica of the Immaculate Conception"
+msgstr "圣母无染原罪圣殿"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The neo-Gothic basilica, a few steps from the centre, is another religious jewel of Sées, known for its slender architecture and peaceful atmosphere."
+msgstr "距市中心几步之遥的新哥特式圣殿，是塞镇的另一颗宗教明珠，以纤秀的建筑和宁静的氛围著称。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Departmental museum of religious art"
+msgstr "省立宗教艺术博物馆"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "This small museum, in the former grand seminary, shows an exceptional collection of sacred art: reliquaries, old manuscripts, liturgical ornaments."
+msgstr "这座小型博物馆位于原大修院内，展出珍贵的宗教艺术藏品：圣物盒、古代手稿、礼仪饰品。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Saint-Martin Abbey Church"
+msgstr "圣马丁修道院教堂"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A former Benedictine monastery, now partly in ruins, bears witness to the religious importance of Sées in the Middle Ages. The place is full of serenity."
+msgstr "昔日的本笃会修道院如今部分已成废墟，见证了塞镇在中世纪的宗教地位。此地静谧安详。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Episcopal Palace"
+msgstr "主教宫"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Next to the cathedral, this majestic building once housed the bishops of Sées. It is now a diocesan centre and exhibition space, and its gardens can be visited."
+msgstr "这座紧邻大教堂的宏伟建筑曾是塞镇主教的居所。如今是教区中心和展览空间，花园可供参观。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Medieval streets"
+msgstr "中世纪街道"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Stroll along the cobbled lanes to admire the half-timbered houses and old façades. Do not miss the rue de la République and its shops, and the market square."
+msgstr "漫步石板小巷，欣赏半木结构房屋和古老的立面。不要错过共和国街（rue de la République）的商店和集市广场。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Parks and gardens"
+msgstr "公园与花园"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The Argentré park, the Pré Humide park, which shows the importance of wetlands and has play areas for children, and the arboretum are perfect for a walk or a break in the middle of the town."
+msgstr "阿让特雷公园、展示湿地重要性并设有儿童游乐区的湿草地公园以及树木园，都是市中心散步或小憩的好去处。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Further afield"
+msgstr "更远的地方"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Normandie-Maine Regional Natural Park"
+msgstr "诺曼底-缅因地区自然公园"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Sées lies at the gates of this preserved territory spread over four departments: dense forests such as the Écouves forest, hills and hedged farmland, rivers and ponds. Walks and cycling on marked trails, wildlife watching, picturesque villages and rural heritage."
+msgstr "塞镇位于这片横跨四个省的保护区门户：埃库沃森林等茂密林地、丘陵与树篱田园、河流与池塘。可沿标记路线步行和骑行、观察野生动物、游览风景如画的村庄和乡村遗产。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "RustiK Park"
+msgstr "RustiK 公园"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A medieval-fantasy immersion park at Chailloué, near Sées, opened in 2021 on nearly 40 hectares of forest. Visitors in costume take part in interactive quests suited to all ages."
+msgstr "位于塞镇附近沙尤埃（Chailloué）的中世纪奇幻沉浸式公园，2021 年开放，占地近 40 公顷森林。游客身着戏服参与适合各年龄段的互动任务。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Haras national du Pin"
+msgstr "潘国家种马场"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "About 30 km from Sées, founded in 1715 on the orders of Louis XIV, the oldest and most prestigious national stud of France is nicknamed the 'Versailles of the horse' for its classical architecture."
+msgstr "距塞镇约 30 公里，1715 年奉路易十四之命建立，是法国历史最悠久、最负盛名的国家种马场，因其古典建筑被誉为“马的凡尔赛宫”。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Suisse Normande"
+msgstr "诺曼底瑞士"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A picturesque region of hills, gorges and deep valleys around the Roche d'Oëtre, part of the regional park. Hiking, kayaking on the Rouvre, climbing, the Rouvre gorges and the village of Clécy."
+msgstr "以 Oëtre 巨岩为中心的丘陵、峡谷和深谷地区，风景如画，属于地区公园的一部分。可徒步、在鲁夫尔河划皮划艇、攀岩，游览鲁夫尔峡谷和克莱西村。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The Suisse Normande"
+msgstr "诺曼底瑞士"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Plug and play"
+msgstr "即插即用"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Concentrate on the music: the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session."
+msgstr "专注于音乐：声学处理已经完成。只需接上电脑，拿出麦克风和乐器，即可开始录音。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The workspace"
+msgstr "工作空间"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio has a control room and an isolated recording booth."
+msgstr "录音棚设有控制室和隔音录音间。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Equipment on site"
+msgstr "现场设备"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Yamaha HS7 monitoring speakers"
+msgstr "Yamaha HS7 监听音箱"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Recording booth"
+msgstr "录音间"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Large desk"
+msgstr "大型工作台"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Headphone amplifier"
+msgstr "耳机放大器"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "XLR cables"
+msgstr "XLR 线缆"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Computer screen"
+msgstr "电脑显示器"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Power strips and extension leads"
+msgstr "插线板和延长线"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Guitar stool"
+msgstr "吉他凳"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Chairs and armchairs"
+msgstr "椅子和扶手椅"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Music stand"
+msgstr "谱架"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "To slip into your suitcase"
+msgstr "请随身携带"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Your computer with your usual DAW"
+msgstr "装有您常用 DAW 的电脑"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Your sound card or audio interface"
+msgstr "您的声卡或音频接口"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Your microphones and headphones"
+msgstr "您的麦克风和耳机"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Your instruments (there is room for a drum kit)"
+msgstr "您的乐器（可容纳一套架子鼓）"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Inspiration needs rest"
+msgstr "灵感也需要休息"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Between two vocal takes or a long mixing session, enjoy the comfort of the whole house: a fully equipped kitchen, a lounge to debrief your demos, comfortable bedrooms and a large garden. It is the ideal place for a band, a producer and singer duo, or a solo creative retreat."
+msgstr "在两次人声录制或长时间混音之间，享受整栋房屋的舒适：设备齐全的厨房、可讨论小样的客厅、舒适的卧室和宽敞的花园。非常适合乐队、制作人与歌手组合，或独自进行创作闭关。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Ready to block your studio dates? Contact us to discuss your music project and plan your visit."
+msgstr "想锁定录音棚日期吗？联系我们讨论您的音乐项目并安排来访。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "What are your rates?"
+msgstr "价格是多少？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Our rates depend on the season and the length of your stay. The booking page shows the price of your dates. Cleaning, bed linen and towels are included."
+msgstr "价格取决于季节和住宿时长。预订页面会显示所选日期的价格。含清洁费、床单和毛巾。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "What equipment is in the bedrooms?"
+msgstr "卧室里有什么？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "All bedrooms have quality bedding, wardrobes, cupboards and bedside tables."
+msgstr "所有卧室都配有优质床品、衣橱、储物柜和床头柜。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Can we bring our pet?"
+msgstr "可以带宠物吗？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Unfortunately pets are not accepted."
+msgstr "很抱歉，不接待宠物。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "What is provided?"
+msgstr "提供哪些物品？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Bed linen, towels and soap are provided. See the full list on the About page."
+msgstr "提供床单、毛巾和香皂。完整清单见“房屋”页面。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Did you know?"
+msgstr "您知道吗？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "To make your getaways even smoother, Pause Normande accepts chèques-vacances (ANCV). We look forward to welcoming you!"
+msgstr "为了让您的出行更加轻松，Pause Normande 接受度假支票（ANCV）。期待您的光临！"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Where to find us"
+msgstr "我们的位置"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Sées sits at the crossroads of two major motorways: the A28 between Rouen and Le Mans, and the A88 from Falaise."
+msgstr "塞镇位于两条主要高速公路交汇处：连接鲁昂和勒芒的 A28，以及从法莱斯过来的 A88。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Rouen: 1 h 15"
+msgstr "鲁昂：1 小时 15 分"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Caen: 1 h"
+msgstr "卡昂：1 小时"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Le Mans: 45 min"
+msgstr "勒芒：45 分钟"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Paris: 2 h 15 (via the A28 and the A11)"
+msgstr "巴黎：2 小时 15 分（经 A28 和 A11）"
+
+#. module: pn_website
+#. odoo-python
+#: code:addons/pn_website/models/website.py:0
+msgid "Furnished tourist accommodation close to the cathedral of Sées, Normandy."
+msgstr "位于诺曼底塞镇大教堂附近的带家具旅游住宿。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Along the Orne and the Suisse Normande"
+msgstr "奥恩河沿岸与诺曼底瑞士"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Within about an hour of the house, the Orne keeps some of its most beautiful landscapes and villages."
+msgstr "距房屋约一小时车程内，奥恩省保留着一些最美的风景和村庄。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Photo credits"
+msgstr "图片来源"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Photographs from Wikimedia Commons, shared under the Creative Commons BY-SA licence:"
+msgstr "照片来自维基共享资源（Wikimedia Commons），以知识共享 BY-SA 许可协议发布："
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A rocky viewpoint above the Rouvre gorge, in the heart of the Suisse Normande. Marked trails lead to wide views over the wooded valley. Allow just over an hour from Sées."
+msgstr "鲁夫尔峡谷上方的岩石观景点，位于诺曼底瑞士中心。标记步道通向俯瞰林木山谷的开阔视野。距塞镇一小时出头。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "View of the wooded gorge from the Roche d'Oëtre"
+msgstr "从 Oëtre 巨岩眺望林木峡谷"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A moated château of brick and stone built between the 14th and 17th centuries, in the Normandie-Maine regional park. Visit the rooms and stroll in the gardens. Less than an hour from Sées."
+msgstr "一座砖石结构的护城河城堡，建于 14 至 17 世纪，位于诺曼底-缅因自然公园内。可参观厅室、漫步花园。距塞镇不到一小时。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The moat and brick towers of the Château de Carrouges"
+msgstr "卡鲁日城堡的护城河与砖塔"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A village of stone houses on the banks of the Sarthe, listed among the Plus Beaux Villages de France and long loved by painters. Visit the chapel and its medieval frescoes. Less than an hour from Sées."
+msgstr "萨尔特河畔的石屋村庄，入选“法国最美村庄”，长期深受画家喜爱。可参观小教堂及其中世纪壁画。距塞镇不到一小时。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The stone bridge over the Sarthe at Saint-Céneri-le-Gérei"
+msgstr "圣塞内里勒热雷（Saint-Céneri-le-Gérei）横跨萨尔特河的石桥"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A lake on the Orne, created by a dam in the 1960s and surrounded by woods. A swimming area and walking trails make it a pleasant break in summer. Allow just over an hour from Sées."
+msgstr "奥恩河上的湖泊，20 世纪 60 年代筑坝形成，林木环绕。游泳区和步道使其成为夏日休憩的好去处。距塞镇一小时出头。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The swimming area of the Rabodanges lake"
+msgstr "拉博当日湖游泳区"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Book direct: no platform fees."
+msgstr "直接预订：无平台费用。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Why book direct?"
+msgstr "为什么直接预订？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "No platform fees"
+msgstr "无平台费用"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "You book with us, with no service fees added by an intermediary."
+msgstr "直接向我们预订，没有中介加收的服务费。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Direct contact"
+msgstr "直接联系"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A question, a late arrival, some advice: we answer personally, within 24 hours."
+msgstr "有疑问、要晚到、想要建议：我们在 24 小时内亲自回复。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Holiday vouchers accepted"
+msgstr "接受度假支票"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Pay with chèques-vacances (ANCV): contact us to arrange it."
+msgstr "可用 chèques-vacances（ANCV）付款：请联系我们安排。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Questions? We reply within 24 hours."
+msgstr "有问题？我们 24 小时内回复。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Call us"
+msgstr "致电我们"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Quick contact"
+msgstr "快速联系"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Write to us on WhatsApp"
+msgstr "通过 WhatsApp 给我们留言"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "A weekend in Normandy"
+msgstr "诺曼底周末游"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Sées is a good base for a weekend: the town itself, then Alençon, the Perche and, for a long day out, the Mont-Saint-Michel."
+msgstr "塞镇是周末出游的理想据点：先游小城本身，再去阿朗松、佩尔什，若想长途一日游可去圣米歇尔山。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Sées, on foot"
+msgstr "步行游塞镇"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Start from the house: the Gothic cathedral, the old streets, the parks and the museum of religious art are all within walking distance."
+msgstr "从房屋出发：哥特式大教堂、老街、公园和宗教艺术博物馆均步行可达。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "See what to do in Sées"
+msgstr "查看塞镇游玩项目"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Alençon"
+msgstr "阿朗松"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "The prefecture of the Orne, about 25 minutes from Sées by car. It is known for its lace, a craft listed by UNESCO as intangible cultural heritage, and has a museum of fine arts and lace, a Gothic basilica and a pleasant old centre."
+msgstr "奥恩省首府，距塞镇约 25 分钟车程。以蕾丝闻名，该工艺被联合国教科文组织列为非物质文化遗产；城内还有美术与蕾丝博物馆、哥特式圣殿和宜人的老城。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "The Perche"
+msgstr "佩尔什"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "To the east, the Parc naturel régional du Perche: hedged farmland, manor houses and forests, with the small towns of Mortagne-au-Perche and Bellême. Allow about 45 minutes from Sées."
+msgstr "东面是佩尔什地区自然公园：树篱田园、庄园和森林，还有佩尔什地区莫尔塔涅和贝莱姆两座小城。距塞镇约 45 分钟。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Mont-Saint-Michel"
+msgstr "圣米歇尔山"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "A long day trip, roughly two hours by car each way. Leave early and plan time for the abbey and the bay."
+msgstr "较长的一日游，单程约两小时车程。请早出发，并为修道院和海湾留出时间。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "More ideas: a weekend in Normandy"
+msgstr "更多灵感：诺曼底周末游"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Available"
+msgstr "可预订"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Not available"
+msgstr "不可预订"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Alençon, lace and old streets"
+msgstr "阿朗松：蕾丝与老街"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Alençon is the prefecture of the Orne, about 25 minutes from Sées by car. It is an easy half-day or day trip."
+msgstr "阿朗松是奥恩省首府，距塞镇约 25 分钟车程，适合半日或一日游。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Lace"
+msgstr "蕾丝"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Alençon lace (point d'Alençon) is a needle-lace craft listed by UNESCO as intangible cultural heritage. The museum of fine arts and lace tells its history and shows beautiful pieces."
+msgstr "阿朗松针绣蕾丝（point d'Alençon）被联合国教科文组织列为非物质文化遗产。美术与蕾丝博物馆讲述其历史并展出精美作品。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "In the town"
+msgstr "城内"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Stroll through the old centre and visit the Gothic Notre-Dame basilica. Alençon is also the birthplace of Saint Thérèse of Lisieux, and her family home can be visited."
+msgstr "漫步老城，参观哥特式圣母圣殿。阿朗松也是利雪的圣女小德兰的出生地，其故居可供参观。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Good to know"
+msgstr "须知"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Opening days of museums and sites vary: check them before you go."
+msgstr "各博物馆和景点开放日期不同：出发前请先确认。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Check the availability"
+msgstr "查看空房"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Ask us about your stay"
+msgstr "向我们咨询住宿事宜"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Back to the weekend ideas"
+msgstr "返回周末游灵感"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "The Perche, manors and forests"
+msgstr "佩尔什：庄园与森林"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "East of Sées, the Perche is a countryside of hedged fields, forests and manor houses, protected as a regional nature park. Allow about 45 minutes by car."
+msgstr "塞镇以东的佩尔什是一片树篱田野、森林与庄园交织的乡村，作为地区自然公园受到保护。车程约 45 分钟。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Small towns"
+msgstr "小城"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Mortagne-au-Perche, the historic capital of the Perche, and Bellême, with its old streets and its forest, are pleasant places for a stroll and a lunch."
+msgstr "佩尔什历史首府莫尔塔涅，以及拥有老街和森林的贝莱姆，都是散步和享用午餐的好地方。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Outdoors"
+msgstr "户外"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Walking and cycling routes cross the park, and its manors and farms are a pleasure to discover by car."
+msgstr "步行和骑行路线贯穿公园，其庄园和农场也很适合驾车游览。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Plan a full day and book your lunch in advance in the high season."
+msgstr "请预留一整天，旺季请提前预订午餐。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "A day at the Mont-Saint-Michel"
+msgstr "圣米歇尔山一日游"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "The Mont-Saint-Michel is roughly two hours by car from Sées, each way. It is a long day, but one you will remember."
+msgstr "圣米歇尔山距塞镇单程约两小时车程。这是漫长但难忘的一天。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Before you go"
+msgstr "出发前"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Leave early to avoid the crowds, and check the tide times, the parking and the shuttle on the official website."
+msgstr "早些出发以避开人群，并在官方网站查看潮汐时间、停车和接驳车信息。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "On site"
+msgstr "现场"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Allow time for the abbey, the ramparts and a walk in the bay. Wear good shoes: the streets are steep."
+msgstr "请为修道院、城墙和海湾散步留出时间。穿一双好走的鞋：街道很陡。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "A shorter option"
+msgstr "较近的选择"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "If two hours on the road is too much, the Suisse Normande and the Orne valley are much closer."
+msgstr "如果两小时车程太远，诺曼底瑞士和奥恩河谷近得多。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "More about Alençon"
+msgstr "了解更多阿朗松"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "More about the Perche"
+msgstr "了解更多佩尔什"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "More about the Mont-Saint-Michel"
+msgstr "了解更多圣米歇尔山"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Previous months"
+msgstr "前几个月"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Next months"
+msgstr "后几个月"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Classified three-star furnished tourist accommodation"
+msgstr "三星级带家具旅游住宿"
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_res_company__pn_reviews_widget_id
+msgid "Reviews widget ID"
+msgstr "评价组件 ID"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_res_company__pn_reviews_widget_id
+msgid ""
+"Identifier of the Elfsight reviews widget (the part after 'elfsight-app-' in "
+"its embed code). When set, the widget replaces the review extracts of the "
+"website."
+msgstr "Elfsight 评价组件的标识符（嵌入代码中 'elfsight-app-' 之后的部分）。设置后，该组件将替换网站上的评价摘录。"
+
+#. module: pn_website
+#: code:addons/pn_website/models/res_company.py:0
+msgid "The reviews widget ID looks like 1a2b3c4d-1234-abcd-..."
+msgstr "评价组件 ID 形如 1a2b3c4d-1234-abcd-..."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "This site uses technical cookies needed for its operation. It has no advertising or audience tracking of its own."
+msgstr "本网站使用运行所需的技术性 Cookie，自身没有广告或访问跟踪。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "The About page shows customer reviews through a widget provided by Elfsight. When you open this page, your browser loads the widget from Elfsight servers, which receive your IP address and browser details and may set cookies. See the Elfsight privacy policy for details."
+msgstr "“房屋”页面通过 Elfsight 提供的组件展示住客评价。打开该页面时，您的浏览器会从 Elfsight 服务器加载组件，服务器会接收您的 IP 地址和浏览器信息，并可能设置 Cookie。详情请参阅 Elfsight 隐私政策。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Customer reviews widget: Elfsight, Inc."
+msgstr "住客评价组件：Elfsight, Inc."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Official logo of classified furnished tourist accommodation, three stars"
+msgstr "官方认定带家具旅游住宿三星标志"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Chèques-Vacances ANCV accepted"
+msgstr "接受 Chèques-Vacances ANCV"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "House and studio package"
+msgstr "房屋加录音棚套餐"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added."
+msgstr "整栋房屋连同录音棚一起预订。价格包含住宿、清洁、床单和毛巾；旅游税另计。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "2 nights"
+msgstr "2 晚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "3 nights"
+msgstr "3 晚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "7 nights"
+msgstr "7 晚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Each additional night"
+msgstr "每增加一晚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book with the studio"
+msgstr "含录音棚预订"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
+msgstr "含录音棚 {nights} 晚：{lodging} € + 旅游税 {tourist_tax} € = {total} €。含清洁费、床单和毛巾。今日应付定金：{deposit} €。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Three bedrooms for up to six guests:"
+msgstr "三间卧室，最多可住六位客人："
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Two bedrooms, each with a queen-size double bed"
+msgstr "两间卧室，各配一张大号双人床（Queen）"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "One bedroom with two single beds"
+msgstr "一间卧室配两张单人床"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A baby cot on request"
+msgstr "可按需提供婴儿床"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "I accept the rental terms."
+msgstr "我接受租赁条款。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Read the rental terms"
+msgstr "阅读租赁条款"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Add the recording studio (house and studio package)."
+msgstr "加订录音棚（房屋加录音棚套餐）。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "See the studio"
+msgstr "查看录音棚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please accept the rental terms to continue."
+msgstr "请接受租赁条款后继续。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates"
+msgstr "选择日期"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Click your arrival day, then your departure day. Crossed-out days are not available."
+msgstr "先点击抵达日，再点击离开日。划掉的日期不可预订。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your stay"
+msgstr "您的住宿"

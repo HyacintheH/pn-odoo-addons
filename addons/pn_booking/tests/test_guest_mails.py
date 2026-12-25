@@ -155,6 +155,9 @@ class TestGuestMails(TransactionCase):
             "de_DE": "Ihre Buchung ist bei uns eingegangen",
             "nl_NL": "Uw boeking is goed ontvangen",
             "en_US": "Your booking is confirmed",
+            "it_IT": "La tua prenotazione",
+            "es_ES": "Su reserva ha quedado registrada",
+            "zh_CN": "我们已收到您的预订",
         }
         for number, (code, text) in enumerate(cases.items()):
             with self.subTest(code=code):
@@ -167,7 +170,7 @@ class TestGuestMails(TransactionCase):
     def test_every_mail_renders_in_every_language(self):
         booking = self._booking(3)
         for name in ("booked", "booked_late", "prepare", "keys", "thanks"):
-            for code in ("en", "de", "nl"):
+            for code in ("en", "de", "nl", "it", "es", "zh"):
                 with self.subTest(name=name, code=code):
                     template = self.env.ref(f"pn_booking.mail_template_{name}_{code}")
                     mail_id = template.send_mail(booking.id)
