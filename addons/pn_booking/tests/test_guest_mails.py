@@ -20,7 +20,7 @@ class TestGuestMails(TransactionCase):
         )
         cls.env.company.write(
             {
-                "street": "1 rue de l'Exemple",
+                "street": "1 rue des Exemples",
                 "zip": "00000",
                 "city": "Testville",
                 "pn_key_box_code": "1234",
@@ -65,7 +65,7 @@ class TestGuestMails(TransactionCase):
         mails = self._mails(booking.name)
         self.assertEqual(len(mails), 1)
         body = mails.body_html
-        self.assertIn("1 rue de l'Exemple, 00000 Testville", body)
+        self.assertIn("1 rue des Exemples, 00000 Testville", body)
         self.assertIn("les 5 adultes", body)
         self.assertIn("Alex", body)
         self.assertIn("+33 1 99 00 00 00", body)
