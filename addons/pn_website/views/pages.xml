@@ -93,7 +93,7 @@
                         <div class="row align-items-center">
                             <div class="col-lg-6 pb16">
                                 <h2 class="pn-section-title">The house</h2>
-                                <p>Pause Normande welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot.</p>
+                                <p>Pause Normande welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot on request.</p>
                                 <p>It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées.</p>
                                 <div class="pn-labels">
                                     <img src="/pn_website/static/src/img/logo-meuble-tourisme-3-etoiles.png" alt="Official logo of classified furnished tourist accommodation, three stars" width="150" height="113" loading="lazy" />
@@ -119,7 +119,13 @@
                         <div class="row">
                             <div class="col-lg-6 pb16">
                                 <h2 class="pn-section-title">Our bedrooms</h2>
-                                <p>Three bedrooms, up to six guests and a baby cot. Each bedroom has wardrobes, cupboards and bedside tables, and its own touches: bookshelves, board games...</p>
+                                <p>Three bedrooms for up to six guests:</p>
+                                <ul>
+                                    <li>Two bedrooms, each with a queen-size double bed</li>
+                                    <li>One bedroom with two single beds</li>
+                                    <li>A baby cot on request</li>
+                                </ul>
+                                <p>Each bedroom has wardrobes, cupboards and bedside tables, and its own touches: bookshelves, board games...</p>
                             </div>
                             <div class="col-lg-6 pb16">
                                 <div class="pn-feature text-start">
@@ -193,7 +199,7 @@
                         <div class="row align-items-center">
                             <div class="col-lg-7 pb16">
                                 <p>Sées is a small cathedral city in the Orne, on the edge of the Parc naturel régional Normandie-Maine. It is reached in a few minutes from the A28 and the A88.</p>
-                                <p>The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Bed linen and towels are included.</p>
+                                <p>The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot on request. Bed linen and towels are included.</p>
                                 <p>We are happy to help you plan your stay: ask us for our favourite places.</p>
                             </div>
                             <div class="col-lg-5 pb16">
@@ -219,7 +225,7 @@
                             <li>Garage for motorbikes and bikes</li>
                             <li>Garden table and chairs</li>
                             <li>Garden loungers</li>
-                            <li>Baby cot</li>
+                            <li>Baby cot on request</li>
                             <li>Desks</li>
                             <li>Bed linen</li>
                             <li>Towels</li>
@@ -602,7 +608,7 @@
                     <div class="container">
                         <h1>Frequently asked questions</h1>
                         <h2 class="h4">How many people can the house sleep?</h2>
-                        <p>Six guests and a baby, in three bedrooms.</p>
+                        <p>Six guests and a baby, in three bedrooms: two with a queen-size double bed and one with two single beds. A baby cot is available on request.</p>
                         <h2 class="h4">What are your rates?</h2>
                         <p>Our rates depend on the season and the length of your stay. The booking page shows the price of your dates. Cleaning, bed linen and towels are included.</p>
                         <h2 class="h4">What equipment is in the bedrooms?</h2>

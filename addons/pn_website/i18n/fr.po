@@ -67,8 +67,8 @@ msgstr "La maison"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
-msgid "Pause Normande welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot."
-msgstr "La Pause Normande accueille jusqu'à six voyageurs et un bébé dans trois chambres. Elle dispose d'une cuisine équipée, d'un jardin, de la fibre, de jeux de société et d'un lit bébé."
+msgid "Pause Normande welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot on request."
+msgstr "La Pause Normande accueille jusqu'à six voyageurs et un bébé dans trois chambres. Elle dispose d'une cuisine équipée, d'un jardin, de la fibre, de jeux de société et d'un lit bébé sur demande."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
@@ -112,8 +112,8 @@ msgstr "Sées est une petite ville cathédrale de l'Orne, aux portes du Parc nat
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.about
-msgid "The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot. Bed linen and towels are included."
-msgstr "La maison compte trois chambres, une cuisine équipée, un jardin, la fibre, des jeux de société et un lit bébé. Le linge de lit et les serviettes sont inclus."
+msgid "The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot on request. Bed linen and towels are included."
+msgstr "La maison compte trois chambres, une cuisine équipée, un jardin, la fibre, des jeux de société et un lit bébé sur demande. Le linge de lit et les serviettes sont inclus."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.about
@@ -152,8 +152,8 @@ msgstr "Combien de personnes la maison peut-elle accueillir ?"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
-msgid "Six guests and a baby, in three bedrooms."
-msgstr "Six voyageurs et un bébé, dans trois chambres."
+msgid "Six guests and a baby, in three bedrooms: two with a queen-size double bed and one with two single beds. A baby cot is available on request."
+msgstr "Six voyageurs et un bébé, dans trois chambres : deux avec un lit double queen size et une avec deux lits simples. Un lit bébé est disponible sur demande."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
@@ -559,8 +559,8 @@ msgstr "Nos chambres"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
-msgid "Three bedrooms, up to six guests and a baby cot. Each bedroom has wardrobes, cupboards and bedside tables, and its own touches: bookshelves, board games..."
-msgstr "Trois chambres, jusqu'à six voyageurs et un lit bébé. Chaque chambre dispose de penderies, de placards et de tables de chevet, avec ses petits plus : bibliothèques, jeux de société..."
+msgid "Each bedroom has wardrobes, cupboards and bedside tables, and its own touches: bookshelves, board games..."
+msgstr "Chaque chambre dispose de penderies, de placards et de tables de chevet, avec ses petits plus : bibliothèques, jeux de société..."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
@@ -669,8 +669,8 @@ msgstr "Chaises longues d'extérieur"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.about
-msgid "Baby cot"
-msgstr "Lit bébé"
+msgid "Baby cot on request"
+msgstr "Lit bébé sur demande"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.about
@@ -1509,3 +1509,23 @@ msgstr "Ajouter le studio d'enregistrement (forfait maison et studio, <a href=\"
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 msgid "{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
 msgstr "{nights} nuits avec le studio d'enregistrement : {lodging} € + {tourist_tax} € de taxe de séjour = {total} €. Ménage, draps et serviettes compris. Acompte à régler aujourd'hui : {deposit} €."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Three bedrooms for up to six guests:"
+msgstr "Trois chambres pour six voyageurs au plus :"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Two bedrooms, each with a queen-size double bed"
+msgstr "Deux chambres avec chacune un lit double queen size"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "One bedroom with two single beds"
+msgstr "Une chambre avec deux lits simples"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A baby cot on request"
+msgstr "Un lit bébé sur demande"
