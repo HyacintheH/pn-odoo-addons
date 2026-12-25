@@ -457,8 +457,8 @@ msgstr "Référence du virement"
 
 #. module: pn_booking
 #: model_terms:ir.ui.view,arch_db:pn_booking.report_saleorder_document
-msgid "Deposit to pay:"
-msgstr "Acompte à régler :"
+msgid "Deposit to pay"
+msgstr "Acompte à régler"
 
 #. module: pn_booking
 #: model:ir.model.fields,field_description:pn_booking.field_pn_booking__studio

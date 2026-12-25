@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from markupsafe import escape
+from markupsafe import Markup, escape
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import format_amount
@@ -320,11 +320,20 @@ class PnBooking(models.Model):
             lines.append(
                 Command.create({"product_id": tax.id, "product_uom_qty": taxed_persons})
             )
+        # Texts in the language of the guest, not of whoever makes the quote.
+        lang = self.partner_id.lang or "fr_FR"
+        note = Markup("<p>%s</p>") % self.with_context(lang=lang).env._(
+            "Cleaning included, bed linen and towels provided."
+        )
+        terms = self.env.company.with_context(lang=lang).invoice_terms
+        if terms:
+            # The legal mention of the company (VAT) stays on the quote.
+            note += terms
         order = self.env["sale.order"].create(
             {
                 "partner_id": self.partner_id.id,
                 "origin": self.name,
-                "note": self.env._("Cleaning included, bed linen and towels provided."),
+                "note": note,
                 "pn_deposit": True,
                 "pn_date_from": self.date_from,
                 "pn_date_to": self.date_to,

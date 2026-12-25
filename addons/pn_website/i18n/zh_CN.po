@@ -13,6 +13,7 @@ msgstr ""
 
 #. module: pn_website
 #: model:ir.model.fields,field_description:pn_website.field_res_company__pn_registration_number
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
 msgid "Tourist accommodation registration number"
 msgstr "旅游住宿登记号"
 
@@ -310,6 +311,7 @@ msgstr "联系方式：<a href=\"/contactus\">联系表单</a>。"
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
 msgid "Contact us"
 msgstr "联系我们"
 
@@ -1549,3 +1551,23 @@ msgstr "先点击抵达日，再点击离开日。划掉的日期不可预订。
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 msgid "Your stay"
 msgstr "您的住宿"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Publisher"
+msgstr "发布者"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Company registration number"
+msgstr "企业登记号（SIRET）"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "VAT number"
+msgstr "增值税号"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Contact form"
+msgstr "联系表单"

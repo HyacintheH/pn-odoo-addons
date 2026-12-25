@@ -1,0 +1,182 @@
+{
+ "records": {
+  "pn_base.product_night": {
+   "name": {
+    "en_US": "Night",
+    "fr_FR": "Nuitée",
+    "de_DE": "Übernachtung",
+    "nl_NL": "Overnachting",
+    "it_IT": "Pernottamento",
+    "es_ES": "Noche",
+    "zh_CN": "住宿（晚）"
+   }
+  },
+  "pn_base.product_cleaning_fee": {
+   "name": {
+    "en_US": "Cleaning fee",
+    "fr_FR": "Frais de ménage",
+    "de_DE": "Endreinigung",
+    "nl_NL": "Schoonmaakkosten",
+    "it_IT": "Spese di pulizia",
+    "es_ES": "Gastos de limpieza",
+    "zh_CN": "清洁费"
+   },
+   "description_sale": {
+    "en_US": "Flat fee per stay.",
+    "fr_FR": "Forfait par séjour.",
+    "de_DE": "Pauschale pro Aufenthalt.",
+    "nl_NL": "Vast bedrag per verblijf.",
+    "it_IT": "Forfait per soggiorno.",
+    "es_ES": "Tarifa fija por estancia.",
+    "zh_CN": "每次住宿固定收费。"
+   }
+  },
+  "pn_base.product_tourist_tax": {
+   "name": {
+    "en_US": "Tourist tax",
+    "fr_FR": "Taxe de séjour",
+    "de_DE": "Kurtaxe",
+    "nl_NL": "Toeristenbelasting",
+    "it_IT": "Tassa di soggiorno",
+    "es_ES": "Tasa turística",
+    "zh_CN": "旅游税"
+   },
+   "description_sale": {
+    "en_US": "Per person and per night, collected on behalf of the municipality.",
+    "fr_FR": "Par personne et par nuit, collectée pour le compte de la commune.",
+    "de_DE": "Pro Person und Nacht, im Auftrag der Gemeinde erhoben.",
+    "nl_NL": "Per persoon en per nacht, geïnd namens de gemeente.",
+    "it_IT": "Per persona e per notte, riscossa per conto del comune.",
+    "es_ES": "Por persona y noche, recaudada en nombre del municipio.",
+    "zh_CN": "按每人每晚计，代市政府收取。"
+   }
+  },
+  "pn_base.product_linen": {
+   "name": {
+    "en_US": "Linen",
+    "fr_FR": "Linge de maison",
+    "de_DE": "Wäsche",
+    "nl_NL": "Linnengoed",
+    "it_IT": "Biancheria",
+    "es_ES": "Ropa de casa",
+    "zh_CN": "布草"
+   },
+   "description_sale": {
+    "en_US": "Per person.",
+    "fr_FR": "Par personne.",
+    "de_DE": "Pro Person.",
+    "nl_NL": "Per persoon.",
+    "it_IT": "Per persona.",
+    "es_ES": "Por persona.",
+    "zh_CN": "按人计。"
+   }
+  },
+  "pn_base.product_studio": {
+   "name": {
+    "en_US": "Recording studio",
+    "fr_FR": "Studio d'enregistrement",
+    "de_DE": "Tonstudio",
+    "nl_NL": "Opnamestudio",
+    "it_IT": "Studio di registrazione",
+    "es_ES": "Estudio de grabación",
+    "zh_CN": "录音棚"
+   },
+   "description_sale": {
+    "en_US": "Supplement of the house and recording studio package.",
+    "fr_FR": "Supplément du forfait maison et studio d'enregistrement.",
+    "de_DE": "Aufpreis für das Paket Haus und Tonstudio.",
+    "nl_NL": "Toeslag voor het arrangement huis en opnamestudio.",
+    "it_IT": "Supplemento del pacchetto casa e studio di registrazione.",
+    "es_ES": "Suplemento del paquete casa y estudio de grabación.",
+    "zh_CN": "房屋加录音棚套餐附加费。"
+   }
+  },
+  "sale.email_template_edi_sale": {
+   "subject": {
+    "en_US": "Your quote {{ object.name or 'n/a' }} - Pause Normande",
+    "fr_FR": "Votre devis {{ object.name or 'n/a' }} - Pause Normande",
+    "de_DE": "Ihr Angebot {{ object.name or 'n/a' }} - Pause Normande",
+    "nl_NL": "Uw offerte {{ object.name or 'n/a' }} - Pause Normande",
+    "it_IT": "Il tuo preventivo {{ object.name or 'n/a' }} - Pause Normande",
+    "es_ES": "Su presupuesto {{ object.name or 'n/a' }} - Pause Normande",
+    "zh_CN": "您的报价单 {{ object.name or 'n/a' }} - Pause Normande"
+   },
+   "body_html": {
+    "en_US": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>Please find attached your quote <strong t-out=\"object.name or ''\"/> for an amount of\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> for your stay from <t t-out=\"format_date(object.pn_date_from)\"/> to <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.pn_deposit\">\n<p>To confirm your booking, a deposit of <t t-out=\"int(round(object.prepayment_percent * 100))\"/> %\n(<strong t-out=\"format_amount(object.currency_id.round(object.amount_total * object.prepayment_percent), object.currency_id)\"/>)\nis due, either:</p>\n<ul>\n<li>by bank transfer: our bank details are on the quote, please give the reference <strong t-out=\"object.name or ''\"/>;</li>\n<li>by bank card, online, from the link in this message.</li>\n</ul>\n</t>\n<p>Feel free to reply to this message with any question.</p>\n<p>See you soon in Sées,<br/>Pause Normande</p>\n</div>",
+    "fr_FR": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Bonjour <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>Veuillez trouver ci-joint votre devis <strong t-out=\"object.name or ''\"/> d'un montant de\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> pour votre séjour du <t t-out=\"format_date(object.pn_date_from)\"/> au <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.pn_deposit\">\n<p>Pour confirmer votre réservation, un acompte de <t t-out=\"int(round(object.prepayment_percent * 100))\"/> %\n(<strong t-out=\"format_amount(object.currency_id.round(object.amount_total * object.prepayment_percent), object.currency_id)\"/>)\nest à régler, au choix :</p>\n<ul>\n<li>par virement : nos coordonnées bancaires figurent sur le devis, merci d'indiquer la référence <strong t-out=\"object.name or ''\"/> ;</li>\n<li>par carte bancaire, en ligne, depuis le lien de ce message.</li>\n</ul>\n</t>\n<p>N'hésitez pas à répondre à ce message pour toute question.</p>\n<p>À très bientôt à Sées,<br/>Pause Normande</p>\n</div>",
+    "de_DE": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Hallo <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>Anbei finden Sie Ihr Angebot <strong t-out=\"object.name or ''\"/> über\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> für Ihren Aufenthalt vom <t t-out=\"format_date(object.pn_date_from)\"/> bis <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.pn_deposit\">\n<p>Um Ihre Buchung zu bestätigen, ist eine Anzahlung von <t t-out=\"int(round(object.prepayment_percent * 100))\"/> %\n(<strong t-out=\"format_amount(object.currency_id.round(object.amount_total * object.prepayment_percent), object.currency_id)\"/>)\nfällig, wahlweise:</p>\n<ul>\n<li>per Überweisung: Unsere Bankverbindung steht auf dem Angebot, bitte geben Sie den Verwendungszweck an: <strong t-out=\"object.name or ''\"/>;</li>\n<li>per Bankkarte online über den Link in dieser Nachricht.</li>\n</ul>\n</t>\n<p>Bei Fragen antworten Sie einfach auf diese Nachricht.</p>\n<p>Bis bald in Sées,<br/>Pause Normande</p>\n</div>",
+    "nl_NL": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Hallo <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>In de bijlage vindt u uw offerte <strong t-out=\"object.name or ''\"/> voor een bedrag van\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> voor uw verblijf van <t t-out=\"format_date(object.pn_date_from)\"/> tot <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.pn_deposit\">\n<p>Om uw boeking te bevestigen is een aanbetaling van <t t-out=\"int(round(object.prepayment_percent * 100))\"/> %\n(<strong t-out=\"format_amount(object.currency_id.round(object.amount_total * object.prepayment_percent), object.currency_id)\"/>)\nverschuldigd, naar keuze:</p>\n<ul>\n<li>per overschrijving: onze bankgegevens staan op de offerte, vermeld als kenmerk <strong t-out=\"object.name or ''\"/>;</li>\n<li>per bankkaart, online, via de link in dit bericht.</li>\n</ul>\n</t>\n<p>Beantwoord gerust dit bericht als u vragen heeft.</p>\n<p>Tot snel in Sées,<br/>Pause Normande</p>\n</div>",
+    "it_IT": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Ciao <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>In allegato trovi il tuo preventivo <strong t-out=\"object.name or ''\"/> per un importo di\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> per il soggiorno dal <t t-out=\"format_date(object.pn_date_from)\"/> al <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.pn_deposit\">\n<p>Per confermare la prenotazione va versato un acconto del <t t-out=\"int(round(object.prepayment_percent * 100))\"/> %\n(<strong t-out=\"format_amount(object.currency_id.round(object.amount_total * object.prepayment_percent), object.currency_id)\"/>)\na scelta:</p>\n<ul>\n<li>con bonifico: le nostre coordinate bancarie sono sul preventivo, indica la causale <strong t-out=\"object.name or ''\"/>;</li>\n<li>con carta, online, dal link di questo messaggio.</li>\n</ul>\n</t>\n<p>Per qualsiasi domanda rispondi pure a questo messaggio.</p>\n<p>A presto a Sées,<br/>Pause Normande</p>\n</div>",
+    "es_ES": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Hola <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>Adjuntamos su presupuesto <strong t-out=\"object.name or ''\"/> por un importe de\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> para su estancia del <t t-out=\"format_date(object.pn_date_from)\"/> al <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.pn_deposit\">\n<p>Para confirmar la reserva debe abonar una señal del <t t-out=\"int(round(object.prepayment_percent * 100))\"/> %\n(<strong t-out=\"format_amount(object.currency_id.round(object.amount_total * object.prepayment_percent), object.currency_id)\"/>)\na elegir:</p>\n<ul>\n<li>por transferencia: nuestros datos bancarios figuran en el presupuesto, indique la referencia <strong t-out=\"object.name or ''\"/>;</li>\n<li>con tarjeta, en línea, desde el enlace de este mensaje.</li>\n</ul>\n</t>\n<p>No dude en responder a este mensaje si tiene alguna pregunta.</p>\n<p>Hasta pronto en Sées,<br/>Pause Normande</p>\n</div>",
+    "zh_CN": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>您好 <t t-out=\"object.partner_id.name or ''\"/>，</p>\n<p>随信附上您的报价单 <strong t-out=\"object.name or ''\"/> 金额为\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> 住宿日期： <t t-out=\"format_date(object.pn_date_from)\"/>  至  <t t-out=\"format_date(object.pn_date_to)\"/></t>。</p>\n<t t-if=\"object.pn_deposit\">\n<p>如需确认预订，请支付定金 <t t-out=\"int(round(object.prepayment_percent * 100))\"/> %\n(<strong t-out=\"format_amount(object.currency_id.round(object.amount_total * object.prepayment_percent), object.currency_id)\"/>)\n，可选择以下方式：</p>\n<ul>\n<li>银行转账：我们的银行信息见报价单，请注明参考号 <strong t-out=\"object.name or ''\"/>；</li>\n<li>银行卡在线支付：请使用本邮件中的链接。</li>\n</ul>\n</t>\n<p>如有任何问题，欢迎回复本邮件。</p>\n<p>期待在塞镇与您相见，<br/>Pause Normande</p>\n</div>"
+   }
+  },
+  "account.email_template_edi_invoice": {
+   "subject": {
+    "en_US": "Your invoice {{ object.name or 'n/a' }} - Pause Normande",
+    "fr_FR": "Votre facture {{ object.name or 'n/a' }} - Pause Normande",
+    "de_DE": "Ihre Rechnung {{ object.name or 'n/a' }} - Pause Normande",
+    "nl_NL": "Uw factuur {{ object.name or 'n/a' }} - Pause Normande",
+    "it_IT": "La tua fattura {{ object.name or 'n/a' }} - Pause Normande",
+    "es_ES": "Su factura {{ object.name or 'n/a' }} - Pause Normande",
+    "zh_CN": "您的发票 {{ object.name or 'n/a' }} - Pause Normande"
+   },
+   "body_html": {
+    "en_US": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>Please find attached your invoice <strong t-out=\"object.name or ''\"/> for an amount of\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> for your stay from <t t-out=\"format_date(object.pn_date_from)\"/> to <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.payment_state in ('paid', 'in_payment')\"><p>This invoice is already paid. Thank you for your trust.</p></t>\n<t t-else=\"\"><p>It is to be paid by bank transfer: our bank details are on the invoice, please give the reference <strong t-out=\"object.name or ''\"/>.</p></t>\n<p>Feel free to reply to this message with any question.</p>\n<p>See you soon in Sées,<br/>Pause Normande</p>\n</div>",
+    "fr_FR": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Bonjour <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>Veuillez trouver ci-joint votre facture <strong t-out=\"object.name or ''\"/> d'un montant de\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> pour votre séjour du <t t-out=\"format_date(object.pn_date_from)\"/> au <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.payment_state in ('paid', 'in_payment')\"><p>Cette facture est déjà réglée. Merci de votre confiance.</p></t>\n<t t-else=\"\"><p>Elle est à régler par virement : nos coordonnées bancaires figurent sur la facture, merci d'indiquer la référence <strong t-out=\"object.name or ''\"/>.</p></t>\n<p>N'hésitez pas à répondre à ce message pour toute question.</p>\n<p>À très bientôt à Sées,<br/>Pause Normande</p>\n</div>",
+    "de_DE": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Hallo <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>Anbei finden Sie Ihre Rechnung <strong t-out=\"object.name or ''\"/> über\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> für Ihren Aufenthalt vom <t t-out=\"format_date(object.pn_date_from)\"/> bis <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.payment_state in ('paid', 'in_payment')\"><p>Diese Rechnung ist bereits bezahlt. Vielen Dank für Ihr Vertrauen.</p></t>\n<t t-else=\"\"><p>Bitte begleichen Sie sie per Überweisung: Unsere Bankverbindung steht auf der Rechnung, Verwendungszweck: <strong t-out=\"object.name or ''\"/>.</p></t>\n<p>Bei Fragen antworten Sie einfach auf diese Nachricht.</p>\n<p>Bis bald in Sées,<br/>Pause Normande</p>\n</div>",
+    "nl_NL": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Hallo <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>In de bijlage vindt u uw factuur <strong t-out=\"object.name or ''\"/> voor een bedrag van\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> voor uw verblijf van <t t-out=\"format_date(object.pn_date_from)\"/> tot <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.payment_state in ('paid', 'in_payment')\"><p>Deze factuur is al betaald. Dank voor uw vertrouwen.</p></t>\n<t t-else=\"\"><p>U kunt per overschrijving betalen: onze bankgegevens staan op de factuur, vermeld als kenmerk <strong t-out=\"object.name or ''\"/>.</p></t>\n<p>Beantwoord gerust dit bericht als u vragen heeft.</p>\n<p>Tot snel in Sées,<br/>Pause Normande</p>\n</div>",
+    "it_IT": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Ciao <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>In allegato trovi la tua fattura <strong t-out=\"object.name or ''\"/> per un importo di\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> per il soggiorno dal <t t-out=\"format_date(object.pn_date_from)\"/> al <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.payment_state in ('paid', 'in_payment')\"><p>Questa fattura è già saldata. Grazie per la fiducia.</p></t>\n<t t-else=\"\"><p>Va pagata con bonifico: le nostre coordinate bancarie sono sulla fattura, indica la causale <strong t-out=\"object.name or ''\"/>.</p></t>\n<p>Per qualsiasi domanda rispondi pure a questo messaggio.</p>\n<p>A presto a Sées,<br/>Pause Normande</p>\n</div>",
+    "es_ES": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>Hola <t t-out=\"object.partner_id.name or ''\"/>,</p>\n<p>Adjuntamos su factura <strong t-out=\"object.name or ''\"/> por un importe de\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> para su estancia del <t t-out=\"format_date(object.pn_date_from)\"/> al <t t-out=\"format_date(object.pn_date_to)\"/></t>.</p>\n<t t-if=\"object.payment_state in ('paid', 'in_payment')\"><p>Esta factura ya está pagada. Gracias por su confianza.</p></t>\n<t t-else=\"\"><p>Debe pagarse por transferencia: nuestros datos bancarios figuran en la factura, indique la referencia <strong t-out=\"object.name or ''\"/>.</p></t>\n<p>No dude en responder a este mensaje si tiene alguna pregunta.</p>\n<p>Hasta pronto en Sées,<br/>Pause Normande</p>\n</div>",
+    "zh_CN": "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n<p>您好 <t t-out=\"object.partner_id.name or ''\"/>，</p>\n<p>随信附上您的发票 <strong t-out=\"object.name or ''\"/> 金额为\n<strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\"/>\n<t t-if=\"object.pn_date_from and object.pn_date_to\"> 住宿日期： <t t-out=\"format_date(object.pn_date_from)\"/>  至  <t t-out=\"format_date(object.pn_date_to)\"/></t>。</p>\n<t t-if=\"object.payment_state in ('paid', 'in_payment')\"><p>此发票已付清。感谢您的信任。</p></t>\n<t t-else=\"\"><p>请通过银行转账支付：我们的银行信息见发票，请注明参考号 <strong t-out=\"object.name or ''\"/>。</p></t>\n<p>如有任何问题，欢迎回复本邮件。</p>\n<p>期待在塞镇与您相见，<br/>Pause Normande</p>\n</div>"
+   }
+  }
+ },
+ "provider": {
+  "pending_msg": {
+   "en_US": "Your payment has been processed and is awaiting approval.",
+   "fr_FR": "Votre paiement a été traité mais est en attente d’approbation.",
+   "de_DE": "Ihre Zahlung wurde verarbeitet und wartet auf die Genehmigung.",
+   "nl_NL": "Uw betaling is verwerkt en wacht op goedkeuring.",
+   "it_IT": "Il pagamento è stato elaborato ed è in attesa di approvazione.",
+   "es_ES": "Su pago se ha procesado y está pendiente de aprobación.",
+   "zh_CN": "您的付款已处理，正在等待批准。"
+  },
+  "done_msg": {
+   "en_US": "Your payment has been processed.",
+   "fr_FR": "Votre paiement a été traité.",
+   "de_DE": "Ihre Zahlung wurde verarbeitet.",
+   "nl_NL": "Uw betaling is verwerkt.",
+   "it_IT": "Il pagamento è stato elaborato.",
+   "es_ES": "Su pago se ha procesado.",
+   "zh_CN": "您的付款已处理。"
+  },
+  "auth_msg": {
+   "en_US": "Your payment has been authorized.",
+   "fr_FR": "Votre paiement a été autorisé.",
+   "de_DE": "Ihre Zahlung wurde autorisiert.",
+   "nl_NL": "Uw betaling is geautoriseerd.",
+   "it_IT": "Il pagamento è stato autorizzato.",
+   "es_ES": "Su pago ha sido autorizado.",
+   "zh_CN": "您的付款已获授权。"
+  },
+  "cancel_msg": {
+   "en_US": "Your payment has been cancelled.",
+   "fr_FR": "Votre paiement a été annulé.",
+   "de_DE": "Ihre Zahlung wurde abgebrochen.",
+   "nl_NL": "Uw betaling is geannuleerd.",
+   "it_IT": "Il pagamento è stato annullato.",
+   "es_ES": "Su pago ha sido cancelado.",
+   "zh_CN": "您的付款已取消。"
+  }
+ },
+ "terms": {
+  "en_US": "VAT not applicable, article 293 B of the French General Tax Code.",
+  "fr_FR": "TVA non applicable, art. 293 B du CGI",
+  "de_DE": "Keine Mehrwertsteuer, Artikel 293 B des französischen Steuergesetzbuchs (CGI).",
+  "nl_NL": "Btw niet van toepassing, artikel 293 B van het Franse belastingwetboek (CGI).",
+  "it_IT": "IVA non applicabile, art. 293 B del codice tributario francese (CGI).",
+  "es_ES": "IVA no aplicable, art. 293 B del Código General de Impuestos francés (CGI).",
+  "zh_CN": "不适用增值税（法国税法总典第 293 B 条）。"
+ }
+}

@@ -69,8 +69,8 @@
         </xpath>
         <xpath expr="//div[@name='so_total_summary']" position="after">
             <div t-if="doc.pn_deposit" class="pn_deposit mt-3">
+                <h5>Deposit to pay</h5>
                 <p>
-                    <strong>Deposit to pay:</strong>
                     <span
                         t-out="doc.currency_id.round(doc.amount_total * doc.prepayment_percent)"
                         t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"

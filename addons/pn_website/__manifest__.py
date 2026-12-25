@@ -1,7 +1,7 @@
 {
     "name": "Pause Normande - Website",
     "summary": "Website pages, legal pages, SEO and redirections of the rental",
-    "version": "19.0.1.19.0",
+    "version": "19.0.1.20.0",
     "category": "Website",
     "website": "https://github.com/HyacintheH/pn-odoo-addons",
     "author": "Pause Normande",

@@ -167,6 +167,8 @@ class PnWebsiteBooking(http.Controller):
                     }
                 )
             )
+        # The guest reads everything in the language of this visit.
+        partner.lang = request.lang.code
         if not partner.pn_first_name:
             partner.pn_first_name = first
         try:

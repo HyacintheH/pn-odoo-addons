@@ -13,6 +13,7 @@ msgstr ""
 
 #. module: pn_website
 #: model:ir.model.fields,field_description:pn_website.field_res_company__pn_registration_number
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
 msgid "Tourist accommodation registration number"
 msgstr "Numero di registrazione dell'alloggio turistico"
 
@@ -310,6 +311,7 @@ msgstr "Contatti: <a href=\"/contactus\">modulo di contatto</a>."
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 #: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
 msgid "Contact us"
 msgstr "Contattaci"
 
@@ -1549,3 +1551,23 @@ msgstr "Clicca sul giorno di arrivo e poi sul giorno di partenza. I giorni barra
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 msgid "Your stay"
 msgstr "Il tuo soggiorno"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Publisher"
+msgstr "Editore"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Company registration number"
+msgstr "Numero di iscrizione (SIRET)"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "VAT number"
+msgstr "Partita IVA"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Contact form"
+msgstr "Modulo di contatto"

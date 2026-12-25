@@ -1,0 +1,96 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: de\n"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Your stay"
+msgstr "Ihr Aufenthalt"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Arrival"
+msgstr "Anreise"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Departure"
+msgstr "Abreise"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Nights"
+msgstr "Nächte"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Adults"
+msgstr "Erwachsene"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Children"
+msgstr "Kinder"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_stay_block
+msgid "Remarks"
+msgstr "Anmerkungen"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Bank details"
+msgstr "Bankverbindung"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Account holder"
+msgstr "Kontoinhaber"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "IBAN"
+msgstr "IBAN"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "BIC"
+msgstr "BIC"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Bank"
+msgstr "Bank"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.pn_bank_details
+msgid "Transfer reference"
+msgstr "Verwendungszweck"
+
+#. module: pn_booking
+#: model_terms:ir.ui.view,arch_db:pn_booking.report_saleorder_document
+msgid "Deposit to pay"
+msgstr "Fällige Anzahlung"
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "Cleaning included, bed linen and towels provided."
+msgstr "Endreinigung inbegriffen, Bettwäsche und Handtücher werden gestellt."
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking_invoice.py:0
+msgid "Nights %(start)s to %(end)s (%(count)s)"
+msgstr "Übernachtungen vom %(start)s bis %(end)s (%(count)s)"
+
+#. module: pn_booking
+#. odoo-python
+#: code:addons/pn_booking/models/pn_booking_invoice.py:0
+msgid "Nights %(start)s to %(end)s (%(count)s), estimate"
+msgstr "Übernachtungen vom %(start)s bis %(end)s (%(count)s), Schätzung"
