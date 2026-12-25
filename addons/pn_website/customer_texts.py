@@ -21,10 +21,24 @@ GUEST_LANG = "{{ object.partner_id.lang }}"
 
 def _write(records, values, active):
     """Write ``{field: {lang: text}}``, English first as it is the source."""
-    for code in sorted(active, key=lambda code: code != "en_US"):
-        vals = {name: texts[code] for name, texts in values.items() if code in texts}
-        if vals:
-            records.with_context(lang=code).write(vals)
+    codes = sorted(active, key=lambda code: code != "en_US")
+    for name, texts in values.items():
+        # Such a field (HTML) is translated sentence by sentence: writing it in
+        # a language would replace the sentence of the other languages too.
+        if callable(records._fields[name].translate):
+            source = texts["en_US"]
+            records.with_context(lang="en_US").write({name: f"<p>{source}</p>"})
+            terms = {
+                code: {source: texts[code]}
+                for code in codes
+                if code != "en_US" and code in texts
+            }
+            for record in records:
+                record.update_field_translations(name, terms)
+        else:
+            for code in codes:
+                if code in texts:
+                    records.with_context(lang=code).write({name: texts[code]})
 
 
 def translate_customer_texts(env):

@@ -89,6 +89,18 @@ class TestTranslations(HttpCase):
                 self.assertIn(expected[2], html.decode())
                 self.assertNotIn("Cleaning included", str(order.note))
 
+    def test_legal_mention_in_every_language(self):
+        company = self.env.company
+        for code, expected in (
+            ("fr_FR", "TVA non applicable"),
+            ("de_DE", "Keine Mehrwertsteuer"),
+            ("en_US", "VAT not applicable"),
+            ("zh_CN", "不适用增值税"),
+        ):
+            with self.subTest(code=code):
+                terms = company.with_context(lang=code).invoice_terms
+                self.assertIn(expected, str(terms))
+
     def test_quote_mail_follows_the_guest(self):
         template = self.env.ref("sale.email_template_edi_sale")
         self.assertEqual(template.lang, "{{ object.partner_id.lang }}")

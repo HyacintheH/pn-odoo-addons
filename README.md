@@ -10,7 +10,7 @@ Modules Odoo 19 Community pour la gestion d'une location courte durée.
 | `pn_housekeeping` | Heures de ménage de la concierge (présences par séjour), mois de ménage, facture fournisseur et récapitulatif | en production (phase 6) |
 | `pn_fin_dashboard` | Pilotage financier : CA, achats, marge, croissance, encours, concentration des clients et fournisseurs (tableau de bord et analyse) | en production (phase 7) |
 | `pn_website` | Site web : pages en français et en anglais, mentions légales, référencement | en cours (phase 5) |
-| `pn_platform_import` | Import de l'export des revenus d'une plateforme (Airbnb) dans les réservations, factures de commission en brouillon | développé |
+| `pn_platform_import` | Import de l'export des revenus d'une plateforme (Airbnb) dans les réservations, factures de commission en brouillon | en production |
 
 ## Contenu
 
