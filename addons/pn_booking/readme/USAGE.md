@@ -49,3 +49,14 @@ La case « Acompte de 30 % » (devis) exige l'acompte à la confirmation : le PD
 affiche le montant de l'acompte et le RIB pour le virement, et le client peut
 aussi payer par carte. Le PDF de la facture affiche toujours le RIB (compte
 bancaire de la facture, sinon premier compte de la société).
+
+**E-mails automatiques au voyageur (réservation directe)** :
+1. juste après la confirmation : « Votre réservation a bien été prise en
+   compte… » ;
+2. une semaine avant l'arrivée : adresse, heure d'arrivée, chambres et lits
+   préparés, co-hôte ;
+3. si la réservation est faite moins d'une semaine avant l'arrivée, un seul
+   e-mail réunit les deux premiers ;
+4. la veille au soir : le code de la boîte à clés (non envoyé tant que le code
+   n'est pas saisi sur la société) ;
+5. après le séjour : remerciements et demande d'avis.

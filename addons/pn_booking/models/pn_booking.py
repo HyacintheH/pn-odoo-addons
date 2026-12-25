@@ -16,8 +16,11 @@ STUDIO_PARAMS = {
     "night_price": ("pn_booking.studio_night_price", 125.0),
     "cleaning_hours": ("pn_booking.studio_cleaning_hours", 2.0),
 }
-BALANCE_REMINDER_DAYS = 30
-ARRIVAL_MAIL_DAYS = 2
+# E-mails to the guests, in days before the arrival: the preparation mail, and the
+# keys the day before. A booking made inside the preparation delay gets one mail.
+PREPARE_MAIL_DAYS = 7
+KEYS_MAIL_DAYS = 1
+THANKS_MAIL_WINDOW = 3
 
 
 class PnBooking(models.Model):
@@ -89,6 +92,8 @@ class PnBooking(models.Model):
     confirmation_sent = fields.Boolean(copy=False)
     balance_reminder_sent = fields.Boolean(copy=False)
     arrival_mail_sent = fields.Boolean(copy=False)
+    keys_mail_sent = fields.Boolean(copy=False)
+    review_mail_sent = fields.Boolean(copy=False)
 
     _dates_check = models.Constraint(
         "CHECK(date_to > date_from)", "The departure must be after the arrival."
@@ -367,7 +372,7 @@ class PnBooking(models.Model):
         todo.filtered("is_direct")._check_availability()
         todo.write({"state": "confirmed"})
         for booking in todo.filtered("is_direct"):
-            booking._send_template("pn_booking.mail_template_confirmation")
+            booking._send_booked_mail()
             booking.confirmation_sent = True
         orders = todo.sale_order_id.filtered(lambda o: o.state in ("draft", "sent"))
         if orders:
@@ -439,6 +444,37 @@ class PnBooking(models.Model):
                 }
             )
 
+    def pn_mail_values(self):
+        """What the e-mails to the guest say about the house, from the company."""
+        self.ensure_one()
+        company = self.env.company
+        cohost = company.pn_cohost_id
+        town = " ".join(part for part in (company.zip, company.city) if part)
+        name = (self.partner_id.name or "").split()
+        today = fields.Date.context_today(self)
+        return {
+            "first_name": name[0] if name else "",
+            "address": ", ".join(part for part in (company.street, town) if part),
+            "cohost_name": (cohost.name or "").split()[0] if cohost.name else "",
+            "cohost_phone": cohost.phone or "",
+            "key_code": company.pn_key_box_code or "",
+            "signature": company.pn_mail_signature or company.name,
+            "arrives_tomorrow": self.date_from == today + timedelta(days=1),
+        }
+
+    def _send_booked_mail(self):
+        """First e-mail; one single mail when the arrival is close."""
+        self.ensure_one()
+        today = fields.Date.context_today(self)
+        if self.date_from < today:
+            return False
+        if (self.date_from - today).days <= PREPARE_MAIL_DAYS:
+            sent = self._send_template("pn_booking.mail_template_booked_late")
+            if sent:
+                self.arrival_mail_sent = True
+            return sent
+        return self._send_template("pn_booking.mail_template_booked")
+
     def _send_template(self, xmlid):
         self.ensure_one()
         if not self.partner_id.email:
@@ -448,33 +484,41 @@ class PnBooking(models.Model):
         return True
 
     @api.model
-    def _cron_send_reminders(self):
-        """Balance reminder 30 days before the arrival, access details 2 days."""
+    def _cron_send_guest_mails(self):
+        """Preparation mail a week before, keys the day before, thanks after."""
         today = fields.Date.context_today(self)
         direct = self.env.ref("pn_booking.channel_direct")
-        base = [
-            ("channel_id", "=", direct.id),
-            ("state", "=", "confirmed"),
-            ("date_from", ">=", today),
-        ]
-        balance = self.search(
-            base
-            + [
-                ("balance_paid", "=", False),
-                ("balance_reminder_sent", "=", False),
-                ("date_from", "<=", today + timedelta(days=BALANCE_REMINDER_DAYS)),
-            ]
-        )
-        for booking in balance:
-            if booking._send_template("pn_booking.mail_template_balance"):
-                booking.balance_reminder_sent = True
-        arrival = self.search(
+        base = [("channel_id", "=", direct.id), ("state", "=", "confirmed")]
+        prepare = self.search(
             base
             + [
                 ("arrival_mail_sent", "=", False),
-                ("date_from", "<=", today + timedelta(days=ARRIVAL_MAIL_DAYS)),
+                ("date_from", ">=", today),
+                ("date_from", "<=", today + timedelta(days=PREPARE_MAIL_DAYS)),
             ]
         )
-        for booking in arrival:
-            if booking._send_template("pn_booking.mail_template_arrival"):
+        for booking in prepare:
+            if booking._send_template("pn_booking.mail_template_prepare"):
                 booking.arrival_mail_sent = True
+        keys = self.search(
+            base
+            + [
+                ("keys_mail_sent", "=", False),
+                ("date_from", ">=", today),
+                ("date_from", "<=", today + timedelta(days=KEYS_MAIL_DAYS)),
+            ]
+        )
+        for booking in keys.filtered(lambda b: b.env.company.pn_key_box_code):
+            if booking._send_template("pn_booking.mail_template_keys"):
+                booking.keys_mail_sent = True
+        thanks = self.search(
+            base
+            + [
+                ("review_mail_sent", "=", False),
+                ("date_to", "<=", today),
+                ("date_to", ">=", today - timedelta(days=THANKS_MAIL_WINDOW)),
+            ]
+        )
+        for booking in thanks:
+            if booking._send_template("pn_booking.mail_template_thanks"):
+                booking.review_mail_sent = True

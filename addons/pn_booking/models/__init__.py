@@ -5,5 +5,6 @@ from . import (
     pn_booking_invoice,
     pn_channel,
     pn_channel_event,
+    res_company,
     sale_order,
 )

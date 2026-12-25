@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import date
 
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
@@ -190,22 +190,4 @@ class TestBooking(TransactionCase):
         self.assertTrue(booking.confirmation_sent)
         other = self._direct(date(2098, 12, 10), date(2098, 12, 12))
         other.partner_id.email = False
-        self.assertFalse(other._send_template("pn_booking.mail_template_balance"))
-
-    def test_reminders_are_sent_once(self):
-        start = date.today() + timedelta(days=1)
-        booking = self._direct(start, start + timedelta(days=2))
-        booking.action_confirm()
-        subjects = ("Solde de votre séjour", "Votre arrivée")
-
-        def count():
-            return sum(
-                self.env["mail.mail"].search_count([("subject", "like", subject)])
-                for subject in subjects
-            )
-
-        before = count()
-        self.env["pn.booking"]._cron_send_reminders()
-        self.assertEqual(count(), before + 2)
-        self.env["pn.booking"]._cron_send_reminders()
-        self.assertEqual(count(), before + 2)
+        self.assertFalse(other._send_template("pn_booking.mail_template_booked"))

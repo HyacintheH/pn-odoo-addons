@@ -508,3 +508,44 @@ msgstr "Avec le studio d'enregistrement"
 #: code:addons/pn_booking/models/pn_booking.py:0
 msgid "Total: %s"
 msgstr "Total : %s"
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_res_company__pn_key_box_code
+msgid "Key box code"
+msgstr "Code de la boîte à clés"
+
+#. module: pn_booking
+#: model:ir.model.fields,help:pn_booking.field_res_company__pn_key_box_code
+msgid "Four digits, sent to the guests the day before their arrival."
+msgstr "Quatre chiffres, envoyés aux voyageurs la veille de leur arrivée."
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_res_company__pn_cohost_id
+msgid "Co-host"
+msgstr "Co-hôte"
+
+#. module: pn_booking
+#: model:ir.model.fields,help:pn_booking.field_res_company__pn_cohost_id
+msgid ""
+"Welcomes the guests; the name and the phone number of this contact are given "
+"in the e-mail sent a week before the arrival."
+msgstr ""
+"Accueille les voyageurs ; le nom et le téléphone de ce contact figurent dans "
+"l'e-mail envoyé une semaine avant l'arrivée."
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_res_company__pn_mail_signature
+msgid "E-mail signature"
+msgstr "Signature des e-mails"
+
+#. module: pn_booking
+#: model:ir.model.fields,help:pn_booking.field_res_company__pn_mail_signature
+msgid "Name signing the e-mails to the guests. The company name when empty."
+msgstr ""
+"Nom qui signe les e-mails aux voyageurs. Le nom de la société si le champ est "
+"vide."
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/res_company.py:0
+msgid "The key box code must have exactly four digits."
+msgstr "Le code de la boîte à clés doit comporter exactement quatre chiffres."
