@@ -126,15 +126,6 @@ class PnBooking(models.Model):
         price = self._studio_price(self.nights)
         return max(price - self.nights * self.price_night, 0.0)
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        hours = self._studio_param("cleaning_hours")
-        usual = self.default_get(["cleaning_hours"])["cleaning_hours"]
-        for vals in vals_list:
-            if vals.get("studio") and "cleaning_hours" not in vals:
-                vals["cleaning_hours"] = usual + hours
-        return super().create(vals_list)
-
     @api.onchange("studio")
     def _onchange_studio(self):
         hours = self._studio_param("cleaning_hours")
@@ -200,9 +191,13 @@ class PnBooking(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        hours = self._studio_param("cleaning_hours")
+        usual = self.default_get(["cleaning_hours"])["cleaning_hours"]
         for vals in vals_list:
             if not vals.get("name") or vals["name"] == "New":
                 vals["name"] = self.env["ir.sequence"].next_by_code("pn.booking")
+            if vals.get("studio") and "cleaning_hours" not in vals:
+                vals["cleaning_hours"] = usual + hours
         bookings = super().create(vals_list)
         bookings._sync_event()
         return bookings

@@ -557,25 +557,25 @@
                             <div style="display:flex;gap:.5rem;">
                                 <div>2 nights</div>
                                 <div>
-                                    <strong t-out="offer['two']" t-options='{"widget": "monetary", "display_currency": website.currency_id}' />
+                                    <strong t-out="offer['two']" t-options='{"widget": "monetary", "display_currency": website.company_id.currency_id}' />
                                 </div>
                             </div>
                             <div style="display:flex;gap:.5rem;">
                                 <div>3 nights</div>
                                 <div>
-                                    <strong t-out="offer['three']" t-options='{"widget": "monetary", "display_currency": website.currency_id}' />
+                                    <strong t-out="offer['three']" t-options='{"widget": "monetary", "display_currency": website.company_id.currency_id}' />
                                 </div>
                             </div>
                             <div style="display:flex;gap:.5rem;">
                                 <div>7 nights</div>
                                 <div>
-                                    <strong t-out="offer['seven']" t-options='{"widget": "monetary", "display_currency": website.currency_id}' />
+                                    <strong t-out="offer['seven']" t-options='{"widget": "monetary", "display_currency": website.company_id.currency_id}' />
                                 </div>
                             </div>
                             <div style="display:flex;gap:.5rem;">
                                 <div>Each additional night</div>
                                 <div>
-                                    <strong t-out="offer['extra']" t-options='{"widget": "monetary", "display_currency": website.currency_id}' />
+                                    <strong t-out="offer['extra']" t-options='{"widget": "monetary", "display_currency": website.company_id.currency_id}' />
                                 </div>
                             </div>
                         </div>

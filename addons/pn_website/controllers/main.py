@@ -92,9 +92,7 @@ class PnWebsiteBooking(http.Controller):
         return request.make_json_response({"busy": self._busy_ranges()})
 
     @http.route("/pn/quote", type="http", auth="public", methods=["GET"])
-    def quote(
-        self, date_from=None, date_to=None, adults="2", children="0", studio="0", **kw
-    ):
+    def quote(self, date_from=None, date_to=None, adults="2", children="0", **kw):
         if not _is_open():
             raise NotFound()
         start, end = _parse_date(date_from), _parse_date(date_to)
@@ -103,7 +101,7 @@ class PnWebsiteBooking(http.Controller):
         if error:
             return request.make_json_response({"error": error})
         quote = request.env["pn.booking"]._web_quote(
-            start, end, n_adults, studio=studio == "1"
+            start, end, n_adults, studio=kw.get("studio") == "1"
         )
         return request.make_json_response(quote)
 
