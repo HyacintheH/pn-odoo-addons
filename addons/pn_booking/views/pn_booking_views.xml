@@ -110,6 +110,11 @@
                             <field name="adults" />
                             <field name="children" />
                             <field name="price_night" invisible="not is_direct" />
+                            <field
+                                name="studio"
+                                invisible="not is_direct"
+                                readonly="sale_order_id"
+                            />
                             <field name="sale_order_id" readonly="1" />
                             <field name="platform_ref" invisible="is_direct" />
                             <field name="invoice_id" readonly="1" />

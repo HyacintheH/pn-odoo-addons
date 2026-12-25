@@ -16,20 +16,25 @@ class PnBooking(models.Model):
     )
 
     @api.model
-    def _web_quote(self, date_from, date_to, adults):
+    def _web_quote(self, date_from, date_to, adults, studio=False):
         """Price of a stay as shown on the website."""
         # The visitors are anonymous, the prices are not theirs to read.
         booking = self.sudo()
         nights = (date_to - date_from).days
         night_price = booking._default_price_night()
         tax = booking.env.ref("pn_base.product_tourist_tax").product_variant_id
-        lodging = nights * night_price
+        supplement = 0.0
+        if studio:
+            supplement = max(booking._studio_price(nights) - nights * night_price, 0.0)
+        lodging = nights * night_price + supplement
         tourist_tax = adults * nights * tax.lst_price
         total = lodging + tourist_tax
         return {
             "nights": nights,
             "night_price": night_price,
             "lodging": lodging,
+            "studio": bool(studio),
+            "studio_supplement": supplement,
             "tourist_tax": tourist_tax,
             "total": total,
             "deposit": round(total * DEPOSIT_PERCENT, 2),

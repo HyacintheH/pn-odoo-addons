@@ -1464,3 +1464,48 @@ msgstr "Logo officiel du meublé de tourisme classé, trois étoiles"
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 msgid "Chèques-Vacances ANCV accepted"
 msgstr "Chèques-Vacances ANCV acceptés"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "House and studio package"
+msgstr "Forfait maison et studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added."
+msgstr "Réservez toute la maison avec le studio. Le prix comprend les nuits, le ménage, les draps et les serviettes ; la taxe de séjour s'ajoute."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "2 nights"
+msgstr "2 nuits"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "3 nights"
+msgstr "3 nuits"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "7 nights"
+msgstr "7 nuits"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Each additional night"
+msgstr "Chaque nuit supplémentaire"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book with the studio"
+msgstr "Réserver avec le studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Add the recording studio (house and studio package, <a href=\"/studio-enregistrement-musique-normandie\" target=\"_blank\">see the studio</a>)."
+msgstr "Ajouter le studio d'enregistrement (forfait maison et studio, <a href=\"/studio-enregistrement-musique-normandie\" target=\"_blank\">voir le studio</a>)."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
+msgstr "{nights} nuits avec le studio d'enregistrement : {lodging} € + {tourist_tax} € de taxe de séjour = {total} €. Ménage, draps et serviettes compris. Acompte à régler aujourd'hui : {deposit} €."

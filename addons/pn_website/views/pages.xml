@@ -548,6 +548,42 @@
                         </div>
                     </div>
                 </section>
+                <section class="pt32 pb32">
+                    <div class="container">
+                        <t t-set="offer" t-value="website.pn_studio_offer()" />
+                        <h2 class="pn-section-title">House and studio package</h2>
+                        <p>Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added.</p>
+                        <div class="pn-studio-prices pb16">
+                            <div style="display:flex;gap:.5rem;">
+                                <div>2 nights</div>
+                                <div>
+                                    <strong t-out="offer['two']" t-options='{"widget": "monetary", "display_currency": website.company_id.currency_id}' />
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:.5rem;">
+                                <div>3 nights</div>
+                                <div>
+                                    <strong t-out="offer['three']" t-options='{"widget": "monetary", "display_currency": website.company_id.currency_id}' />
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:.5rem;">
+                                <div>7 nights</div>
+                                <div>
+                                    <strong t-out="offer['seven']" t-options='{"widget": "monetary", "display_currency": website.company_id.currency_id}' />
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:.5rem;">
+                                <div>Each additional night</div>
+                                <div>
+                                    <strong t-out="offer['extra']" t-options='{"widget": "monetary", "display_currency": website.company_id.currency_id}' />
+                                </div>
+                            </div>
+                        </div>
+                        <p t-if="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'">
+                            <a class="btn btn-primary" href="/reserver">Book with the studio</a>
+                        </p>
+                    </div>
+                </section>
                 <section class="pt48 pb48">
                     <div class="container">
                         <h2 class="pn-section-title">Inspiration needs rest</h2>
@@ -782,11 +818,16 @@
                                     <label for="pn_children" class="form-label">Children</label>
                                     <input id="pn_children" type="number" name="children" class="form-control" value="0" min="0" max="5" />
                                 </div>
+                                <div class="col-12 form-check ms-2">
+                                    <input id="pn_studio" type="checkbox" name="studio" value="1" class="form-check-input" />
+                                    <label for="pn_studio" class="form-check-label">Add the recording studio (house and studio package, <a href="/studio-enregistrement-musique-normandie" target="_blank">see the studio</a>).</label>
+                                </div>
                                 <div class="d-none">
                                     <span id="pn_msg_dates">Please check your dates.</span>
                                     <span id="pn_msg_nights">The minimum stay is two nights.</span>
                                     <span id="pn_msg_guests">The house sleeps six guests at most, with at least one adult.</span>
                                     <span id="pn_msg_unavailable">These dates are not available.</span>
+                                    <span id="pn_msg_price_studio">{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR.</span>
                                     <span id="pn_msg_price">{nights} nights at {night_price} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR.</span>
                                 </div>
                                 <div class="col-12">
@@ -828,15 +869,16 @@
         if (!form.date_from.value || !form.date_to.value) { return; }
         var params = new URLSearchParams({
             date_from: form.date_from.value, date_to: form.date_to.value,
-            adults: form.adults.value, children: form.children.value
+            adults: form.adults.value, children: form.children.value,
+            studio: form.studio.checked ? "1" : "0"
         });
         fetch("/pn/quote?" + params).then(function (r) { return r.json(); }).then(function (q) {
             box.className = q.error ? "alert alert-warning" : "alert alert-info";
             if (q.error) { box.textContent = message(q.error); return; }
-            box.textContent = message("price").replace(/\{(\w+)\}/g, function (m, key) { return q[key]; });
+            box.textContent = message(q.studio ? "price_studio" : "price").replace(/\{(\w+)\}/g, function (m, key) { return q[key]; });
         });
     }
-    ["date_from", "date_to", "adults", "children"].forEach(function (n) {
+    ["date_from", "date_to", "adults", "children", "studio"].forEach(function (n) {
         form[n].addEventListener("change", update);
     });
 })();

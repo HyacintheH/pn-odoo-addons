@@ -5,6 +5,7 @@ SALE_XMLIDS = [
     "product_cleaning_fee",
     "product_tourist_tax",
     "product_linen",
+    "product_studio",
 ]
 PURCHASE_XMLIDS = [
     "product_cleaning_service",

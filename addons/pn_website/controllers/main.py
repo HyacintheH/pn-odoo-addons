@@ -100,7 +100,9 @@ class PnWebsiteBooking(http.Controller):
         error = self._stay_error(start, end, n_adults, n_children)
         if error:
             return request.make_json_response({"error": error})
-        quote = request.env["pn.booking"]._web_quote(start, end, n_adults)
+        quote = request.env["pn.booking"]._web_quote(
+            start, end, n_adults, studio=kw.get("studio") == "1"
+        )
         return request.make_json_response(quote)
 
     @http.route(
@@ -166,6 +168,7 @@ class PnWebsiteBooking(http.Controller):
                         "date_to": end,
                         "adults": adults,
                         "children": children,
+                        "studio": post.get("studio") == "1",
                     }
                 )
                 booking.action_create_quote()
