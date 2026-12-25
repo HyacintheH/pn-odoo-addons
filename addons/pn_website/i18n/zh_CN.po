@@ -1571,3 +1571,28 @@ msgstr "增值税号"
 #: model_terms:ir.ui.view,arch_db:pn_website.legal
 msgid "Contact form"
 msgstr "联系表单"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "The accommodation is well kept, the beds are good, the kitchen well equipped, and we enjoyed the garden, which is absolutely charming. It is in the town centre of Sées, a very pretty town with a few shops. A very good stay. Recommended."
+msgstr "房子维护得很好，床很舒适，厨房设备齐全，我们还享受了非常迷人的花园。住处位于塞镇市中心，小镇很可爱，有几家商店。住得非常愉快，值得推荐。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "A charming, comfortable house in the heart of Sées, perfect for exploring the old town on foot or as a base for the many activities in this part of Normandy. Lots of suggestions of places to visit in the welcome booklet."
+msgstr "位于塞镇中心的迷人舒适住宅，非常适合步行游览古城，也适合作为游玩诺曼底这一地区众多活动的出发点。欢迎手册里有很多游览建议。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "We had an excellent stay in this pretty house, ideally located in Sées. The bedrooms are spacious and comfortable, the house spotless and well equipped."
+msgstr "我们在塞镇这栋位置绝佳的漂亮房子里度过了非常愉快的时光。卧室宽敞舒适，房子一尘不染，设备齐全。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Pleasant stay. Location, layout and cleanliness."
+msgstr "住得很舒适。位置、布局和清洁都很好。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Reviews written in French are shown translated."
+msgstr "法语评价以译文显示。"

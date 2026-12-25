@@ -2,12 +2,19 @@ import re
 
 from odoo.tests import HttpCase, tagged
 
-from ..hooks import EXTRA_LANGUAGES, PAGE_META, enable_extra_languages
+from ..hooks import (
+    EXTRA_LANGUAGES,
+    PAGE_META,
+    enable_extra_languages,
+    set_pages_meta,
+)
 
-# The same in every language: names of places, brands, people and addresses.
+# The same in every language: names (places, brands, languages, licences) and
+# the sample company of a test database.
 SAME_EVERYWHERE = re.compile(
     "Pause Normande|Sées|Airbnb|Booking|Abritel|Hetzner|Elfsight|Carrouges|Céneri"
     "|Rabodanges|Mont-Saint-Michel|Yamaha|Creative Commons|Wikimedia|Roche|RustiK"
+    "|My Company|CC BY|English \\(US\\)|Español|Français|Alençon|Haras national|Le Mans"
 )
 
 
@@ -29,13 +36,15 @@ class TestTranslations(HttpCase):
         super().setUp()
         self.env["res.lang"]._activate_lang("fr_FR")
         enable_extra_languages(self.env)
-        modules = self.env["ir.module.module"].search(
+        modules = self.env["ir.module.module"]
+        modules.search([("state", "=", "installed")])._update_translations(["fr_FR"])
+        modules.search(
             [("name", "in", ["pn_booking", "pn_website"])]
-        )
-        modules._update_translations(["fr_FR", *EXTRA_LANGUAGES], overwrite=True)
+        )._update_translations(["fr_FR", *EXTRA_LANGUAGES], overwrite=True)
         website = self.env.ref("website.default_website")
         for code in ("fr_FR", "en_US"):
             website.language_ids |= self.env["res.lang"]._activate_lang(code)
+        set_pages_meta(self.env)
         self.env["ir.config_parameter"].sudo().set_param("pn_website.booking_open", "1")
 
     def _url_code(self, code):

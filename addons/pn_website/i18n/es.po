@@ -1571,3 +1571,28 @@ msgstr "Número de IVA"
 #: model_terms:ir.ui.view,arch_db:pn_website.legal
 msgid "Contact form"
 msgstr "Formulario de contacto"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "The accommodation is well kept, the beds are good, the kitchen well equipped, and we enjoyed the garden, which is absolutely charming. It is in the town centre of Sées, a very pretty town with a few shops. A very good stay. Recommended."
+msgstr "El alojamiento está bien cuidado, las camas son buenas, la cocina bien equipada y disfrutamos del jardín, que es absolutamente encantador. Está en el centro de Sées, una localidad muy bonita con algunos comercios. Una estancia muy buena. Recomendable."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "A charming, comfortable house in the heart of Sées, perfect for exploring the old town on foot or as a base for the many activities in this part of Normandy. Lots of suggestions of places to visit in the welcome booklet."
+msgstr "Una casa acogedora y cómoda en el corazón de Sées, perfecta para visitar a pie la ciudad antigua o como punto de partida para las numerosas actividades de esta zona de Normandía. Muchas sugerencias de lugares que visitar en el libro de bienvenida."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "We had an excellent stay in this pretty house, ideally located in Sées. The bedrooms are spacious and comfortable, the house spotless and well equipped."
+msgstr "Pasamos una estancia excelente en esta bonita casa, muy bien situada en Sées. Las habitaciones son amplias y cómodas, la casa impecable y bien equipada."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Pleasant stay. Location, layout and cleanliness."
+msgstr "Estancia agradable. Ubicación, distribución y limpieza."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Reviews written in French are shown translated."
+msgstr "Las opiniones escritas en francés se muestran traducidas."

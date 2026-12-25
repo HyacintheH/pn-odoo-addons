@@ -246,28 +246,29 @@
                             <script src="https://elfsightcdn.com/platform.js" async="async" />
                         </t>
                         <t t-else="">
+                        <p class="text-muted small">Reviews written in French are shown translated.</p>
                         <div class="row">
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
-                                    <p>Le logement est bien tenu, bonne literie, cuisine bien équipée et nous avons profité du jardin qui est absolument charmant. Le logement est situé dans le centre-ville de Sées qui est très mignon avec quelques commerces. Très bon séjour. À recommander.</p>
+                                    <p>The accommodation is well kept, the beds are good, the kitchen well equipped, and we enjoyed the garden, which is absolutely charming. It is in the town centre of Sées, a very pretty town with a few shops. A very good stay. Recommended.</p>
                                     <footer>Airbnb, May 2025</footer>
                                 </blockquote>
                             </div>
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
-                                    <p>Charmante et confortable maison au cœur de Sées, parfaite pour visiter à pied la ville ancienne ou comme point de départ pour les nombreuses activités de cette région de Normandie. Beaucoup de suggestions d'endroits à visiter dans le livret d'accueil.</p>
+                                    <p>A charming, comfortable house in the heart of Sées, perfect for exploring the old town on foot or as a base for the many activities in this part of Normandy. Lots of suggestions of places to visit in the welcome booklet.</p>
                                     <footer>Airbnb, July 2025</footer>
                                 </blockquote>
                             </div>
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
-                                    <p>Nous avons passé un excellent séjour dans cette jolie maison idéalement située dans Sées. Les chambres sont spacieuses et confortables, la maison impeccable et bien équipée.</p>
+                                    <p>We had an excellent stay in this pretty house, ideally located in Sées. The bedrooms are spacious and comfortable, the house spotless and well equipped.</p>
                                     <footer>Airbnb, May 2025</footer>
                                 </blockquote>
                             </div>
                             <div class="col-md-6 pb16">
                                 <blockquote class="pn-review">
-                                    <p>Séjour agréable. Emplacement, aménagement et propreté.</p>
+                                    <p>Pleasant stay. Location, layout and cleanliness.</p>
                                     <footer>Booking.com, June 2026</footer>
                                 </blockquote>
                             </div>
