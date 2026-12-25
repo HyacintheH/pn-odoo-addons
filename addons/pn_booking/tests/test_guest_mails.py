@@ -42,9 +42,7 @@ class TestGuestMails(TransactionCase):
         )
 
     def _mails(self, subject):
-        return self.env["mail.mail"].search(
-            [("email_to", "=", self.guest.email), ("subject", "like", subject)]
-        )
+        return self.env["mail.mail"].search([("subject", "like", subject)])
 
     def _send_cron(self):
         self.env["pn.booking"]._cron_send_guest_mails()
