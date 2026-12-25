@@ -12,8 +12,9 @@ class TestGuestMails(TransactionCase):
         super().setUpClass()
         cls.direct = cls.env.ref("pn_booking.channel_direct")
         cls.today = fields.Date.today()
+        cls.env["res.lang"]._activate_lang("fr_FR")
         cls.guest = cls.env["res.partner"].create(
-            {"name": "Camille Testeur", "email": "guest@example.test"}
+            {"name": "Camille Testeur", "email": "guest@example.test", "lang": "fr_FR"}
         )
         cls.cohost = cls.env["res.partner"].create(
             {"name": "Alex Hote", "phone": "+33 1 99 00 00 00"}
