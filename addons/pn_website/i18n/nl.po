@@ -1,0 +1,1551 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* pn_website
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_res_company__pn_registration_number
+msgid "Tourist accommodation registration number"
+msgstr "Registratienummer van de vakantiewoning"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_res_company__pn_registration_number
+msgid ""
+"Number given by the town hall for a furnished tourist accommodation. It is "
+"shown in the legal notice."
+msgstr "Nummer dat het gemeentehuis toekent aan een gemeubileerde vakantiewoning. Het wordt in de juridische vermeldingen getoond."
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_about
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "About"
+msgstr "Het huis"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_activities
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Activities"
+msgstr "Activiteiten"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_studio
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Artist residency"
+msgstr "Artiestenresidentie"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_booking
+msgid "Book"
+msgstr "Boeken"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Book your stay"
+msgstr "Boek uw verblijf"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A bright house a stone's throw from the cathedral of Sées, for a few days in the heart of Normandy."
+msgstr "Een licht huis op een steenworp van de kathedraal van Sées, voor een paar dagen in het hart van Normandië."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The house"
+msgstr "Het huis"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Pause Normande welcomes up to six guests and a baby in three bedrooms. It has a fitted kitchen, a garden, fibre internet, board games and a baby cot on request."
+msgstr "Pause Normande ontvangt tot zes gasten en een baby in drie slaapkamers. Het heeft een ingerichte keuken, een tuin, glasvezelinternet, gezelschapsspellen en op aanvraag een babybedje."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "It is a classified three-star furnished tourist accommodation, a few steps from the cathedral and the shops of Sées."
+msgstr "Het is een met drie sterren geclassificeerde gemeubileerde vakantiewoning, op een paar passen van de kathedraal en de winkels van Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Around Sées"
+msgstr "Rondom Sées"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Between the Parc naturel régional Normandie-Maine, the Haras national du Pin and the Suisse Normande, there is plenty to see within an hour of the house."
+msgstr "Tussen het Regionaal Natuurpark Normandie-Maine, de nationale stoeterij Haras du Pin en Zwitsers Normandië is er binnen een uur van het huis veel te zien."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Discover the activities"
+msgstr "Ontdek de activiteiten"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Book directly"
+msgstr "Rechtstreeks boeken"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Choose your dates, see the price and pay a 30% deposit by card. The balance is paid before your arrival. Holiday vouchers (chèques-vacances ANCV) are accepted: contact us."
+msgstr "Kies uw data, bekijk de prijs en betaal 30% aanbetaling per kaart. Het restbedrag wordt vóór aankomst betaald. Franse vakantiecheques (chèques-vacances ANCV) worden geaccepteerd: neem contact met ons op."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "See availability"
+msgstr "Bekijk de beschikbaarheid"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Sées is a small cathedral city in the Orne, on the edge of the Parc naturel régional Normandie-Maine. It is reached in a few minutes from the A28 and the A88."
+msgstr "Sées is een klein kathedraalstadje in de Orne, aan de rand van het Regionaal Natuurpark Normandie-Maine. Vanaf de A28 en de A88 bent u er in enkele minuten."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "The house has three bedrooms, a fitted kitchen, a garden, fibre internet, board games and a baby cot on request. Bed linen and towels are included."
+msgstr "Het huis heeft drie slaapkamers, een ingerichte keuken, een tuin, glasvezelinternet, gezelschapsspellen en op aanvraag een babybedje. Bedlinnen en handdoeken zijn inbegrepen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "We are happy to help you plan your stay: ask us for our favourite places."
+msgstr "We helpen u graag uw verblijf te plannen: vraag ons naar onze favoriete plekken."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "In Sées, start with the Gothic cathedral and the basilica, then walk to the abbey church and the town parks."
+msgstr "Begin in Sées met de gotische kathedraal en de basiliek en wandel dan naar de abdijkerk en de stadsparken."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away."
+msgstr "Verder weg biedt het Regionaal Natuurpark Normandie-Maine wandel- en fietsroutes. Gezinnen genieten van Parc RustiK en paardenliefhebbers van de Haras national du Pin. Zwitsers Normandië ligt op ongeveer een uur."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project."
+msgstr "Het huis ontvangt ook muzikanten: ter plaatse is een direct te gebruiken opnamestudio met apparatuur beschikbaar, voor een verblijf dat helemaal in het teken van uw project staat."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Contact us to prepare your residency"
+msgstr "Neem contact op om uw residentie voor te bereiden"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Frequently asked questions"
+msgstr "Veelgestelde vragen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How many people can the house sleep?"
+msgstr "Voor hoeveel personen is het huis geschikt?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Six guests and a baby, in three bedrooms: two with a queen-size double bed and one with two single beds. A baby cot is available on request."
+msgstr "Zes gasten en een baby, in drie slaapkamers: twee met een queensize tweepersoonsbed en één met twee eenpersoonsbedden. Een babybedje is op aanvraag beschikbaar."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How do I book and pay?"
+msgstr "Hoe boek en betaal ik?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Choose your dates on the booking page and pay a 30% deposit by card. The balance is due before your arrival."
+msgstr "Kies uw data op de boekingspagina en betaal 30% aanbetaling per kaart. Het restbedrag moet vóór aankomst betaald zijn."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Do you accept holiday vouchers?"
+msgstr "Accepteert u vakantiecheques?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Yes, chèques-vacances ANCV are accepted. Contact us to arrange the payment."
+msgstr "Ja, chèques-vacances ANCV worden geaccepteerd. Neem contact met ons op om de betaling te regelen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Is the tourist tax included?"
+msgstr "Is de toeristenbelasting inbegrepen?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "It is added to the price per adult and per night, and paid to the municipality. Minors are exempt."
+msgstr "Ze wordt per volwassene en per nacht bij de prijs opgeteld en aan de gemeente afgedragen. Minderjarigen zijn vrijgesteld."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "How do I reach the house?"
+msgstr "Hoe bereik ik het huis?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Sées is a few minutes from the A28 and the A88. The access details are sent to you before your arrival."
+msgstr "Sées ligt op enkele minuten van de A28 en de A88. De toegangsgegevens ontvangt u vóór uw aankomst."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Legal notice"
+msgstr "Juridische vermeldingen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Hosting: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, +49 9831 505-0."
+msgstr "Hosting: Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Duitsland, +49 9831 505-0."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Rental terms"
+msgstr "Huurvoorwaarden"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Booking and payment"
+msgstr "Boeking en betaling"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "A booking is confirmed when the 30% deposit is paid. The balance is paid before arrival. Prices are in euros; the tourist tax is added per adult and per night."
+msgstr "Een boeking is bevestigd zodra de aanbetaling van 30% is voldaan. Het restbedrag wordt vóór aankomst betaald. De prijzen zijn in euro's; de toeristenbelasting komt er per volwassene en per nacht bij."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Cancellation"
+msgstr "Annulering"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "The cancellation conditions are those displayed at the time of booking and in the confirmation e-mail."
+msgstr "De annuleringsvoorwaarden zijn die welke bij het boeken en in de bevestigingsmail worden vermeld."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Stay"
+msgstr "Verblijf"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "The house is rented for up to six guests and a baby. Arrival and departure times are given in the arrival e-mail. Pets, parties and smoking inside are not allowed unless agreed in advance."
+msgstr "Het huis wordt verhuurd voor maximaal zes gasten en een baby. De aankomst- en vertrektijden staan in de aankomstmail. Huisdieren, feesten en binnen roken zijn niet toegestaan, tenzij vooraf afgesproken."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "Disputes"
+msgstr "Geschillen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.terms
+msgid "These terms are governed by French law. In case of dispute, you can contact a consumer mediator before going to court."
+msgstr "Op deze voorwaarden is Frans recht van toepassing. Bij een geschil kunt u een consumentenbemiddelaar inschakelen voordat u naar de rechter gaat."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Privacy and cookies"
+msgstr "Privacy en cookies"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Data we collect"
+msgstr "Gegevens die we verzamelen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "To handle your booking we keep your name, e-mail address, phone number and the details of your stay. Payments are processed by Stripe: we never see your card number."
+msgstr "Om uw boeking te verwerken bewaren we uw naam, e-mailadres, telefoonnummer en de gegevens van uw verblijf. Betalingen worden verwerkt door Stripe: uw kaartnummer zien we nooit."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Use and retention"
+msgstr "Gebruik en bewaartermijn"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Your data is used only to manage your stay, to meet our accounting obligations and to contact you about your booking. It is kept for the legal retention periods and never sold."
+msgstr "Uw gegevens worden alleen gebruikt om uw verblijf te beheren, aan onze boekhoudkundige verplichtingen te voldoen en contact met u op te nemen over uw boeking. Ze worden gedurende de wettelijke termijnen bewaard en nooit verkocht."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Your rights"
+msgstr "Uw rechten"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "You can ask to access, correct or delete your data by writing to us through the contact page."
+msgstr "U kunt inzage, correctie of verwijdering van uw gegevens vragen door ons via de contactpagina te schrijven."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "Cookies"
+msgstr "Cookies"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "This site only uses technical cookies needed for its operation. It has no advertising or audience tracking."
+msgstr "Deze site gebruikt alleen technisch noodzakelijke cookies. Er is geen reclame en geen bezoekersregistratie."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Online booking opens soon. Meanwhile you can book through one of our partner platforms, or contact us for a direct booking."
+msgstr "Online boeken kan binnenkort. Intussen kunt u boeken via een van onze partnerplatforms, of contact met ons opnemen voor een rechtstreekse boeking."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Contact: <a href=\"/contactus\">contact form</a>."
+msgstr "Contact: <a href=\"/contactus\">contactformulier</a>."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Contact us"
+msgstr "Neem contact op"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Furnished tourist accommodation a stone's throw from the cathedral of Sées."
+msgstr "Gemeubileerde vakantiewoning op een steenworp van de kathedraal van Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "FAQ"
+msgstr "Veelgestelde vragen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "These dates are no longer available. Please choose other dates."
+msgstr "Deze data zijn niet meer beschikbaar. Kies andere data."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please check your dates."
+msgstr "Controleer uw data."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "The minimum stay is two nights."
+msgstr "Het minimumverblijf is twee nachten."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "The house sleeps six guests at most, with at least one adult."
+msgstr "Het huis biedt plaats aan maximaal zes gasten, onder wie minstens één volwassene."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please enter your name and a valid e-mail address."
+msgstr "Vul uw naam en een geldig e-mailadres in."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please accept the rental terms."
+msgstr "Ga akkoord met de huurvoorwaarden."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "A booking is already waiting for its payment with this e-mail address. Please finish it or try again in an hour."
+msgstr "Voor dit e-mailadres wacht al een boeking op betaling. Rond die af of probeer het over een uur opnieuw."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your request could not be processed. Please try again or contact us."
+msgstr "Uw aanvraag kon niet worden verwerkt. Probeer het opnieuw of neem contact met ons op."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates and pay a 30% deposit by card to confirm your stay. Your dates are kept for one hour while you pay."
+msgstr "Kies uw data en betaal 30% aanbetaling per kaart om uw verblijf te bevestigen. Uw data worden tijdens de betaling een uur voor u vastgehouden."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Arrival"
+msgstr "Aankomst"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Departure"
+msgstr "Vertrek"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Adults"
+msgstr "Volwassenen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Children"
+msgstr "Kinderen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your first name"
+msgstr "Uw voornaam"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your last name"
+msgstr "Uw achternaam"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your e-mail"
+msgstr "Uw e-mailadres"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your phone (optional)"
+msgstr "Uw telefoonnummer (optioneel)"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Continue to payment"
+msgstr "Doorgaan naar betaling"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "These dates are not available."
+msgstr "Deze data zijn niet beschikbaar."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "{nights} nights at {night_price} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
+msgstr "{nights} nachten à {night_price} € + {tourist_tax} € toeristenbelasting = {total} €. Eindschoonmaak, bedlinnen en handdoeken inbegrepen. Vandaag te betalen aanbetaling: {deposit} €."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates to see the price."
+msgstr "Kies uw data om de prijs te zien."
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_pn_booking__hold_until
+msgid "Hold Until"
+msgstr "Vastgehouden tot"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_pn_booking__hold_until
+msgid "A booking made on the website keeps its dates until then; if the deposit is not paid by then the dates are released."
+msgstr "Een boeking via de website houdt de data tot dat moment vast; is de aanbetaling dan niet voldaan, dan worden de data weer vrijgegeven."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Three bedrooms"
+msgstr "Drie slaapkamers"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Fitted kitchen"
+msgstr "Ingerichte keuken"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Garden"
+msgstr "Tuin"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Fibre internet"
+msgstr "Glasvezelinternet"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The fitted kitchen"
+msgstr "De ingerichte keuken"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "A bedroom"
+msgstr "Een slaapkamer"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Another bedroom"
+msgstr "Nog een slaapkamer"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The cathedral of Sées seen from the park"
+msgstr "De kathedraal van Sées, gezien vanuit het park"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "An old street of Sées"
+msgstr "Een oude straat in Sées"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The forest"
+msgstr "Het bos"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The Haras national du Pin"
+msgstr "De Haras national du Pin"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Horse lovers should not miss the Haras national du Pin, the 'Versailles of the horse'."
+msgstr "Paardenliefhebbers mogen de Haras national du Pin, het 'Versailles van het paard', niet missen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio desk"
+msgstr "De studiotafel"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Guitar and armchair"
+msgstr "Gitaar en fauteuil"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio lounge corner"
+msgstr "De zithoek van de studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Our services"
+msgstr "Onze voorzieningen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "High-speed fibre Wi-Fi to stay connected."
+msgstr "Snelle glasvezelwifi om verbonden te blijven."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Quality comfort"
+msgstr "Kwaliteitscomfort"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Enjoy a peaceful night in comfortable, fully furnished bedrooms."
+msgstr "Geniet van een rustige nacht in comfortabele, volledig ingerichte slaapkamers."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The kitchen is fully equipped: hob, fan oven, dishwasher..."
+msgstr "De keuken is volledig uitgerust: kookplaat, heteluchtoven, vaatwasser..."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Garage and garden"
+msgstr "Garage en tuin"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "The garden is a haven of peace in the town centre. The garage stores bikes and motorbikes."
+msgstr "De tuin is een oase van rust in het centrum. In de garage staan fietsen en motoren veilig."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Our bedrooms"
+msgstr "Onze slaapkamers"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Each bedroom has wardrobes, cupboards and bedside tables, and its own touches: bookshelves, board games..."
+msgstr "Elke slaapkamer heeft kledingkasten, opbergkasten en nachtkastjes, en een eigen karakter: boekenplanken, gezelschapsspellen..."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A warm welcome"
+msgstr "Een warm welkom"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Enjoy a friendly atmosphere and personal service."
+msgstr "Geniet van een vriendelijke sfeer en persoonlijke service."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Ideal location"
+msgstr "Ideale ligging"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Close to the main sights and everyday shops of the town centre."
+msgstr "Dicht bij de belangrijkste bezienswaardigheden en de winkels van het centrum."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Or book through your favourite platform:"
+msgstr "Of boek via uw favoriete platform:"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Personal advice"
+msgstr "Persoonlijk advies"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "We are happy to recommend the best places to visit, restaurants to try and activities not to miss during your stay."
+msgstr "We raden u graag de mooiste plekken, restaurants en activiteiten voor uw verblijf aan."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "House equipment"
+msgstr "Uitrusting van het huis"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Cleaning, bed linen and towels are included."
+msgstr "Eindschoonmaak, bedlinnen en handdoeken zijn inbegrepen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Fibre internet access"
+msgstr "Glasvezelinternet"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Television"
+msgstr "Televisie"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Games console"
+msgstr "Spelcomputer"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "DVD / Blu-ray player"
+msgstr "Dvd-/blu-rayspeler"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Board games"
+msgstr "Gezelschapsspellen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Bluetooth speaker"
+msgstr "Bluetoothspeaker"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Coffee maker"
+msgstr "Koffiezetapparaat"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Dishwasher"
+msgstr "Vaatwasser"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Washing machine"
+msgstr "Wasmachine"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Garage for motorbikes and bikes"
+msgstr "Garage voor motoren en fietsen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Garden table and chairs"
+msgstr "Tuintafel en -stoelen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Garden loungers"
+msgstr "Ligstoelen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Baby cot on request"
+msgstr "Babybedje op aanvraag"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Desks"
+msgstr "Bureaus"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Bed linen"
+msgstr "Bedlinnen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Towels"
+msgstr "Handdoeken"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Soap"
+msgstr "Zeep"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Vacuum cleaner"
+msgstr "Stofzuiger"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Customer reviews"
+msgstr "Beoordelingen van gasten"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Extracts from reviews published on our listings. Choose your favourite platform and enjoy a stay in the Normandie-Maine natural park."
+msgstr "Fragmenten uit beoordelingen op onze advertenties. Kies uw favoriete platform en geniet van een verblijf in het natuurpark Normandie-Maine."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Airbnb, May 2025"
+msgstr "Airbnb, mei 2025"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Airbnb, July 2025"
+msgstr "Airbnb, juli 2025"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.about
+msgid "Booking.com, June 2026"
+msgstr "Booking.com, juni 2026"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "To see in Sées"
+msgstr "Te zien in Sées"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Notre-Dame Cathedral"
+msgstr "Notre-Damekathedraal"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The majestic Gothic cathedral is the historic heart of the town. Built between the 12th and 13th centuries, it impresses with its height, its two slender spires and its stunning stained glass. Do not miss the monumental organ and the choir windows. A guided tour is often offered."
+msgstr "De majestueuze gotische kathedraal is het historische hart van de stad. Ze werd tussen de 12e en 13e eeuw gebouwd en maakt indruk door haar hoogte, haar twee slanke torenspitsen en haar prachtige glas-in-loodramen. Mis het monumentale orgel en de koorramen niet. Vaak is er een rondleiding."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Basilica of the Immaculate Conception"
+msgstr "Basiliek van de Onbevlekte Ontvangenis"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The neo-Gothic basilica, a few steps from the centre, is another religious jewel of Sées, known for its slender architecture and peaceful atmosphere."
+msgstr "De neogotische basiliek, op een paar passen van het centrum, is nog een religieus juweel van Sées, bekend om haar slanke architectuur en vredige sfeer."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Departmental museum of religious art"
+msgstr "Departementaal museum voor religieuze kunst"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "This small museum, in the former grand seminary, shows an exceptional collection of sacred art: reliquaries, old manuscripts, liturgical ornaments."
+msgstr "Dit kleine museum in het voormalige grootseminarie toont een bijzondere collectie gewijde kunst: reliekhouders, oude handschriften, liturgische versieringen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Saint-Martin Abbey Church"
+msgstr "Abdijkerk Saint-Martin"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A former Benedictine monastery, now partly in ruins, bears witness to the religious importance of Sées in the Middle Ages. The place is full of serenity."
+msgstr "Een voormalig benedictijnenklooster, nu deels een ruïne, getuigt van het religieuze belang van Sées in de middeleeuwen. De plek straalt rust uit."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Episcopal Palace"
+msgstr "Bisschoppelijk paleis"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Next to the cathedral, this majestic building once housed the bishops of Sées. It is now a diocesan centre and exhibition space, and its gardens can be visited."
+msgstr "Naast de kathedraal woonden in dit majestueuze gebouw ooit de bisschoppen van Sées. Het is nu een diocesaan centrum en expositieruimte, en de tuinen zijn te bezoeken."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Medieval streets"
+msgstr "Middeleeuwse straatjes"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Stroll along the cobbled lanes to admire the half-timbered houses and old façades. Do not miss the rue de la République and its shops, and the market square."
+msgstr "Slenter door de geplaveide steegjes en bewonder de vakwerkhuizen en oude gevels. Mis de rue de la République met haar winkels en het marktplein niet."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Parks and gardens"
+msgstr "Parken en tuinen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The Argentré park, the Pré Humide park, which shows the importance of wetlands and has play areas for children, and the arboretum are perfect for a walk or a break in the middle of the town."
+msgstr "Het park Argentré, het park Pré Humide, dat het belang van natte gebieden laat zien en speelplekken voor kinderen heeft, en het arboretum zijn ideaal voor een wandeling of een pauze midden in de stad."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Further afield"
+msgstr "Verder weg"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Normandie-Maine Regional Natural Park"
+msgstr "Regionaal Natuurpark Normandie-Maine"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Sées lies at the gates of this preserved territory spread over four departments: dense forests such as the Écouves forest, hills and hedged farmland, rivers and ponds. Walks and cycling on marked trails, wildlife watching, picturesque villages and rural heritage."
+msgstr "Sées ligt aan de poorten van dit beschermde gebied, verspreid over vier departementen: dichte bossen zoals het bos van Écouves, heuvels en een landschap met houtwallen, rivieren en vijvers. Wandelen en fietsen op bewegwijzerde routes, wild spotten, schilderachtige dorpen en landelijk erfgoed."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "RustiK Park"
+msgstr "RustiK-park"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A medieval-fantasy immersion park at Chailloué, near Sées, opened in 2021 on nearly 40 hectares of forest. Visitors in costume take part in interactive quests suited to all ages."
+msgstr "Een middeleeuws-fantastisch belevingspark in Chailloué, bij Sées, in 2021 geopend op bijna 40 hectare bos. Verklede bezoekers doen mee aan interactieve avonturen voor alle leeftijden."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Haras national du Pin"
+msgstr "Nationale stoeterij Haras du Pin"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "About 30 km from Sées, founded in 1715 on the orders of Louis XIV, the oldest and most prestigious national stud of France is nicknamed the 'Versailles of the horse' for its classical architecture."
+msgstr "Op ongeveer 30 km van Sées, in 1715 gesticht op bevel van Lodewijk XIV: de oudste en meest prestigieuze nationale stoeterij van Frankrijk heet om haar klassieke architectuur het 'Versailles van het paard'."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Suisse Normande"
+msgstr "Zwitsers Normandië"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A picturesque region of hills, gorges and deep valleys around the Roche d'Oëtre, part of the regional park. Hiking, kayaking on the Rouvre, climbing, the Rouvre gorges and the village of Clécy."
+msgstr "Een schilderachtige streek met heuvels, kloven en diepe dalen rond de rots Roche d'Oëtre, deel van het regionale park. Wandelen, kajakken op de Rouvre, klimmen, de kloven van de Rouvre en het dorp Clécy."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The Suisse Normande"
+msgstr "Zwitsers Normandië"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Plug and play"
+msgstr "Inpluggen en spelen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Concentrate on the music: the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session."
+msgstr "Concentreer u op de muziek: de akoestiek is al geregeld. Sluit uw computer aan, pak uw microfoons en instrumenten en begin uw sessie."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The workspace"
+msgstr "De werkruimte"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio has a control room and an isolated recording booth."
+msgstr "De studio heeft een regiekamer en een geïsoleerde opnamecabine."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Equipment on site"
+msgstr "Apparatuur ter plaatse"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Yamaha HS7 monitoring speakers"
+msgstr "Yamaha HS7-studiomonitors"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Recording booth"
+msgstr "Opnamecabine"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Large desk"
+msgstr "Groot bureau"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Headphone amplifier"
+msgstr "Hoofdtelefoonversterker"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "XLR cables"
+msgstr "XLR-kabels"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Computer screen"
+msgstr "Computerscherm"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Power strips and extension leads"
+msgstr "Stekkerdozen en verlengsnoeren"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Guitar stool"
+msgstr "Gitaarkruk"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Chairs and armchairs"
+msgstr "Stoelen en fauteuils"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Music stand"
+msgstr "Muziekstandaard"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "To slip into your suitcase"
+msgstr "Mee in uw koffer"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Your computer with your usual DAW"
+msgstr "Uw computer met uw gebruikelijke DAW"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Your sound card or audio interface"
+msgstr "Uw geluidskaart of audio-interface"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Your microphones and headphones"
+msgstr "Uw microfoons en hoofdtelefoons"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Your instruments (there is room for a drum kit)"
+msgstr "Uw instrumenten (er is plaats voor een drumstel)"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Inspiration needs rest"
+msgstr "Inspiratie heeft rust nodig"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Between two vocal takes or a long mixing session, enjoy the comfort of the whole house: a fully equipped kitchen, a lounge to debrief your demos, comfortable bedrooms and a large garden. It is the ideal place for a band, a producer and singer duo, or a solo creative retreat."
+msgstr "Tussen twee zangopnames of een lange mixsessie geniet u van het comfort van het hele huis: een volledig uitgeruste keuken, een woonkamer om uw demo's te bespreken, comfortabele slaapkamers en een grote tuin. De ideale plek voor een band, een duo van producer en zanger, of een creatieve retraite in uw eentje."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Ready to block your studio dates? Contact us to discuss your music project and plan your visit."
+msgstr "Klaar om uw studiodata vast te leggen? Neem contact op om uw muziekproject te bespreken en uw bezoek te plannen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "What are your rates?"
+msgstr "Wat zijn uw tarieven?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Our rates depend on the season and the length of your stay. The booking page shows the price of your dates. Cleaning, bed linen and towels are included."
+msgstr "Onze tarieven hangen af van het seizoen en de duur van uw verblijf. De boekingspagina toont de prijs voor uw data. Eindschoonmaak, bedlinnen en handdoeken zijn inbegrepen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "What equipment is in the bedrooms?"
+msgstr "Wat is er in de slaapkamers?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "All bedrooms have quality bedding, wardrobes, cupboards and bedside tables."
+msgstr "Alle slaapkamers hebben goede bedden, kledingkasten, opbergkasten en nachtkastjes."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Can we bring our pet?"
+msgstr "Mogen we ons huisdier meenemen?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Unfortunately pets are not accepted."
+msgstr "Huisdieren zijn helaas niet toegestaan."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "What is provided?"
+msgstr "Wat is er aanwezig?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.faq
+msgid "Bed linen, towels and soap are provided. See the full list on the About page."
+msgstr "Bedlinnen, handdoeken en zeep zijn aanwezig. De volledige lijst staat op de pagina 'Het huis'."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Did you know?"
+msgstr "Wist u dat?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "To make your getaways even smoother, Pause Normande accepts chèques-vacances (ANCV). We look forward to welcoming you!"
+msgstr "Om uw uitje nog makkelijker te maken accepteert Pause Normande chèques-vacances (ANCV). We verwelkomen u graag!"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Where to find us"
+msgstr "Waar u ons vindt"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Sées sits at the crossroads of two major motorways: the A28 between Rouen and Le Mans, and the A88 from Falaise."
+msgstr "Sées ligt op het kruispunt van twee grote snelwegen: de A28 tussen Rouen en Le Mans, en de A88 vanaf Falaise."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Rouen: 1 h 15"
+msgstr "Rouen: 1 u 15"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Caen: 1 h"
+msgstr "Caen: 1 u"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Le Mans: 45 min"
+msgstr "Le Mans: 45 min"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Paris: 2 h 15 (via the A28 and the A11)"
+msgstr "Parijs: 2 u 15 (via de A28 en de A11)"
+
+#. module: pn_website
+#. odoo-python
+#: code:addons/pn_website/models/website.py:0
+msgid "Furnished tourist accommodation close to the cathedral of Sées, Normandy."
+msgstr "Gemeubileerde vakantiewoning vlak bij de kathedraal van Sées, Normandië."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Along the Orne and the Suisse Normande"
+msgstr "Langs de Orne en Zwitsers Normandië"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Within about an hour of the house, the Orne keeps some of its most beautiful landscapes and villages."
+msgstr "Binnen ongeveer een uur van het huis bewaart de Orne enkele van haar mooiste landschappen en dorpen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Photo credits"
+msgstr "Fotoverantwoording"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "Photographs from Wikimedia Commons, shared under the Creative Commons BY-SA licence:"
+msgstr "Foto's van Wikimedia Commons, gedeeld onder de licentie Creative Commons BY-SA:"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A rocky viewpoint above the Rouvre gorge, in the heart of the Suisse Normande. Marked trails lead to wide views over the wooded valley. Allow just over an hour from Sées."
+msgstr "Een rotsachtig uitzichtpunt boven de kloof van de Rouvre, in het hart van Zwitsers Normandië. Bewegwijzerde paden leiden naar weidse uitzichten over het beboste dal. Reken op iets meer dan een uur vanaf Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "View of the wooded gorge from the Roche d'Oëtre"
+msgstr "Uitzicht op de beboste kloof vanaf de Roche d'Oëtre"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A moated château of brick and stone built between the 14th and 17th centuries, in the Normandie-Maine regional park. Visit the rooms and stroll in the gardens. Less than an hour from Sées."
+msgstr "Een waterkasteel van baksteen en natuursteen, gebouwd tussen de 14e en 17e eeuw, in het natuurpark Normandie-Maine. Bezoek de zalen en wandel door de tuinen. Minder dan een uur van Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The moat and brick towers of the Château de Carrouges"
+msgstr "De slotgracht en bakstenen torens van het kasteel van Carrouges"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A village of stone houses on the banks of the Sarthe, listed among the Plus Beaux Villages de France and long loved by painters. Visit the chapel and its medieval frescoes. Less than an hour from Sées."
+msgstr "Een dorp met stenen huizen aan de oever van de Sarthe, erkend als een van de 'Mooiste dorpen van Frankrijk' en al lang geliefd bij schilders. Bezoek de kapel met haar middeleeuwse fresco's. Minder dan een uur van Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The stone bridge over the Sarthe at Saint-Céneri-le-Gérei"
+msgstr "De stenen brug over de Sarthe in Saint-Céneri-le-Gérei"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "A lake on the Orne, created by a dam in the 1960s and surrounded by woods. A swimming area and walking trails make it a pleasant break in summer. Allow just over an hour from Sées."
+msgstr "Een meer op de Orne, in de jaren 1960 ontstaan door een stuwdam en omgeven door bossen. Een zwemplek en wandelpaden maken het in de zomer een aangename tussenstop. Reken op iets meer dan een uur vanaf Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "The swimming area of the Rabodanges lake"
+msgstr "De zwemplek van het meer van Rabodanges"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Book direct: no platform fees."
+msgstr "Rechtstreeks boeken: geen platformkosten."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Why book direct?"
+msgstr "Waarom rechtstreeks boeken?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "No platform fees"
+msgstr "Geen platformkosten"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "You book with us, with no service fees added by an intermediary."
+msgstr "U boekt bij ons, zonder servicekosten van een tussenpersoon."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Direct contact"
+msgstr "Rechtstreeks contact"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A question, a late arrival, some advice: we answer personally, within 24 hours."
+msgstr "Een vraag, een late aankomst, een tip: we antwoorden persoonlijk, binnen 24 uur."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Holiday vouchers accepted"
+msgstr "Vakantiecheques geaccepteerd"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Pay with chèques-vacances (ANCV): contact us to arrange it."
+msgstr "Betaal met chèques-vacances (ANCV): neem contact met ons op om het te regelen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Questions? We reply within 24 hours."
+msgstr "Vragen? We antwoorden binnen 24 uur."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Call us"
+msgstr "Bel ons"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.contactus_extra
+msgid "Quick contact"
+msgstr "Snel contact"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+msgid "Write to us on WhatsApp"
+msgstr "Schrijf ons via WhatsApp"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.footer_custom_pn
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "A weekend in Normandy"
+msgstr "Een weekend in Normandië"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Sées is a good base for a weekend: the town itself, then Alençon, the Perche and, for a long day out, the Mont-Saint-Michel."
+msgstr "Sées is een goede uitvalsbasis voor een weekend: de stad zelf, dan Alençon, de Perche en, voor een lange dagtocht, de Mont-Saint-Michel."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Sées, on foot"
+msgstr "Sées te voet"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Start from the house: the Gothic cathedral, the old streets, the parks and the museum of religious art are all within walking distance."
+msgstr "Begin bij het huis: de gotische kathedraal, de oude straatjes, de parken en het museum voor religieuze kunst liggen allemaal op loopafstand."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "See what to do in Sées"
+msgstr "Bekijk wat er te doen is in Sées"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Alençon"
+msgstr "Alençon"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "The prefecture of the Orne, about 25 minutes from Sées by car. It is known for its lace, a craft listed by UNESCO as intangible cultural heritage, and has a museum of fine arts and lace, a Gothic basilica and a pleasant old centre."
+msgstr "De hoofdstad van de Orne, ongeveer 25 minuten rijden van Sées. De stad staat bekend om haar kant, een ambacht dat UNESCO als immaterieel cultureel erfgoed erkent, en heeft een museum voor schone kunsten en kant, een gotische basiliek en een gezellig oud centrum."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "The Perche"
+msgstr "De Perche"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "To the east, the Parc naturel régional du Perche: hedged farmland, manor houses and forests, with the small towns of Mortagne-au-Perche and Bellême. Allow about 45 minutes from Sées."
+msgstr "In het oosten ligt het Regionaal Natuurpark Perche: houtwallen, landhuizen en bossen, met de stadjes Mortagne-au-Perche en Bellême. Reken op ongeveer 45 minuten vanaf Sées."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "Mont-Saint-Michel"
+msgstr "Mont-Saint-Michel"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "A long day trip, roughly two hours by car each way. Leave early and plan time for the abbey and the bay."
+msgstr "Een lange dagtocht, ongeveer twee uur rijden per richting. Vertrek vroeg en neem de tijd voor de abdij en de baai."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.activities
+msgid "More ideas: a weekend in Normandy"
+msgstr "Meer ideeën: een weekend in Normandië"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Available"
+msgstr "Beschikbaar"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Not available"
+msgstr "Niet beschikbaar"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Alençon, lace and old streets"
+msgstr "Alençon, kant en oude straatjes"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Alençon is the prefecture of the Orne, about 25 minutes from Sées by car. It is an easy half-day or day trip."
+msgstr "Alençon is de hoofdstad van de Orne, ongeveer 25 minuten rijden van Sées. Een makkelijke uitstap van een halve of hele dag."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Lace"
+msgstr "Kant"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Alençon lace (point d'Alençon) is a needle-lace craft listed by UNESCO as intangible cultural heritage. The museum of fine arts and lace tells its history and shows beautiful pieces."
+msgstr "De kant van Alençon (point d'Alençon) is een naaldkant die UNESCO als immaterieel cultureel erfgoed erkent. Het museum voor schone kunsten en kant vertelt de geschiedenis en toont prachtige stukken."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "In the town"
+msgstr "In de stad"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Stroll through the old centre and visit the Gothic Notre-Dame basilica. Alençon is also the birthplace of Saint Thérèse of Lisieux, and her family home can be visited."
+msgstr "Slenter door het oude centrum en bezoek de gotische Notre-Damebasiliek. Alençon is ook de geboorteplaats van de heilige Theresia van Lisieux, wier ouderlijk huis te bezoeken is."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Good to know"
+msgstr "Goed om te weten"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+msgid "Opening days of museums and sites vary: check them before you go."
+msgstr "De openingsdagen van musea en bezienswaardigheden verschillen: controleer ze voor vertrek."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Check the availability"
+msgstr "Controleer de beschikbaarheid"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Ask us about your stay"
+msgstr "Stel ons uw vraag over uw verblijf"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.alencon
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Back to the weekend ideas"
+msgstr "Terug naar de weekendideeën"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "The Perche, manors and forests"
+msgstr "De Perche, landhuizen en bossen"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "East of Sées, the Perche is a countryside of hedged fields, forests and manor houses, protected as a regional nature park. Allow about 45 minutes by car."
+msgstr "Ten oosten van Sées ligt de Perche, een landschap van velden met houtwallen, bossen en landhuizen, beschermd als regionaal natuurpark. Reken op ongeveer 45 minuten met de auto."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Small towns"
+msgstr "Kleine stadjes"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Mortagne-au-Perche, the historic capital of the Perche, and Bellême, with its old streets and its forest, are pleasant places for a stroll and a lunch."
+msgstr "Mortagne-au-Perche, de historische hoofdstad van de Perche, en Bellême, met zijn oude straatjes en zijn bos, zijn fijne plekken om te wandelen en te lunchen."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Outdoors"
+msgstr "In de natuur"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Walking and cycling routes cross the park, and its manors and farms are a pleasure to discover by car."
+msgstr "Wandel- en fietsroutes doorkruisen het park, en de landhuizen en boerderijen zijn mooi om met de auto te ontdekken."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.perche
+msgid "Plan a full day and book your lunch in advance in the high season."
+msgstr "Trek er een hele dag voor uit en reserveer in het hoogseizoen uw lunch vooraf."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "A day at the Mont-Saint-Michel"
+msgstr "Een dag op de Mont-Saint-Michel"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "The Mont-Saint-Michel is roughly two hours by car from Sées, each way. It is a long day, but one you will remember."
+msgstr "De Mont-Saint-Michel ligt ongeveer twee uur rijden van Sées, per richting. Een lange dag, maar een die u zich zult herinneren."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Before you go"
+msgstr "Voor u vertrekt"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Leave early to avoid the crowds, and check the tide times, the parking and the shuttle on the official website."
+msgstr "Vertrek vroeg om de drukte te vermijden en controleer de getijden, het parkeren en de pendelbus op de officiële website."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "On site"
+msgstr "Ter plaatse"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "Allow time for the abbey, the ramparts and a walk in the bay. Wear good shoes: the streets are steep."
+msgstr "Neem de tijd voor de abdij, de stadsmuren en een wandeling in de baai. Draag goede schoenen: de straatjes zijn steil."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "A shorter option"
+msgstr "Een korter alternatief"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.mont_saint_michel
+msgid "If two hours on the road is too much, the Suisse Normande and the Orne valley are much closer."
+msgstr "Is twee uur rijden te veel, dan liggen Zwitsers Normandië en het dal van de Orne veel dichterbij."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "More about Alençon"
+msgstr "Meer over Alençon"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "More about the Perche"
+msgstr "Meer over de Perche"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.weekend
+msgid "More about the Mont-Saint-Michel"
+msgstr "Meer over de Mont-Saint-Michel"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Previous months"
+msgstr "Vorige maanden"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Next months"
+msgstr "Volgende maanden"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Classified three-star furnished tourist accommodation"
+msgstr "Met drie sterren geclassificeerde gemeubileerde vakantiewoning"
+
+#. module: pn_website
+#: model:ir.model.fields,field_description:pn_website.field_res_company__pn_reviews_widget_id
+msgid "Reviews widget ID"
+msgstr "ID van de beoordelingenwidget"
+
+#. module: pn_website
+#: model:ir.model.fields,help:pn_website.field_res_company__pn_reviews_widget_id
+msgid ""
+"Identifier of the Elfsight reviews widget (the part after 'elfsight-app-' in "
+"its embed code). When set, the widget replaces the review extracts of the "
+"website."
+msgstr "Kenmerk van de Elfsight-beoordelingenwidget (het deel na 'elfsight-app-' in de insluitcode). Indien ingevuld, vervangt de widget de beoordelingsfragmenten van de website."
+
+#. module: pn_website
+#: code:addons/pn_website/models/res_company.py:0
+msgid "The reviews widget ID looks like 1a2b3c4d-1234-abcd-..."
+msgstr "Het ID van de beoordelingenwidget ziet eruit als 1a2b3c4d-1234-abcd-..."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "This site uses technical cookies needed for its operation. It has no advertising or audience tracking of its own."
+msgstr "Deze site gebruikt technisch noodzakelijke cookies. Hij heeft zelf geen reclame of bezoekersregistratie."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.privacy
+msgid "The About page shows customer reviews through a widget provided by Elfsight. When you open this page, your browser loads the widget from Elfsight servers, which receive your IP address and browser details and may set cookies. See the Elfsight privacy policy for details."
+msgstr "De pagina 'Het huis' toont beoordelingen van gasten via een widget van Elfsight. Wanneer u deze pagina opent, laadt uw browser de widget van de servers van Elfsight, die uw IP-adres en browsergegevens ontvangen en cookies kunnen plaatsen. Zie voor details het privacybeleid van Elfsight."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.legal
+msgid "Customer reviews widget: Elfsight, Inc."
+msgstr "Widget voor beoordelingen van gasten: Elfsight, Inc."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Official logo of classified furnished tourist accommodation, three stars"
+msgstr "Officieel logo van geclassificeerde gemeubileerde vakantiewoningen, drie sterren"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Chèques-Vacances ANCV accepted"
+msgstr "Chèques-Vacances ANCV geaccepteerd"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "House and studio package"
+msgstr "Arrangement huis en studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added."
+msgstr "Boek het hele huis samen met de studio. De prijs omvat de nachten, de eindschoonmaak, het bedlinnen en de handdoeken; de toeristenbelasting komt erbij."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "2 nights"
+msgstr "2 nachten"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "3 nights"
+msgstr "3 nachten"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "7 nights"
+msgstr "7 nachten"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Each additional night"
+msgstr "Elke extra nacht"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book with the studio"
+msgstr "Boeken met de studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
+msgstr "{nights} nachten met de opnamestudio: {lodging} € + {tourist_tax} € toeristenbelasting = {total} €. Eindschoonmaak, bedlinnen en handdoeken inbegrepen. Vandaag te betalen aanbetaling: {deposit} €."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Three bedrooms for up to six guests:"
+msgstr "Drie slaapkamers voor maximaal zes gasten:"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Two bedrooms, each with a queen-size double bed"
+msgstr "Twee slaapkamers, elk met een queensize tweepersoonsbed"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "One bedroom with two single beds"
+msgstr "Eén slaapkamer met twee eenpersoonsbedden"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A baby cot on request"
+msgstr "Een babybedje op aanvraag"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "I accept the rental terms."
+msgstr "Ik ga akkoord met de huurvoorwaarden."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Read the rental terms"
+msgstr "Lees de huurvoorwaarden"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Add the recording studio (house and studio package)."
+msgstr "De opnamestudio toevoegen (arrangement huis en studio)."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "See the studio"
+msgstr "Bekijk de studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Please accept the rental terms to continue."
+msgstr "Ga akkoord met de huurvoorwaarden om door te gaan."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Choose your dates"
+msgstr "Kies uw data"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Click your arrival day, then your departure day. Crossed-out days are not available."
+msgstr "Klik op uw aankomstdag en daarna op uw vertrekdag. Doorgestreepte dagen zijn niet beschikbaar."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.booking
+msgid "Your stay"
+msgstr "Uw verblijf"
