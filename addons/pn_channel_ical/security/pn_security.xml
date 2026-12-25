@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Members get the alerts and the e-mails about the bookings. -->
+    <record id="group_notified" model="res.groups">
+        <field name="name">Booking notifications</field>
+    </record>
+</odoo>

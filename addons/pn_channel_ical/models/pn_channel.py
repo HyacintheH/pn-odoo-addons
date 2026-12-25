@@ -186,12 +186,13 @@ class PnChannel(models.Model):
             }
         )
         if failures == ALERT_AFTER_FAILURES:
-            self.activity_schedule(
-                "mail.mail_activity_data_todo",
-                summary=self.env._("Calendar synchronisation keeps failing"),
-                note=message,
-                user_id=self.env["pn.channel.event"]._notified_user().id,
-            )
+            for user in self.env["pn.channel.event"]._notified_users():
+                self.activity_schedule(
+                    "mail.mail_activity_data_todo",
+                    summary=self.env._("Calendar synchronisation keeps failing"),
+                    note=message,
+                    user_id=user.id,
+                )
 
     # Export
 

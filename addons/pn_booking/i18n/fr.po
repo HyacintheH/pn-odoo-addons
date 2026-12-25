@@ -473,3 +473,38 @@ msgid ""
 msgstr ""
 "Forfait maison et studio d'enregistrement : le supplément du studio s'ajoute "
 "aux nuits, et le ménage est plus long."
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "Booking confirmed: %s"
+msgstr "Réservation confirmée : %s"
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "New booking request: %s"
+msgstr "Nouvelle demande de réservation : %s"
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "Guest: %s"
+msgstr "Voyageur : %s"
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "Stay: %(start)s to %(end)s (%(nights)s nights)"
+msgstr "Séjour : du %(start)s au %(end)s (%(nights)s nuits)"
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "Guests: %(adults)s adults, %(children)s children"
+msgstr "Voyageurs : %(adults)s adultes, %(children)s enfants"
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "With the recording studio"
+msgstr "Avec le studio d'enregistrement"
+
+#. module: pn_booking
+#: code:addons/pn_booking/models/pn_booking.py:0
+msgid "Total: %s"
+msgstr "Total : %s"
