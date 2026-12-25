@@ -109,9 +109,7 @@ class TestPlatformImport(TransactionCase):
         self._booking()
         self._preview(_row()).action_apply()
         other = self._booking(date_from=date(2098, 5, 20), date_to=date(2098, 5, 22))
-        self._preview(
-            _row("HMTEST0002", "05/20/2098", "05/22/2098")
-        ).action_apply()
+        self._preview(_row("HMTEST0002", "05/20/2098", "05/22/2098")).action_apply()
         self.assertEqual(self._bills().amount_total, 30)
         self.assertEqual(other.commission_bill_id, self._bills())
 

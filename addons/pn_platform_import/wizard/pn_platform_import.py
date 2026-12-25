@@ -22,9 +22,7 @@ class PnPlatformImport(models.TransientModel):
     _name = "pn.platform.import"
     _description = "Import of a platform export"
 
-    platform = fields.Selection(
-        [("airbnb", "Airbnb")], default="airbnb", required=True
-    )
+    platform = fields.Selection([("airbnb", "Airbnb")], default="airbnb", required=True)
     data_file = fields.Binary(string="Export file", attachment=False)
     state = fields.Selection(
         [("upload", "Upload"), ("preview", "Preview"), ("done", "Done")],
@@ -135,8 +133,7 @@ class PnPlatformImport(models.TransientModel):
         """One draft bill per month of departure for the fees not billed yet."""
         months = {}
         for booking in bookings.filtered(
-            lambda b: not b.commission_bill_id
-            and b.commission + b.transaction_fee > 0
+            lambda b: not b.commission_bill_id and b.commission + b.transaction_fee > 0
         ).sorted("date_to"):
             month = booking.date_to.strftime("%Y-%m")
             months.setdefault(month, self.env["pn.booking"])
@@ -186,8 +183,7 @@ class PnPlatformImport(models.TransientModel):
                         )
                     )
         bill = Move.search(
-            domain
-            + [("pn_import_commission", "=", True), ("state", "=", "draft")],
+            domain + [("pn_import_commission", "=", True), ("state", "=", "draft")],
             limit=1,
         )
         if bill:
