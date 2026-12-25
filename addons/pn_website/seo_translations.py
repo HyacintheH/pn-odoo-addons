@@ -502,7 +502,9 @@ TEXTS = {
 
 def add_to(page_meta):
     for url, languages in TEXTS.items():
-        for code, (title, description) in zip(("de_DE", "nl_NL", "it_IT", "es_ES", "zh_CN"), languages):
+        for code, (title, description) in zip(
+            ("de_DE", "nl_NL", "it_IT", "es_ES", "zh_CN"), languages
+        ):
             page_meta[url][code] = {
                 "website_meta_title": title,
                 "website_meta_description": description,
