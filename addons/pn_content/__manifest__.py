@@ -1,13 +1,16 @@
 {
     "name": "Pause Normande - Content",
     "summary": "Weekly blog draft written by Gemini, posted to social networks on publication",
-    "version": "19.0.1.5.0",
+    "version": "19.0.1.6.0",
     "category": "Website",
     "website": "https://github.com/HyacintheH/pn-odoo-addons",
     "author": "Pause Normande",
     "license": "AGPL-3",
     "depends": ["pn_website"],
     "external_dependencies": {"python": ["requests"]},
+    "assets": {
+        "web.assets_frontend": ["pn_content/static/src/css/pn_content.css"],
+    },
     "data": [
         "security/ir.model.access.csv",
         "data/ir_cron.xml",

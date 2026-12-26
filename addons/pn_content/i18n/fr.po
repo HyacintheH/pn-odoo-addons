@@ -328,5 +328,11 @@ msgstr "Maison encore libre : %s"
 #. module: pn_content
 #. odoo-python
 #: code:addons/pn_content/models/blog_blog.py:0
-msgid "Generic photo: it does not show the subject."
-msgstr "Photo générique : elle ne montre pas le sujet."
+msgid "Check that the photo shows the subject."
+msgstr "Vérifier que la photo montre bien le sujet."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "Photo of the house used instead."
+msgstr "Photo de la maison utilisée à la place."

@@ -5,13 +5,15 @@ from datetime import timedelta
 from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import file_open
 
 from . import commons, gemini, pages
 from .http import ServiceError
 
 _logger = logging.getLogger(__name__)
 DEFAULT_MODEL = "gemini-3.8-flash"
-MIN_WORDS = 350
+MIN_WORDS = 400
+HOUSE_PHOTO = "pn_website/static/src/img/hero-garden.jpg"
 RECENT_ARTICLES = 12
 AVAILABILITY_WEEKS = 8
 MIN_NIGHTS = 2
@@ -188,7 +190,7 @@ class BlogBlog(models.Model):
         title = str(answer.get("title") or "").strip()
         if not title or not content:
             raise ServiceError("Gemini: the article is empty")
-        photo, photo_error = blog._pn_find_photo(answer)
+        photo, photo_note = blog._pn_find_photo(answer)
         values = {
             "blog_id": blog.id,
             "name": title,
@@ -206,14 +208,13 @@ class BlogBlog(models.Model):
                 if str(answer.get(network) or "").strip()
             ],
         }
-        if photo:
-            values |= {
-                "pn_photo": base64.b64encode(photo["image"]),
-                "pn_photo_credit": photo["credit"],
-                "pn_photo_page": photo["page"],
-            }
+        values |= {
+            "pn_photo": base64.b64encode(photo["image"]),
+            "pn_photo_credit": photo["credit"],
+            "pn_photo_page": photo["page"],
+        }
         post = blog.env["blog.post"].create(values)
-        post.pn_notes = blog._pn_notes(answer, read, post.pn_word_count, photo_error)
+        post.pn_notes = blog._pn_notes(answer, read, post.pn_word_count, photo_note)
         return post
 
     def _pn_has_french(self):
@@ -243,24 +244,24 @@ class BlogBlog(models.Model):
 
     @api.model
     def _pn_find_photo(self, answer):
-        """The article is still useful without a photo: report, do not fail."""
+        """A free photo of the subject, else the photo of the house."""
         try:
             photo = commons.find_photo(_texts(answer.get("photo_searches"))[:3])
+            error = self.env._("No free photo found.")
         except ServiceError as exc:
-            return None, str(exc)
-        if not photo:
-            return None, self.env._("No free photo found.")
-        if photo["generic"]:
-            return photo, self.env._("Generic photo: it does not show the subject.")
-        return photo, ""
+            photo, error = None, str(exc)
+        if photo:
+            return photo, self.env._("Check that the photo shows the subject.")
+        with file_open(HOUSE_PHOTO, "rb") as file:
+            photo = {"image": file.read(), "credit": False, "page": False}
+        return photo, f"{error} {self.env._('Photo of the house used instead.')}"
 
     @api.model
-    def _pn_notes(self, answer, read, words, photo_error):
+    def _pn_notes(self, answer, read, words, photo_note):
         warnings = _texts(answer.get("checks"))
         if words < MIN_WORDS:
             warnings.insert(0, self.env._("Short article: %s words.", words))
-        if photo_error:
-            warnings.insert(0, photo_error)
+        warnings.insert(0, photo_note)
         free = ", ".join(self._pn_free_periods()) or "-"
         warnings.append(self.env._("House still free: %s", free))
         read_urls = {url.rstrip("/") for url in read}
