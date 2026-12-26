@@ -231,18 +231,20 @@ class BlogBlog(models.Model):
 
     @api.model
     def _pn_mail(self, subject, message, url=None):
-        for user in self.env["pn.channel.event"]._notified_users():
-            if not user.email:
-                continue
-            body = Markup("<p>%s</p>") % message
-            if url:
-                body += Markup('<p><a href="%s">%s</a></p>') % (url, url)
-            self.env["mail.mail"].sudo().create(
-                {
-                    "subject": subject,
-                    "body_html": body,
-                    "email_from": self.env.company.email_formatted
-                    or user.email_formatted,
-                    "email_to": user.email,
-                }
-            )
+        """Alert the administrator, who reviews the articles."""
+        user = self.env.ref("base.user_admin")
+        if not user.email:
+            return
+        body = Markup("<p>%s</p>") % message
+        if url:
+            body += Markup('<p><a href="%s">%s</a></p>') % (url, url)
+        self.env["mail.mail"].sudo().create(
+            {
+                "subject": subject,
+                "body_html": body,
+                "email_from": self.env.company.email_formatted or user.email_formatted,
+                "email_to": user.email,
+            }
+        )
+        # Do not wait for the hourly run of the e-mail queue.
+        self.env.ref("mail.ir_cron_mail_scheduler_action").sudo()._trigger()

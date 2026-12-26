@@ -109,3 +109,12 @@ class TestHttp(ContentCase):
         with self.assertRaises(http.UncertainError) as caught:
             gemini.write_article("test-gemini", "model", "brief", [AGENDA])
         self.assertNotIn("test-gemini", str(caught.exception))
+
+    def test_report_of_unread_pages(self):
+        page = "https://agenda.example.org/event/"
+        failed = {"status": "error", "url": page}
+        read_steps = [{"type": "url_context_result", "result": [failed]}]
+        self.assertEqual(gemini._read_report(read_steps, [page]), f"error {page}")
+        report = gemini._read_report([{"type": "model_output"}], [page])
+        self.assertIn("not used", report)
+        self.assertIn(page, report)
