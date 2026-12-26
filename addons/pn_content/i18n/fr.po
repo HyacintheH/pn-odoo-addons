@@ -59,6 +59,12 @@ msgstr "Identifiant Buffer"
 #. module: pn_content
 #. odoo-python
 #: code:addons/pn_content/models/pn_social_post.py:0
+msgid "Book: %s"
+msgstr "Réserver : %s"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/pn_social_post.py:0
 msgid "Check on Buffer before sending again."
 msgstr "Vérifiez sur Buffer avant de renvoyer."
 

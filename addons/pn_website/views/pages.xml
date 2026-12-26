@@ -22,6 +22,12 @@
     <record id="website.header_text_element" model="ir.ui.view">
         <field name="active" eval="False" />
     </record>
+    <!-- The header button leads to the booking; "Contact us" stays in the menu -->
+    <template id="header_booking_button" inherit_id="website.header_call_to_action" name="Booking button">
+        <xpath expr="//a[hasclass('btn_cta')]" position="replace">
+            <a href="/reserver" class="oe_unremovable btn btn-primary btn_cta">Book</a>
+        </xpath>
+    </template>
     <!-- Home -->
     <template id="homepage" inherit_id="website.homepage" name="Pause Normande home">
         <xpath expr="//div[@id='wrap']" position="replace">

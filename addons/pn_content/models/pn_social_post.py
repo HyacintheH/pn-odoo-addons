@@ -42,9 +42,14 @@ class PnSocialPost(models.Model):
     )
 
     def _full_text(self):
-        """Text sent: the post, the link of the article and the photo credit."""
+        """Text sent: the post, the article, the booking page and the credit."""
         self.ensure_one()
-        parts = [self.text, self.post_id.website_absolute_url]
+        booking = f"{self.post_id.get_base_url()}/reserver"
+        parts = [
+            self.text,
+            self.post_id.website_absolute_url,
+            self.env._("Book: %s", booking),
+        ]
         if self.post_id.pn_photo and self.post_id.pn_photo_credit:
             parts.append(f"📷 {self.post_id.pn_photo_credit}")
         return "\n\n".join(parts)

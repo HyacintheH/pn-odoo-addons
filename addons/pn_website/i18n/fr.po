@@ -45,7 +45,7 @@ msgid "Artist residency"
 msgstr "Résidence d'artistes"
 
 #. module: pn_website
-#: model:website.menu,name:pn_website.menu_booking
+#: model_terms:ir.ui.view,arch_db:pn_website.header_booking_button
 msgid "Book"
 msgstr "Réserver"
 
