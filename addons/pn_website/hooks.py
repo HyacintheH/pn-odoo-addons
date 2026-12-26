@@ -1,4 +1,5 @@
 import base64
+import json
 
 from odoo.tools import file_open
 
@@ -314,6 +315,40 @@ def enable_extra_languages(env):
     translate_customer_texts(env)
 
 
+BLOG_TEXTS = {
+    "en_US": ("Around Sées", "Outings, visits and culture near the house"),
+    "fr_FR": ("Autour de Sées", "Sorties, visites et culture près de la maison"),
+    "de_DE": ("Rund um Sées", "Ausflüge, Besuche und Kultur in der Nähe des Hauses"),
+    "nl_NL": ("Rond Sées", "Uitstapjes, bezoeken en cultuur dicht bij het huis"),
+    "it_IT": ("Intorno a Sées", "Gite, visite e cultura vicino alla casa"),
+    "es_ES": ("Alrededor de Sées", "Salidas, visitas y cultura cerca de la casa"),
+    "zh_CN": ("Sées 周边", "住处附近的出游、参观与文化活动"),
+}
+
+
+def set_blog(env):
+    """Turn the sample blog of website_blog into the blog of the rental.
+
+    Its records belong to another module and are ``noupdate``: write them by
+    code. The menu goes between the FAQ and the booking page.
+    """
+    blog = env.ref("website_blog.blog_blog_1", raise_if_not_found=False)
+    if blog:
+        active = env["res.lang"].search([("active", "=", True)]).mapped("code")
+        blog.cover_properties = json.dumps(
+            {
+                "background-image": f"url('/{SOCIAL_IMAGE}')",
+                "resize_class": "o_record_has_cover o_half_screen_height",
+                "opacity": "0.4",
+            }
+        )
+        # English first: it is the fallback of the other languages.
+        for code, (name, subtitle) in BLOG_TEXTS.items():
+            if code in active:
+                blog.with_context(lang=code).write({"name": name, "subtitle": subtitle})
+    env["website.menu"].search([("url", "=", "/blog")]).write({"sequence": 55})
+
+
 def set_seo(env):
     set_pages_meta(env)
     set_social_image(env)
@@ -330,3 +365,4 @@ def post_init_hook(env):
     website.cookies_bar = True
     enable_extra_languages(env)
     set_seo(env)
+    set_blog(env)
