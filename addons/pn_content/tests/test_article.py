@@ -1,8 +1,11 @@
+from datetime import timedelta
+
 import requests
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, tagged
 
-from ..models import gemini, http, pages
+from ..models import commons, gemini, http, pages
 from ..models.http import ServiceError
 from .common import (
     AGENDA,
@@ -86,6 +89,41 @@ class TestArticle(ContentCase, HttpCase):
                 self.posts |= post
                 self.assertTrue(post)
                 self.assertFalse(post.pn_photo)
+
+    def test_availability(self):
+        """Gemini gets the free periods, and nothing about the guests."""
+        self.env["pn.channel.event"].search([]).is_ignored = True
+        channel = self.env["pn.channel"].search([], limit=1)
+        channel = channel or self.env["pn.channel"].create({"name": "Test"})
+        today = fields.Date.context_today(self.env["blog.blog"])
+        first, last = today + timedelta(days=5), today + timedelta(days=12)
+        self.env["pn.channel.event"].create(
+            [
+                {"channel_id": channel.id, "date_from": first, "date_to": last},
+                {
+                    "channel_id": channel.id,
+                    "date_from": last + timedelta(days=1),
+                    "date_to": last + timedelta(days=100),
+                },
+            ]
+        )
+        free = f"du {today:%d/%m/%Y} au {first:%d/%m/%Y}"
+        self.assertEqual(self.blog._pn_free_periods(), [free])
+        post = self._generate()
+        for request in self.gemini.call_args_list:
+            self.assertIn(free, request.kwargs["json"]["input"])
+        self.assertIn(free, post.pn_notes)
+
+    def test_generic_photo(self):
+        empty = {"query": {"pages": {}}}
+        self.commons.side_effect = lambda *args, **kwargs: (
+            commons_answer()
+            if commons.FALLBACK in kwargs["params"]["gsrsearch"]
+            else empty
+        )
+        post = self._generate()
+        self.assertTrue(post.pn_photo)
+        self.assertIn("générique", post.pn_notes)
 
     def test_without_key(self):
         self.params.set_param("pn_content.gemini_api_key", False)

@@ -19,14 +19,8 @@ FREE_FILES = (
     " haswbstatement:P275=Q6938433|P275=Q20007257|P275=Q14947546"
     "|P275=Q19125117|P275=Q19113751|P6216=Q19652"
 )
-# Tried when the searches of the article give nothing.
-FALLBACKS = [
-    "Alençon",
-    "Sées cathédrale",
-    "Château de Carrouges",
-    "Haras national du Pin",
-    "Orne Normandie",
-]
+# Local landmark, tried when the searches of the article give nothing.
+FALLBACK = "Château de Carrouges"
 
 
 def _plain(meta, name):
@@ -68,11 +62,16 @@ def _search(query):
 
 
 def find_photo(searches):
-    """First usable photo: ``image``, ``credit``, ``page``. None without any."""
-    queries = [f"{s} filetype:bitmap{FREE_FILES}" for s in [*searches, *FALLBACKS]]
+    """First usable photo: ``image``, ``credit``, ``page``. None without any.
+
+    ``generic`` tells that it does not show the subject of the article.
+    """
+    files = "filemime:image/jpeg filew:>999"
+    queries = [(f"{search} {files}{FREE_FILES}", False) for search in searches]
     # Not every file has structured data.
-    queries += [f"{search} filetype:bitmap" for search in searches]
-    for query in queries:
+    queries += [(f"{search} {files}", False) for search in searches]
+    queries.append((f"{FALLBACK} {files}{FREE_FILES}", True))
+    for query, generic in queries:
         for page in _search(query):
             info = (page.get("imageinfo") or [{}])[0]
             if not _usable(info):
@@ -84,6 +83,7 @@ def find_photo(searches):
                 "image": _download(info.get("thumburl") or info["url"]),
                 "credit": f"{author}, {licence}, via Wikimedia Commons",
                 "page": info.get("descriptionurl"),
+                "generic": generic,
             }
     return None
 

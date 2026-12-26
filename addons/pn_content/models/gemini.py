@@ -11,8 +11,9 @@ from . import pages
 from .http import ServiceError, call
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
-# Two calls have to fit in the time limit of an Odoo scheduled action.
-READ_TIMEOUT = 90
+# Everything has to fit in the time limit of an Odoo scheduled action (240 s).
+SELECT_TIMEOUT = 60
+WRITE_TIMEOUT = 120
 MAX_SOURCES = 10
 MAX_EVENTS = 8
 
@@ -43,17 +44,19 @@ Réponds uniquement avec un objet JSON, sans balise HTML ni Markdown :
 """
 
 
-def _interact(key, model, prompt):
+def _interact(key, model, prompt, read_timeout):
     data = call(
         "POST",
         ENDPOINT,
         service="Gemini",
-        read_timeout=READ_TIMEOUT,
+        read_timeout=read_timeout,
         headers={"x-goog-api-key": key},
         json={
             "model": model,
             "input": prompt,
             "store": False,
+            # The default level can take more than 90 seconds.
+            "generation_config": {"thinking_level": "low"},
         },
     )
     if data.get("status") not in (None, "completed"):
@@ -123,7 +126,8 @@ def write_article(key, model, brief, sources):
         report = "; ".join(errors)
         raise ServiceError(f"None of the source pages could be read. {report}")
     listing = "\n".join(f"{url} | {label}" for url, label in candidates.items())
-    steps = _interact(key, model, f"{brief}\n\nLiens :\n{listing}\n{SELECT_FORMAT}")
+    prompt = f"{brief}\n\nLiens :\n{listing}\n{SELECT_FORMAT}"
+    steps = _interact(key, model, prompt, SELECT_TIMEOUT)
     chosen = _json_answer(steps).get("urls")
     chosen = chosen if isinstance(chosen, list) else []
     # Only an address that was really on a source page is fetched.
@@ -135,5 +139,6 @@ def write_article(key, model, brief, sources):
         )
     read, texts = _read_events(events[:MAX_EVENTS], allowed)
     listing = "\n\n".join(texts)
-    steps = _interact(key, model, f"{brief}\n\nPages :\n{listing}\n{ARTICLE_FORMAT}")
+    prompt = f"{brief}\n\nPages :\n{listing}\n{ARTICLE_FORMAT}"
+    steps = _interact(key, model, prompt, WRITE_TIMEOUT)
     return _json_answer(steps), read
