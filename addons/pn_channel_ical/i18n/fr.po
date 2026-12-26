@@ -278,3 +278,8 @@ msgstr "%s nuits"
 #: model:res.groups,name:pn_channel_ical.group_notified
 msgid "Booking notifications"
 msgstr "Notifications de réservation"
+
+#. module: pn_channel_ical
+#: model:ir.model.fields,field_description:pn_channel_ical.field_pn_channel_event__last_night
+msgid "Last night"
+msgstr "Dernière nuit"

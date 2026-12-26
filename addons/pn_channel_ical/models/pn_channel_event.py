@@ -6,6 +6,7 @@ from odoo import api, fields, models
 
 class PnChannelEvent(models.Model):
     _name = "pn.channel.event"
+    _inherit = ["pn.last.night.mixin"]
     _description = "Stay or block on a channel"
     _order = "date_from desc, id desc"
 

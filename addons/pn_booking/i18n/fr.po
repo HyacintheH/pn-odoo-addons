@@ -582,3 +582,8 @@ msgstr ""
 #: code:addons/pn_booking/models/res_company.py:0
 msgid "The review page must be an https address."
 msgstr "La page d'avis doit être une adresse en https."
+
+#. module: pn_booking
+#: model:ir.model.fields,field_description:pn_booking.field_pn_booking__last_night
+msgid "Last night"
+msgstr "Dernière nuit"

@@ -40,7 +40,7 @@ Réponds uniquement avec un objet JSON, sans balise HTML ni Markdown :
   "seo_description": "155 caractères au plus",
   "sections": [{"heading": "intertitre, ou vide", "paragraphs": ["..."]}],
   "facebook": "texte du post, sans lien",
-  "photo_searches": ["3 recherches courtes, du lieu précis au plus général"],
+  "photo_searches": ["nom exact du lieu, sans autre mot", "autre lieu ou monument proche", "nom de la ville"],
   "sources": ["adresse de chaque page qui prouve un fait de l'article"],
   "checks": ["point précis à vérifier avant publication"]
 }
