@@ -5,7 +5,7 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from . import commons, gemini
+from . import commons, gemini, pages
 from .http import ServiceError
 
 _logger = logging.getLogger(__name__)
@@ -128,7 +128,7 @@ class BlogBlog(models.Model):
         sources = [
             line.strip()
             for line in (blog.pn_sources or "").splitlines()
-            if gemini.host(line.strip())
+            if pages.host(line.strip())
         ]
         if not blog.pn_brief or not sources:
             raise ServiceError(self.env._("The brief or the source pages are empty."))
@@ -220,7 +220,7 @@ class BlogBlog(models.Model):
             Markup('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>')
             % (url, url)
             for url in read
-            if gemini.host(url)
+            if pages.host(url)
         )
         return Markup("<p><b>%s</b></p><ul>%s</ul><p><b>%s</b></p><ul>%s</ul>") % (
             self.env._("To check"),
