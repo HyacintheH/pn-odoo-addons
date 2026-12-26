@@ -47,9 +47,7 @@ class TestArticle(ContentCase, HttpCase):
             post.pn_photo_credit, "Test Author, CC BY 4.0, via Wikimedia Commons"
         )
         self.assertEqual(post.pn_photo_page, PHOTO_PAGE)
-        self.assertEqual(
-            set(post.pn_social_ids.mapped("network")), {"facebook", "instagram"}
-        )
+        self.assertEqual(set(post.pn_social_ids.mapped("network")), {"facebook"})
         self.assertEqual(set(post.pn_social_ids.mapped("state")), {"draft"})
         self.assertIn("never-read", post.pn_notes)
         self.assertIn(EVENT, post.pn_notes)

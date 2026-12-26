@@ -6,7 +6,7 @@ from . import buffer
 from .http import ServiceError, UncertainError
 
 _logger = logging.getLogger(__name__)
-NETWORKS = [("facebook", "Facebook"), ("instagram", "Instagram")]
+NETWORKS = [("facebook", "Facebook")]
 
 
 class PnSocialPost(models.Model):
@@ -42,11 +42,9 @@ class PnSocialPost(models.Model):
     )
 
     def _full_text(self):
-        """Text sent: the link (clickable on Facebook only) and the photo credit."""
+        """Text sent: the post, the link of the article and the photo credit."""
         self.ensure_one()
-        parts = [self.text]
-        if self.network == "facebook":
-            parts.append(self.post_id.website_absolute_url)
+        parts = [self.text, self.post_id.website_absolute_url]
         if self.post_id.pn_photo and self.post_id.pn_photo_credit:
             parts.append(f"📷 {self.post_id.pn_photo_credit}")
         return "\n\n".join(parts)

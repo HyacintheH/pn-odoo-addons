@@ -89,11 +89,6 @@ msgid "Handed to Buffer"
 msgstr "Remis à Buffer"
 
 #. module: pn_content
-#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__network__instagram
-msgid "Instagram"
-msgstr "Instagram"
-
-#. module: pn_content
 #: model:ir.model.fields,help:pn_content.field_blog_blog__pn_brief
 msgid "Instructions followed every week to write the draft."
 msgstr "Instructions suivies chaque semaine pour rédiger le brouillon."

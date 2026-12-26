@@ -21,11 +21,10 @@ class TestSocial(ContentCase):
                 "blog_id": self.blog.id,
                 "pn_social_ids": [
                     fields.Command.create({"network": "facebook", "text": "Hello"}),
-                    fields.Command.create({"network": "instagram", "text": "Hi"}),
                 ],
             }
         )
-        self.facebook, self.instagram = self.post.pn_social_ids.sorted("network")
+        self.facebook = self.post.pn_social_ids
 
     def _send(self):
         self.env["pn.social.post"]._cron_send()
@@ -39,16 +38,14 @@ class TestSocial(ContentCase):
         self.assertEqual(self.facebook.state, "queued")
         self._send()
         self._send()
-        self.assertEqual(self.create_post.call_count, 2)
-        texts = {c.args[2]: c.args[3] for c in self.create_post.call_args_list}
-        self.assertIn(self.post.website_url, texts["facebook"])
-        self.assertEqual(texts["instagram"], "Hi")
+        self.create_post.assert_called_once()
+        self.assertIn(self.post.website_url, self.create_post.call_args.args[3])
         self.assertEqual(self.facebook.state, "sent")
         # Publishing again does not post again.
         self.post.is_published = False
         self.post.is_published = True
         self._send()
-        self.assertEqual(self.create_post.call_count, 2)
+        self.create_post.assert_called_once()
 
     def test_unpublished_in_time(self):
         self.post.action_pn_publish()
@@ -73,12 +70,11 @@ class TestSocial(ContentCase):
         self.assertEqual(self.facebook.error, "Buffer: refused")
         self.assertTrue(self.mails() - mails)
         self._send()
-        self.assertEqual(self.create_post.call_count, 2)
+        self.create_post.assert_called_once()
         self.create_post.side_effect = None
         self.facebook.action_retry()
         self._send()
         self.assertEqual(self.facebook.state, "sent")
-        self.assertEqual(self.instagram.state, "error")
 
     def test_uncertain_and_interrupted_are_never_sent_again(self):
         self.create_post.side_effect = UncertainError("Buffer: ReadTimeout")
@@ -86,9 +82,9 @@ class TestSocial(ContentCase):
         self._send()
         self.assertIn("Check on Buffer", self.facebook.error)
         self.create_post.reset_mock()
-        self.instagram.state = "sending"
+        self.facebook.state = "sending"
         self._send()
-        self.assertEqual(self.instagram.state, "error")
+        self.assertEqual(self.facebook.state, "error")
         self.create_post.assert_not_called()
 
     def test_status(self):

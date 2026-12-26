@@ -30,7 +30,7 @@ dates et heures de chaque séance, tarifs, réservation. Il doit rester utile au
 voyageurs après l'événement. Pas de généralités, pas de mises en garde répétées,
 aucune remarque sur ta méthode. N'invente rien : ni distance, ni durée de
 trajet, ni horaire absents des pages.
-Les posts Facebook et Instagram annoncent le même sujet, dates comprises."""
+Le post Facebook annonce le même sujet, dates comprises."""
 
 
 def _texts(value):
@@ -156,7 +156,7 @@ class BlogBlog(models.Model):
                 fields.Command.create(
                     {"network": network, "text": str(answer[network]).strip()}
                 )
-                for network in ("facebook", "instagram")
+                for network in ("facebook",)
                 if str(answer.get(network) or "").strip()
             ],
         }
