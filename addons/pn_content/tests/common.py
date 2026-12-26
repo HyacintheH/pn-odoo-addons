@@ -44,7 +44,6 @@ ARTICLE = {
         {"heading": "Le spectacle", "paragraphs": ["mot " * 400, "<script>x</script>"]}
     ],
     "facebook": "Rendez-vous au manège",
-    "instagram": "Au manège #Orne",
     "photo_searches": ["manège"],
     "sources": [EVENT, "https://agenda.example.org/never-read/"],
     "checks": ["Vérifier le tarif"],

@@ -51,7 +51,7 @@ class BlogPost(models.Model):
 
     @api.model
     def _pn_as_jpeg(self, vals):
-        """Instagram only accepts JPEG."""
+        """Social networks expect JPEG."""
         if vals.get("pn_photo"):
             source = base64.b64decode(vals["pn_photo"])
             image = image_process(source, size=(1920, 1920), output_format="JPEG")

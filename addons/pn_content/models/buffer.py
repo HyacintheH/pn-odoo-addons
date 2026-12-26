@@ -1,11 +1,10 @@
-"""Posts to the Facebook page and the Instagram account through Buffer."""
+"""Posts to the Facebook page through Buffer."""
 
 from .http import ServiceError, UncertainError, call
 
 ENDPOINT = "https://api.buffer.com"
 METADATA = {
     "facebook": {"facebook": {"type": "post"}},
-    "instagram": {"instagram": {"type": "post", "shouldShareToFeed": True}},
 }
 CREATE = """
 mutation CreatePost($input: CreatePostInput!) {

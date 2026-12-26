@@ -10,7 +10,7 @@ from .http import USER_AGENT, ServiceError, call
 API = "https://commons.wikimedia.org/w/api.php"
 FREE = re.compile(r"^(cc0|public domain|pd\b|cc by \d)", re.IGNORECASE)
 MIN_WIDTH = 1000
-# Range accepted by Instagram.
+# Neither too tall nor too wide for a cover and a social post.
 MIN_RATIO, MAX_RATIO = 0.8, 1.91
 MAX_SIZE = 15 * 1024 * 1024
 
