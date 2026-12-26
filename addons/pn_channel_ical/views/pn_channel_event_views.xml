@@ -52,13 +52,14 @@
             <calendar
                 string="Occupancy"
                 date_start="date_from"
-                date_stop="date_to"
+                date_stop="last_night"
                 color="channel_id"
                 mode="month"
                 quick_create="0"
                 event_open_popup="1"
             >
                 <field name="channel_id" filters="1" />
+                <field name="date_to" />
                 <field name="summary" />
             </calendar>
         </field>

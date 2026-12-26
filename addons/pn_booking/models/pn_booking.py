@@ -26,7 +26,7 @@ THANKS_MAIL_WINDOW = 3
 class PnBooking(models.Model):
     _name = "pn.booking"
     _description = "Booking"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "pn.last.night.mixin"]
     _order = "date_from desc, id desc"
 
     name = fields.Char(default="New", copy=False, readonly=True)

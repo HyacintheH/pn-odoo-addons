@@ -112,8 +112,8 @@ msgstr "Réseau"
 #. module: pn_content
 #. odoo-python
 #: code:addons/pn_content/models/blog_blog.py:0
-msgid "No free photo found."
-msgstr "Aucune photo libre de droits trouvée."
+msgid "No free photo found (%s)."
+msgstr "Aucune photo libre de droits trouvée (%s)."
 
 #. module: pn_content
 #: model:ir.model.fields,help:pn_content.field_blog_blog__pn_sources

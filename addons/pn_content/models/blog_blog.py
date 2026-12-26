@@ -40,6 +40,8 @@ Le post Facebook annonce le même sujet, dates comprises."""
 
 def _texts(value):
     """Non-empty strings of a list given by the model."""
+    if isinstance(value, str):
+        value = [value]
     if not isinstance(value, list):
         return []
     return [str(item).strip() for item in value if str(item).strip()]
@@ -245,9 +247,10 @@ class BlogBlog(models.Model):
     @api.model
     def _pn_find_photo(self, answer):
         """A free photo of the subject, else the photo of the house."""
+        searches = _texts(answer.get("photo_searches"))[:3]
         try:
-            photo = commons.find_photo(_texts(answer.get("photo_searches"))[:3])
-            error = self.env._("No free photo found.")
+            photo = commons.find_photo(searches)
+            error = self.env._("No free photo found (%s).", ", ".join(searches))
         except ServiceError as exc:
             photo, error = None, str(exc)
         if photo:
