@@ -29,13 +29,6 @@
         <field name="website_id" ref="website.default_website" />
         <field name="sequence" eval="50" />
     </record>
-    <record id="menu_booking" model="website.menu">
-        <field name="name">Book</field>
-        <field name="url">/reserver</field>
-        <field name="parent_id" search="[('parent_id', '=', False), ('website_id', '=', ref('website.default_website'))]" />
-        <field name="website_id" ref="website.default_website" />
-        <field name="sequence" eval="60" />
-    </record>
     <!-- The old WordPress contact page now points to the contact form -->
     <record id="rewrite_contact" model="website.rewrite">
         <field name="name">Old contact page</field>

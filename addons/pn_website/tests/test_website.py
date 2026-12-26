@@ -283,3 +283,9 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         self.assertIn("en_US", website.language_ids.mapped("code"))
         body = self.url_open("/week-end-normandie").text
         self.assertIn("A weekend in Normandy", body)
+
+    def test_header_button_leads_to_the_booking(self):
+        page = self.url_open("/").text
+        buttons = re.findall(r'<a [^>]*href="([^"]*)"[^>]*btn_cta', page)
+        self.assertTrue(buttons)
+        self.assertTrue(all(href.endswith("/reserver") for href in buttons), buttons)

@@ -330,7 +330,7 @@ def set_blog(env):
     """Turn the sample blog of website_blog into the blog of the rental.
 
     Its records belong to another module and are ``noupdate``: write them by
-    code. The menu goes between the FAQ and the booking page.
+    code. The menu goes between the FAQ and the contact page.
     """
     blog = env.ref("website_blog.blog_blog_1", raise_if_not_found=False)
     if blog:

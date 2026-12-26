@@ -40,6 +40,7 @@ class TestSocial(ContentCase):
         self._send()
         self.create_post.assert_called_once()
         self.assertIn(self.post.website_url, self.create_post.call_args.args[3])
+        self.assertIn("/reserver", self.create_post.call_args.args[3])
         self.assertEqual(self.facebook.state, "sent")
         # Publishing again does not post again.
         self.post.is_published = False
