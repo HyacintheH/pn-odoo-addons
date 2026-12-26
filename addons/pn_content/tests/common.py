@@ -85,8 +85,7 @@ class ContentCase(TransactionCase):
         cls.params = cls.env["ir.config_parameter"].sudo()
         cls.params.set_param("pn_content.gemini_api_key", "test-gemini")
         cls.params.set_param("pn_content.buffer_api_key", "test-buffer")
-        for user in cls.env["pn.channel.event"]._notified_users():
-            user.email = "test@example.com"
+        cls.env.ref("base.user_admin").email = "test@example.com"
         # A test cannot commit.
         cls.startClassPatcher(
             patch.object(

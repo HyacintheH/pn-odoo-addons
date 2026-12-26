@@ -7,7 +7,6 @@ Paramètres système (Configuration > Technique) :
   Buffer contient plusieurs pages Facebook.
 
 La consigne et les pages lues se modifient dans Location > Configuration >
-Consigne des articles. Les alertes partent aux membres du groupe
-« Notifications de réservation ».
+Consigne des articles. Les alertes partent à l'administrateur.
 
 Une base neutralisée perd les deux clés : elle ne rédige et ne publie rien.
