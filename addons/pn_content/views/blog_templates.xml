@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="blog_post_photo_credit" inherit_id="website_blog.blog_post_content">
+        <xpath expr="//div[@t-field='blog_post.content']" position="after">
+            <p
+                t-if="blog_post.pn_photo and blog_post.pn_photo_credit"
+                class="container small text-muted"
+            >
+                <t t-if="blog_post.pn_photo_page">
+                    Photo: <a
+                        t-att-href="blog_post.pn_photo_page"
+                        rel="noopener"
+                        t-out="blog_post.pn_photo_credit"
+                    />
+                </t>
+                <t t-else="">Photo: <t t-out="blog_post.pn_photo_credit" /></t>
+            </p>
+        </xpath>
+    </template>
+</odoo>

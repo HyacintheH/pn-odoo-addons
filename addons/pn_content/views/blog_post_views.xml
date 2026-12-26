@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="blog_post_view_list" model="ir.ui.view">
+        <field name="name">pn.blog.post.list</field>
+        <field name="model">blog.post</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Articles" decoration-info="not is_published">
+                <header>
+                    <button
+                        name="action_pn_generate"
+                        type="object"
+                        string="Write a draft now"
+                        display="always"
+                    />
+                </header>
+                <field name="name" />
+                <field name="post_date" />
+                <field name="pn_word_count" />
+                <field name="is_published" />
+            </list>
+        </field>
+    </record>
+
+    <record id="blog_post_view_form" model="ir.ui.view">
+        <field name="name">pn.blog.post.form</field>
+        <field name="model">blog.post</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Article">
+                <header>
+                    <button
+                        name="action_pn_publish"
+                        type="object"
+                        string="Publish"
+                        class="btn-primary"
+                        invisible="is_published"
+                        confirm="Publish the article and send its posts to the social networks?"
+                    />
+                    <button
+                        name="open_website_url"
+                        type="object"
+                        string="See on the website"
+                    />
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Published" invisible="not is_published" />
+                    <field name="is_published" invisible="1" />
+                    <field name="pn_photo" widget="image" class="oe_avatar" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" placeholder="Title" /></h1>
+                        <field name="subtitle" placeholder="Subtitle" />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="blog_id" />
+                            <field name="post_date" />
+                            <field name="pn_word_count" />
+                        </group>
+                        <group>
+                            <field name="pn_photo_credit" />
+                            <field name="pn_photo_page" widget="url" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="article" string="Article">
+                            <field name="content" widget="html" />
+                        </page>
+                        <page name="social" string="Social networks">
+                            <p class="text-muted">
+                                Sent when the article is published. The photo credit is
+                                added to each post, and the link of the article to the
+                                Facebook one.
+                            </p>
+                            <field name="pn_social_ids">
+                                <list editable="bottom">
+                                    <field name="network" readonly="state not in ('draft', 'error')" />
+                                    <field name="text" readonly="state not in ('draft', 'error')" />
+                                    <field name="state" />
+                                    <field name="error" />
+                                    <field name="link" widget="url" />
+                                    <button
+                                        name="action_retry"
+                                        type="object"
+                                        string="Send again"
+                                        invisible="state != 'error'"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="checks" string="To check">
+                            <field name="pn_notes" readonly="1" />
+                        </page>
+                        <page name="seo" string="SEO">
+                            <group>
+                                <field name="website_meta_title" />
+                                <field name="website_meta_description" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="blog_post_action" model="ir.actions.act_window">
+        <field name="name">Articles</field>
+        <field name="res_model">blog.post</field>
+        <field name="path">pn-articles</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="view_ids"
+            eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('blog_post_view_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('blog_post_view_form')}),
+            ]"
+        />
+    </record>
+
+    <menuitem
+        id="menu_articles"
+        name="Articles"
+        parent="pn_channel_ical.menu_pn_root"
+        action="blog_post_action"
+        sequence="50"
+        groups="website.group_website_designer"
+    />
+</odoo>

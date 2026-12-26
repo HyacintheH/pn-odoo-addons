@@ -11,6 +11,7 @@ Modules Odoo 19 Community pour la gestion d'une location courte durée.
 | `pn_fin_dashboard` | Pilotage financier : CA, achats, marge, croissance, encours, concentration des clients et fournisseurs (tableau de bord et analyse) | en production (phase 7) |
 | `pn_website` | Site web : pages en français et en anglais, mentions légales, référencement | en cours (phase 5) |
 | `pn_platform_import` | Import de l'export des revenus d'une plateforme (Airbnb) dans les réservations, factures de commission en brouillon | en production |
+| `pn_content` | Article de blog hebdomadaire rédigé par Gemini en brouillon, puis posts Facebook et Instagram à la publication | en cours |
 
 ## Contenu
 

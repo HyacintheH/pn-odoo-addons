@@ -1,0 +1,325 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pn_content
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/pn_social_post.py:0
+msgid "%(network)s post not sent"
+msgstr "Post %(network)s non envoyé"
+
+#. module: pn_content
+#: model:ir.model.constraint,message:pn_content.constraint_pn_social_post_network_uniq
+msgid "An article has one post per network."
+msgstr "Un article a un seul post par réseau."
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_pn_social_post__post_id
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "Article"
+msgstr "Article"
+
+#. module: pn_content
+#: model:ir.ui.menu,name:pn_content.menu_blog_brief
+msgid "Article brief"
+msgstr "Consigne des articles"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "Article to review"
+msgstr "Article à relire"
+
+#. module: pn_content
+#: model:ir.actions.act_window,name:pn_content.blog_post_action
+#: model:ir.ui.menu,name:pn_content.menu_articles
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_list
+msgid "Articles"
+msgstr "Articles"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_blog_blog__pn_brief
+msgid "Brief for Gemini"
+msgstr "Consigne pour Gemini"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_pn_social_post__buffer_id
+msgid "Buffer identifier"
+msgstr "Identifiant Buffer"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/pn_social_post.py:0
+msgid "Check on Buffer before sending again."
+msgstr "Vérifiez sur Buffer avant de renvoyer."
+
+#. module: pn_content
+#: model:ir.actions.server,name:pn_content.cron_social_posts_ir_actions_server
+msgid "Content: send the social network posts"
+msgstr "Contenu : envoyer les posts"
+
+#. module: pn_content
+#: model:ir.actions.server,name:pn_content.cron_weekly_article_ir_actions_server
+msgid "Content: write the draft of the week"
+msgstr "Contenu : rédiger le brouillon de la semaine"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_pn_social_post__error
+#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__state__error
+msgid "Error"
+msgstr "Erreur"
+
+#. module: pn_content
+#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__network__facebook
+msgid "Facebook"
+msgstr "Facebook"
+
+#. module: pn_content
+#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__state__sent
+msgid "Handed to Buffer"
+msgstr "Remis à Buffer"
+
+#. module: pn_content
+#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__network__instagram
+msgid "Instagram"
+msgstr "Instagram"
+
+#. module: pn_content
+#: model:ir.model.fields,help:pn_content.field_blog_blog__pn_brief
+msgid "Instructions followed every week to write the draft."
+msgstr "Instructions suivies chaque semaine pour rédiger le brouillon."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/pn_social_post.py:0
+msgid "Interrupted: check on Buffer before sending again."
+msgstr "Envoi interrompu : vérifiez sur Buffer avant de renvoyer."
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_pn_social_post__link
+msgid "Link"
+msgstr "Lien"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_pn_social_post__network
+msgid "Network"
+msgstr "Réseau"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "No free photo found."
+msgstr "Aucune photo libre de droits trouvée."
+
+#. module: pn_content
+#: model:ir.model.fields,help:pn_content.field_blog_blog__pn_sources
+msgid ""
+"Official agenda pages (https), one per line. The article only uses pages of "
+"these sites."
+msgstr ""
+"Pages d'agenda officielles (https), une par ligne. L'article n'utilise que "
+"des pages de ces sites."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "Pages read by Gemini"
+msgstr "Pages lues par Gemini"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_blog_post__pn_photo
+msgid "Photo"
+msgstr "Photo"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_blog_post__pn_photo_credit
+msgid "Photo credit"
+msgstr "Crédit photo"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_blog_post__pn_photo_page
+msgid "Photo page"
+msgstr "Page de la photo"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_photo_credit
+msgid "Photo:"
+msgstr "Photo :"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "Publish"
+msgstr "Publier"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "Publish the article and send its posts to the social networks?"
+msgstr "Publier l'article et envoyer ses posts sur les réseaux sociaux ?"
+
+#. module: pn_content
+#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__state__published
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "Published"
+msgstr "Publié"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "SEO"
+msgstr "SEO"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "See on the website"
+msgstr "Voir sur le site"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "Send again"
+msgstr "Renvoyer"
+
+#. module: pn_content
+#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__state__sending
+msgid "Sending"
+msgstr "Envoi en cours"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid ""
+"Sent when the article is published. The photo credit is\n"
+"                                added to each post, and the link of the article to the\n"
+"                                Facebook one."
+msgstr ""
+"Envoyés à la publication de l'article. Le crédit photo est ajouté à chaque "
+"post, et le lien de l'article à celui de Facebook."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "Short article: %s words."
+msgstr "Article court : %s mots."
+
+#. module: pn_content
+#: model:ir.model,name:pn_content.model_pn_social_post
+msgid "Social network post of an article"
+msgstr "Post d'un article sur un réseau social"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_blog_post__pn_social_ids
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "Social networks"
+msgstr "Réseaux sociaux"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_blog_blog__pn_sources
+msgid "Source pages"
+msgstr "Pages sources"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "Source quoted but not read: %s"
+msgstr "Source citée mais non lue : %s"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_pn_social_post__state
+msgid "State"
+msgstr "État"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "Subtitle"
+msgstr "Sous-titre"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_pn_social_post__text
+msgid "Text"
+msgstr "Texte"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/pn_social_post.py:0
+msgid "The Buffer API key is missing."
+msgstr "La clé de l'API Buffer est manquante."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "The Gemini API key is missing."
+msgstr "La clé de l'API Gemini est manquante."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "The brief or the source pages are empty."
+msgstr "La consigne ou les pages sources sont vides."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "The draft is being written. You will get an e-mail in a few minutes."
+msgstr ""
+"Le brouillon est en cours de rédaction. Vous recevrez un e-mail dans "
+"quelques minutes."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "The draft “%s” is ready."
+msgstr "Le brouillon « %s » est prêt."
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "The weekly article failed"
+msgstr "L'article de la semaine a échoué"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "Title"
+msgstr "Titre"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_form
+msgid "To check"
+msgstr "À vérifier"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_blog_post__pn_notes
+msgid "To check before publishing"
+msgstr "À vérifier avant publication"
+
+#. module: pn_content
+#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__state__queued
+msgid "Waiting"
+msgstr "En attente"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_blog_view_form
+msgid "Weekly article"
+msgstr "Article hebdomadaire"
+
+#. module: pn_content
+#: model:ir.model.fields.selection,name:pn_content.selection__pn_social_post__state__draft
+msgid "With the article"
+msgstr "Avec l'article"
+
+#. module: pn_content
+#: model:ir.model.fields,field_description:pn_content.field_blog_post__pn_word_count
+msgid "Words"
+msgstr "Mots"
+
+#. module: pn_content
+#: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_list
+msgid "Write a draft now"
+msgstr "Rédiger un brouillon"
