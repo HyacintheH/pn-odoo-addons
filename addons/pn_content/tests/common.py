@@ -5,6 +5,8 @@ from unittest.mock import patch
 from odoo.tests import TransactionCase
 from PIL import Image
 
+from ..models.http import ServiceError
+
 AGENDA = "https://agenda.example.org/agenda/"
 EVENT = "https://agenda.example.org/agenda/horse-show/"
 PHOTO_PAGE = "https://commons.wikimedia.org/wiki/File:Test.jpg"
@@ -16,23 +18,24 @@ def jpeg():
     return stream.getvalue()
 
 
-def steps(answer, read=(), status="success"):
+def steps(answer):
     """Answer of the Interactions API."""
+    text = f"```json\n{json.dumps(answer)}\n```"
     return {
         "status": "completed",
         "steps": [
-            {
-                "type": "url_context_result",
-                "result": [{"url": url, "status": status} for url in read],
-            },
-            {
-                "type": "model_output",
-                "content": [
-                    {"type": "text", "text": f"```json\n{json.dumps(answer)}\n```"}
-                ],
-            },
+            {"type": "model_output", "content": [{"type": "text", "text": text}]}
         ],
     }
+
+
+def site(url, allowed):
+    """The two pages of the fictitious site."""
+    if url == AGENDA:
+        return url, f'<a href="{EVENT}">Spectacle</a>'.encode()
+    if url == EVENT:
+        return url, b"<nav>Menu</nav><h1>Spectacle</h1><p>Samedi 15 h</p>"
+    raise ServiceError("HTTP 404")
 
 
 ARTICLE = {

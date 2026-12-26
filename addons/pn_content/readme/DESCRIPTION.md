@@ -1,8 +1,8 @@
 Un article de blog par semaine, écrit par Gemini, relu et publié par un humain.
 
-1. **Le lundi à 8 h**, Gemini lit les agendas officiels indiqués dans la
-   consigne, puis la page des événements retenus, et rédige l'article et les
-   post Facebook.
+1. **Le lundi à 8 h**, Odoo lit les agendas officiels indiqués dans la
+   consigne, puis les pages des événements que Gemini retient. Gemini rédige
+   l'article et le post Facebook à partir de leur texte.
 2. Odoo crée un **brouillon** avec une photo libre de droits de Wikimedia Commons
    (domaine public, CC0 ou CC BY, licence contrôlée par le code) et envoie un
    e-mail.

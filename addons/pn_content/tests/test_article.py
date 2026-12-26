@@ -2,7 +2,8 @@ import requests
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, tagged
 
-from ..models import gemini, http
+from ..models import gemini, http, pages
+from ..models.http import ServiceError
 from .common import (
     AGENDA,
     ARTICLE,
@@ -11,6 +12,7 @@ from .common import (
     ContentCase,
     commons_answer,
     jpeg,
+    site,
     steps,
 )
 
@@ -23,8 +25,9 @@ class TestArticle(ContentCase, HttpCase):
         urls = {"urls": [EVENT, "https://elsewhere.example.com/x"]}
         self.gemini = self.mock(
             "gemini.call",
-            side_effect=[steps(urls, [AGENDA]), steps(ARTICLE, [EVENT])],
+            side_effect=[steps(urls), steps(ARTICLE)],
         )
+        self.fetch = self.mock("pages.fetch", side_effect=site)
         self.commons = self.mock("commons.call", return_value=commons_answer())
         self.mock("commons._download", return_value=jpeg())
 
@@ -61,11 +64,13 @@ class TestArticle(ContentCase, HttpCase):
         self.assertIn(AGENDA, listing)
         self.assertNotIn("not-secure", listing)
         self.assertIn(EVENT, article)
+        self.assertIn("Samedi 15 h", article)
+        self.assertNotIn("Menu", article)
         self.assertNotIn("elsewhere", article)
 
     def test_nothing_read_nothing_written(self):
         mails = self.mails()
-        self.gemini.side_effect = [steps({"urls": [EVENT]}, [AGENDA], "error")]
+        self.fetch.side_effect = ServiceError("HTTP 403")
         self.assertFalse(self._generate())
         self.assertTrue(self.mails() - mails)
 
@@ -73,8 +78,8 @@ class TestArticle(ContentCase, HttpCase):
         for licence in ("CC BY-SA 4.0", "CC BY-NC 2.0", "Fair use", ""):
             with self.subTest(licence=licence):
                 self.gemini.side_effect = [
-                    steps({"urls": [EVENT]}, [AGENDA]),
-                    steps(ARTICLE, [EVENT]),
+                    steps({"urls": [EVENT]}),
+                    steps(ARTICLE),
                 ]
                 self.commons.return_value = commons_answer(licence)
                 post = self._generate()
@@ -104,17 +109,26 @@ class TestArticle(ContentCase, HttpCase):
 @tagged("post_install", "-at_install")
 class TestHttp(ContentCase):
     def test_errors_do_not_hold_the_key(self):
+        self.mock("pages.fetch", side_effect=site)
         request = self.mock("http.requests.request")
         request.side_effect = requests.ReadTimeout("test-gemini")
         with self.assertRaises(http.UncertainError) as caught:
             gemini.write_article("test-gemini", "model", "brief", [AGENDA])
         self.assertNotIn("test-gemini", str(caught.exception))
 
-    def test_report_of_unread_pages(self):
-        page = "https://agenda.example.org/event/"
-        failed = {"status": "error", "url": page}
-        read_steps = [{"type": "url_context_result", "result": [failed]}]
-        self.assertEqual(gemini._read_report(read_steps, [page]), f"error {page}")
-        report = gemini._read_report([{"type": "model_output"}], [page])
-        self.assertIn("not used", report)
-        self.assertIn(page, report)
+    def test_links_stay_on_the_sources(self):
+        body = (
+            b'<a href="/agenda/a/#top">A</a><a href="https://elsewhere.example.com/">B'
+            b'</a><a href="http://agenda.example.org/c">C</a>'
+        )
+        found = pages.links(body, AGENDA, {"agenda.example.org"})
+        self.assertEqual(found, [("https://agenda.example.org/agenda/a/", "A")])
+
+    def test_redirect_cannot_leave_the_sources(self):
+        get = self.mock("pages.requests.get")
+        response = get.return_value.__enter__.return_value
+        response.is_redirect = True
+        response.headers = {"location": "https://internal.example.com/"}
+        with self.assertRaises(ServiceError):
+            pages.fetch(AGENDA, {"agenda.example.org"})
+        get.assert_called_once()
