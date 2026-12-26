@@ -5,7 +5,7 @@ from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import HttpCase, tagged
 
-from ..models import commons, gemini, http, pages
+from ..models import gemini, http, pages
 from ..models.http import ServiceError
 from .common import (
     AGENDA,
@@ -88,7 +88,10 @@ class TestArticle(ContentCase, HttpCase):
                 post = self._generate()
                 self.posts |= post
                 self.assertTrue(post)
-                self.assertFalse(post.pn_photo)
+                # The photo of the house, without any credit.
+                self.assertTrue(post.pn_photo)
+                self.assertFalse(post.pn_photo_credit)
+                self.assertIn("maison utilisée", post.pn_notes)
 
     def test_availability(self):
         """Gemini gets the free periods, and nothing about the guests."""
@@ -113,17 +116,6 @@ class TestArticle(ContentCase, HttpCase):
         for request in self.gemini.call_args_list:
             self.assertIn(free, request.kwargs["json"]["input"])
         self.assertIn(free, post.pn_notes)
-
-    def test_generic_photo(self):
-        empty = {"query": {"pages": {}}}
-        self.commons.side_effect = lambda *args, **kwargs: (
-            commons_answer()
-            if commons.FALLBACK in kwargs["params"]["gsrsearch"]
-            else empty
-        )
-        post = self._generate()
-        self.assertTrue(post.pn_photo)
-        self.assertIn("générique", post.pn_notes)
 
     def test_without_key(self):
         self.params.set_param("pn_content.gemini_api_key", False)
