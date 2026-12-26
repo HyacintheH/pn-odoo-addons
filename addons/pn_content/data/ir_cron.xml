@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Run by the administrator, whose time zone keeps the hour all year. -->
+    <record id="cron_weekly_article" model="ir.cron">
+        <field name="name">Content: write the draft of the week</field>
+        <field name="model_id" ref="website_blog.model_blog_blog" />
+        <field name="state">code</field>
+        <field name="code">model._cron_weekly_article()</field>
+        <field name="user_id" ref="base.user_admin" />
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <!-- Monday 8:00 in Paris -->
+        <field name="nextcall">2027-01-04 07:00:00</field>
+    </record>
+    <record id="cron_social_posts" model="ir.cron">
+        <field name="name">Content: send the social network posts</field>
+        <field name="model_id" ref="model_pn_social_post" />
+        <field name="state">code</field>
+        <field name="code">model._cron_send()</field>
+        <field name="user_id" ref="base.user_admin" />
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+</odoo>
