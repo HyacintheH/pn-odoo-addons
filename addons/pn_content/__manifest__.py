@@ -8,6 +8,9 @@
     "license": "AGPL-3",
     "depends": ["pn_website"],
     "external_dependencies": {"python": ["requests"]},
+    "assets": {
+        "web.assets_frontend": ["pn_content/static/src/css/pn_content.css"],
+    },
     "data": [
         "security/ir.model.access.csv",
         "data/ir_cron.xml",

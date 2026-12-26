@@ -1,0 +1,5 @@
+/* Justified articles. The hyphens avoid wide gaps on small screens. */
+.o_wblog_post_content_field p {
+    text-align: justify;
+    hyphens: auto;
+}

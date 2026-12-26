@@ -8,17 +8,11 @@ import requests
 from .http import USER_AGENT, ServiceError, call
 
 API = "https://commons.wikimedia.org/w/api.php"
-FREE = re.compile(r"^(cc0|public domain|pd\b|cc by \d)", re.IGNORECASE)
+FREE = re.compile(r"^(cc0|public domain|pd\b|cc by(-sa)? \d)", re.IGNORECASE)
 MIN_WIDTH = 1000
 # Neither too tall nor too wide for a cover and a social post.
 MIN_RATIO, MAX_RATIO = 0.8, 1.91
 MAX_SIZE = 15 * 1024 * 1024
-# Asks for CC0, CC BY or public domain files (structured data of Commons): without
-# it, the first results are often all under a licence that is refused.
-FREE_FILES = (
-    " haswbstatement:P275=Q6938433|P275=Q20007257|P275=Q14947546"
-    "|P275=Q19125117|P6216=Q19652"
-)
 
 
 def _plain(meta, name):
@@ -61,12 +55,8 @@ def _search(query):
 
 def find_photo(searches):
     """First usable photo: ``image``, ``credit``, ``page``. None without any."""
-    files = "filemime:image/jpeg filew:>999"
-    queries = [f"{search} {files}{FREE_FILES}" for search in searches]
-    # Not every file has structured data.
-    queries += [f"{search} {files}" for search in searches]
-    for query in queries:
-        for page in _search(query):
+    for search in searches:
+        for page in _search(f"{search} filemime:image/jpeg filew:>999"):
             info = (page.get("imageinfo") or [{}])[0]
             if not _usable(info):
                 continue

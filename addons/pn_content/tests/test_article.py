@@ -77,8 +77,12 @@ class TestArticle(ContentCase, HttpCase):
         self.assertFalse(self._generate())
         self.assertTrue(self.mails() - mails)
 
+    def test_photo_share_alike(self):
+        self.commons.return_value = commons_answer("CC BY-SA 4.0")
+        self.assertIn("CC BY-SA 4.0", self._generate().pn_photo_credit)
+
     def test_photo_licence(self):
-        for licence in ("CC BY-SA 4.0", "CC BY-NC 2.0", "Fair use", ""):
+        for licence in ("CC BY-NC-SA 4.0", "CC BY-NC 2.0", "Fair use", ""):
             with self.subTest(licence=licence):
                 self.gemini.side_effect = [
                     steps({"urls": [EVENT]}),
