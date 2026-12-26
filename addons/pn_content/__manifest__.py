@@ -1,7 +1,7 @@
 {
     "name": "Pause Normande - Content",
     "summary": "Weekly blog draft written by Gemini, posted to social networks on publication",
-    "version": "19.0.1.3.0",
+    "version": "19.0.1.4.0",
     "category": "Website",
     "website": "https://github.com/HyacintheH/pn-odoo-addons",
     "author": "Pause Normande",
