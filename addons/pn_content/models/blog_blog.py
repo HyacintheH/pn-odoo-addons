@@ -1,5 +1,6 @@
 import base64
 import logging
+from datetime import timedelta
 
 from markupsafe import Markup
 from odoo import api, fields, models
@@ -12,6 +13,8 @@ _logger = logging.getLogger(__name__)
 DEFAULT_MODEL = "gemini-3.8-flash"
 MIN_WORDS = 350
 RECENT_ARTICLES = 12
+AVAILABILITY_WEEKS = 8
+MIN_NIGHTS = 2
 
 
 DEFAULT_SOURCES = """https://www.ornetourisme.com/agenda/
@@ -118,7 +121,50 @@ class BlogBlog(models.Model):
         today = fields.Date.context_today(self)
         return (
             f"{self.pn_brief}\n\nDate du jour : {today:%d/%m/%Y}.\n"
-            f"Articles déjà écrits, à ne pas répéter :\n{titles}"
+            f"Articles déjà écrits, à ne pas répéter :\n{titles}\n\n"
+            f"{self._pn_availability_rule()}"
+        )
+
+    @api.model
+    def _pn_free_periods(self):
+        """Periods that can still be booked: dates only, nothing about the guests."""
+        today = fields.Date.context_today(self)
+        end = today + timedelta(weeks=AVAILABILITY_WEEKS)
+        events = (
+            self.env["pn.channel.event"]
+            .sudo()
+            .search(
+                [
+                    ("state", "=", "active"),
+                    ("is_ignored", "=", False),
+                    ("date_to", ">", today),
+                    ("date_from", "<", end),
+                ],
+                order="date_from",
+            )
+        )
+        free, start = [], today
+        for event in events:
+            if (event.date_from - start).days >= MIN_NIGHTS:
+                free.append((start, event.date_from))
+            start = max(start, event.date_to)
+        if (end - start).days >= MIN_NIGHTS:
+            free.append((start, end))
+        return [f"du {first:%d/%m/%Y} au {last:%d/%m/%Y}" for first, last in free]
+
+    @api.model
+    def _pn_availability_rule(self):
+        periods = "\n".join(f"- {p}" for p in self._pn_free_periods()) or "- aucune"
+        return (
+            f"Périodes où la maison est encore libre dans les {AVAILABILITY_WEEKS} "
+            f"prochaines semaines (arrivée, départ) :\n{periods}\n"
+            "En dehors de ces périodes, la maison est déjà louée. À intérêt égal, "
+            "préfère un sujet dont les dates tombent dans une période libre. Si les "
+            "dates du sujet n'y tombent pas, ni l'article ni le post Facebook ne "
+            "proposent de séjourner ou de réserver à ces dates : présente une idée de "
+            "sortie pour les habitants et les voyageurs déjà sur place, et ne parle "
+            "de la maison que pour un prochain séjour. Ne publie jamais la liste des "
+            "périodes libres ou louées."
         )
 
     def _pn_write_draft(self):
@@ -202,7 +248,11 @@ class BlogBlog(models.Model):
             photo = commons.find_photo(_texts(answer.get("photo_searches"))[:3])
         except ServiceError as exc:
             return None, str(exc)
-        return photo, "" if photo else self.env._("No free photo found.")
+        if not photo:
+            return None, self.env._("No free photo found.")
+        if photo["generic"]:
+            return photo, self.env._("Generic photo: it does not show the subject.")
+        return photo, ""
 
     @api.model
     def _pn_notes(self, answer, read, words, photo_error):
@@ -211,6 +261,8 @@ class BlogBlog(models.Model):
             warnings.insert(0, self.env._("Short article: %s words.", words))
         if photo_error:
             warnings.insert(0, photo_error)
+        free = ", ".join(self._pn_free_periods()) or "-"
+        warnings.append(self.env._("House still free: %s", free))
         read_urls = {url.rstrip("/") for url in read}
         for url in _texts(answer.get("sources")):
             if url.rstrip("/") not in read_urls:

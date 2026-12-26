@@ -318,3 +318,15 @@ msgstr "Mots"
 #: model_terms:ir.ui.view,arch_db:pn_content.blog_post_view_list
 msgid "Write a draft now"
 msgstr "Rédiger un brouillon"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "House still free: %s"
+msgstr "Maison encore libre : %s"
+
+#. module: pn_content
+#. odoo-python
+#: code:addons/pn_content/models/blog_blog.py:0
+msgid "Generic photo: it does not show the subject."
+msgstr "Photo générique : elle ne montre pas le sujet."
