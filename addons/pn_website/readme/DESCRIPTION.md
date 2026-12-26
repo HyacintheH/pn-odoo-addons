@@ -17,3 +17,5 @@ anglais.
   calendriers importés.
 - **Anglais** à côté du français (sélecteur de langue, balises `hreflang`).
 - **Page « Un week-end en Normandie »** : idées autour de Sées.
+- **Blog « Autour de Sées »** (`/blog`) : actualités touristiques et culturelles
+  des environs, à rédiger dans l'éditeur du site.
