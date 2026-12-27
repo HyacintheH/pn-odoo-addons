@@ -160,6 +160,22 @@
                         </div>
                     </div>
                 </section>
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 pb16">
+                                <h2 class="pn-section-title">A recording studio in the house</h2>
+                                <p>Musicians, singers, authors: a vocal booth and a control room are waiting for you on site. Live, write and record in the same place, at your own pace.</p>
+                                <p>
+                                    <a href="/studio-enregistrement-musique-normandie">Discover the residential recording studio</a>
+                                </p>
+                            </div>
+                            <div class="col-lg-6 pb16">
+                                <img class="pn-photo" src="/pn_website/static/src/img/studio-desk.webp" alt="The studio desk" loading="lazy" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
                 <section class="pn-band pt48 pb48 text-center">
                     <div class="container">
                         <h2>Book directly</h2>
@@ -512,7 +528,7 @@
                 </section>
                 <section class="pt48 pb32">
                     <div class="container">
-                        <p class="lead">In Sées, in the Orne, the whole house and its studio are yours for the length of your project: a self-directed creative residency.</p>
+                        <p class="lead">In Sées, in the Orne, this residential recording studio comes with the whole house: both are yours for the length of your project, for a self-directed creative residency.</p>
                         <h2 class="pn-section-title">For which project?</h2>
                         <ul>
                             <li>Writing and composing in peace</li>
@@ -530,7 +546,7 @@
                                 <p>
                                     <strong>A precise sound, without the closed-box feel.</strong>
                                 </p>
-                                <p>Treated with rock wool, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site.</p>
+                                <p>Acoustically treated, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site.</p>
                             </div>
                             <div class="col-6 col-lg-3 pb16">
                                 <img class="img-fluid rounded" src="/pn_website/static/src/img/studio-booth.webp" alt="Inside the vocal booth" loading="lazy" />
@@ -619,7 +635,7 @@
                         <h3 class="h5">Is the studio wheelchair accessible?</h3>
                         <p>No, it is not accessible to people with reduced mobility.</p>
                         <h3 class="h5">How do we get there?</h3>
-                        <p>Sées is a few minutes from the A28 and the A88.</p>
+                        <p>Sées is a few minutes from the A28 and the A88. The town also has a railway station, on the line from Caen to Le Mans; from Paris, change once on the way.</p>
                         <h3 class="h5">How do we book?</h3>
                         <p>Online, with a 30% deposit by card.</p>
                     </div>
@@ -645,6 +661,7 @@
                         </p>
                     </div>
                 </section>
+                <script type="application/ld+json" t-out="website.pn_studio_json_ld()" />
             </div>
         </t>
     </template>

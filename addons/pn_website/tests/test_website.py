@@ -289,3 +289,16 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         buttons = re.findall(r'<a [^>]*href="([^"]*)"[^>]*btn_cta', page)
         self.assertTrue(buttons)
         self.assertTrue(all(href.endswith("/reserver") for href in buttons), buttons)
+
+    def test_studio_seo(self):
+        home = self.url_open("/").text
+        self.assertIn('href="/studio-enregistrement-musique-normandie"', home)
+        page = self.url_open("/studio-enregistrement-musique-normandie").text
+        block = page.split('<script type="application/ld+json">')[1]
+        data = json.loads(block.split("</script>")[0])
+        self.assertEqual(data["@type"], "LodgingBusiness")
+        self.assertTrue(
+            data["url"].endswith("/studio-enregistrement-musique-normandie")
+        )
+        self.assertIn("Vocal booth", [a["name"] for a in data["amenityFeature"]])
+        self.assertNotIn("rock wool", page)

@@ -1434,8 +1434,8 @@ msgstr "含录音棚预订"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "In Sées, in the Orne, the whole house and its studio are yours for the length of your project: a self-directed creative residency."
-msgstr "在奥恩省的塞镇，整栋房屋和录音棚在您的项目期间归您使用：一段自主安排的创作驻留。"
+msgid "In Sées, in the Orne, this residential recording studio comes with the whole house: both are yours for the length of your project, for a self-directed creative residency."
+msgstr "在奥恩省的塞镇，这间住宿式录音棚连同整栋房屋在您的项目期间都归您使用：一段自主安排的创作驻留。"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1474,8 +1474,8 @@ msgstr "<strong>声音清晰精准，毫无闷在盒子里的感觉。</strong>"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Treated with rock wool, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site."
-msgstr "录音间以岩棉做声学处理，适合人声、说唱、演唱、配音或单件乐器。坐下即可录音：话筒支架、凳子、台灯和耳机放大器一应俱全。"
+msgid "Acoustically treated, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site."
+msgstr "录音间经过声学处理，适合人声、说唱、演唱、配音或单件乐器。坐下即可录音：话筒支架、凳子、台灯和耳机放大器一应俱全。"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1614,8 +1614,8 @@ msgstr "如何前往？"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Sées is a few minutes from the A28 and the A88."
-msgstr "塞镇距A28和A88高速公路仅几分钟车程。"
+msgid "Sées is a few minutes from the A28 and the A88. The town also has a railway station, on the line from Caen to Le Mans; from Paris, change once on the way."
+msgstr "塞镇距A28和A88高速公路仅几分钟车程。镇上还有火车站，位于卡昂至勒芒的线路上；从巴黎出发需换乘一次。"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1681,3 +1681,24 @@ msgstr "录一条、回听、休息、再来一遍：按您自己的节奏安排
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
 msgid "The studio is yours for the whole stay: no hourly rate, no session slot to fit into."
 msgstr "整个住宿期间录音棚都归您使用：不按小时收费，也没有时段限制。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A recording studio in the house"
+msgstr "屋内的录音棚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Musicians, singers, authors: a vocal booth and a control room are waiting for you on site. Live, write and record in the same place, at your own pace."
+msgstr "音乐人、歌手、词曲作者：人声录音间和控制室就在屋内。在同一个地方生活、创作和录音，节奏由您掌握。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Discover the residential recording studio"
+msgstr "了解住宿式录音棚"
+
+#. module: pn_website
+#. odoo-python
+#: code:addons/pn_website/models/website.py:0
+msgid "Residential recording studio with a whole house in Sées, Normandy."
+msgstr "诺曼底塞镇的住宿式录音棚，附整栋房屋。"

@@ -134,17 +134,17 @@ PAGE_META = {
     },
     "/studio-enregistrement-musique-normandie": {
         "en_US": {
-            "website_meta_title": "Recording studio with accommodation in Normandy",
+            "website_meta_title": "Residential recording studio in Normandy",
             "website_meta_description": (
-                "Record in Sées, Normandy: a vocal booth treated with rock wool, "
-                "Yamaha monitors and the whole house for your project."
+                "Studio and whole house for up to six in Sées, Normandy: vocal "
+                "booth, Yamaha monitors, no hourly rate. Record at your own pace."
             ),
         },
         "fr_FR": {
-            "website_meta_title": "Studio d'enregistrement avec hébergement en Normandie",
+            "website_meta_title": "Studio d'enregistrement résidentiel en Normandie",
             "website_meta_description": (
-                "Enregistrez à Sées, en Normandie : cabine voix traitée à la laine "
-                "de roche, enceintes Yamaha et toute la maison pour votre projet."
+                "Studio et maison entière pour 6 à Sées, en Normandie : cabine voix, "
+                "enceintes Yamaha, sans tarif horaire. Enregistrez en autonomie."
             ),
         },
     },

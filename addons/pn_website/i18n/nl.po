@@ -1434,8 +1434,8 @@ msgstr "Boeken met de studio"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "In Sées, in the Orne, the whole house and its studio are yours for the length of your project: a self-directed creative residency."
-msgstr "In Sées, in de Orne, zijn het hele huis en de studio van u zolang uw project duurt: een zelfstandige werkresidentie."
+msgid "In Sées, in the Orne, this residential recording studio comes with the whole house: both are yours for the length of your project, for a self-directed creative residency."
+msgstr "In Sées, in de Orne, hoort bij deze residentiële opnamestudio het hele huis: beide zijn van u zolang uw project duurt, voor een zelfstandige werkresidentie."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1474,8 +1474,8 @@ msgstr "<strong>Een nauwkeurig geluid, zonder het gevoel in een doos te zitten.<
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Treated with rock wool, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site."
-msgstr "Onze cabine, behandeld met steenwol, is gemaakt voor stem, rap, zang, voice-over of één instrument. Ga zitten en neem op: microfoonstatief, kruk, lamp en koptelefoonversterker zijn aanwezig."
+msgid "Acoustically treated, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site."
+msgstr "Onze akoestisch behandelde cabine is gemaakt voor stem, rap, zang, voice-over of één instrument. Ga zitten en neem op: microfoonstatief, kruk, lamp en koptelefoonversterker zijn aanwezig."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1614,8 +1614,8 @@ msgstr "Hoe komen we er?"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Sées is a few minutes from the A28 and the A88."
-msgstr "Sées ligt op enkele minuten van de A28 en de A88."
+msgid "Sées is a few minutes from the A28 and the A88. The town also has a railway station, on the line from Caen to Le Mans; from Paris, change once on the way."
+msgstr "Sées ligt op enkele minuten van de A28 en de A88. De stad heeft ook een station, aan de lijn Caen – Le Mans; vanuit Parijs stapt u één keer over."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1681,3 +1681,24 @@ msgstr "Neem op, luister terug, neem pauze en begin opnieuw: u werkt in uw eigen
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
 msgid "The studio is yours for the whole stay: no hourly rate, no session slot to fit into."
 msgstr "De studio is gedurende uw hele verblijf van u: geen uurtarief, geen vaste tijdsblokken."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A recording studio in the house"
+msgstr "Een opnamestudio in huis"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Musicians, singers, authors: a vocal booth and a control room are waiting for you on site. Live, write and record in the same place, at your own pace."
+msgstr "Muzikanten, zangers, schrijvers: een zangcabine en een regieruimte staan voor u klaar. Wonen, schrijven en opnemen op één plek, in uw eigen tempo."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Discover the residential recording studio"
+msgstr "Ontdek de residentiële opnamestudio"
+
+#. module: pn_website
+#. odoo-python
+#: code:addons/pn_website/models/website.py:0
+msgid "Residential recording studio with a whole house in Sées, Normandy."
+msgstr "Residentiële opnamestudio met heel huis in Sées, Normandië."
