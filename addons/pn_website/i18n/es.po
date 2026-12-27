@@ -1689,8 +1689,8 @@ msgstr "Un estudio de grabación en la casa"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
-msgid "Musicians, singers, authors: a vocal booth and a control room are waiting for you on site. Live, write and record in the same place, at your own pace."
-msgstr "Músicos, cantantes, autores: una cabina de voz y una sala de control les esperan. Viva, componga y grabe en el mismo lugar, a su ritmo."
+msgid "Musicians, singers, authors: with the studio package, a vocal booth and a control room are yours too. Live, write and record in the same place, at your own pace."
+msgstr "Músicos, cantantes, autores: con el paquete de estudio, también dispone de una cabina de voz y una sala de control. Viva, componga y grabe en el mismo lugar, a su ritmo."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage

@@ -1689,8 +1689,8 @@ msgstr "屋内的录音棚"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
-msgid "Musicians, singers, authors: a vocal booth and a control room are waiting for you on site. Live, write and record in the same place, at your own pace."
-msgstr "音乐人、歌手、词曲作者：人声录音间和控制室就在屋内。在同一个地方生活、创作和录音，节奏由您掌握。"
+msgid "Musicians, singers, authors: with the studio package, a vocal booth and a control room are yours too. Live, write and record in the same place, at your own pace."
+msgstr "音乐人、歌手、词曲作者：选择录音棚套餐，人声录音间和控制室也归您使用。在同一个地方生活、创作和录音，节奏由您掌握。"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage

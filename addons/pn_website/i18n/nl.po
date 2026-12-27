@@ -1689,8 +1689,8 @@ msgstr "Een opnamestudio in huis"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
-msgid "Musicians, singers, authors: a vocal booth and a control room are waiting for you on site. Live, write and record in the same place, at your own pace."
-msgstr "Muzikanten, zangers, schrijvers: een zangcabine en een regieruimte staan voor u klaar. Wonen, schrijven en opnemen op één plek, in uw eigen tempo."
+msgid "Musicians, singers, authors: with the studio package, a vocal booth and a control room are yours too. Live, write and record in the same place, at your own pace."
+msgstr "Muzikanten, zangers, schrijvers: met het studiopakket zijn ook een zangcabine en een regieruimte van u. Wonen, schrijven en opnemen op één plek, in uw eigen tempo."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
