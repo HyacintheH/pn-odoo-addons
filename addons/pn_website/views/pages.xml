@@ -523,7 +523,7 @@
                     <div class="container">
                         <h1>Recording studio with accommodation in Normandy</h1>
                         <p class="lead">Live, write and record in the same place.</p>
-                        <a t-if="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'" class="btn btn-primary btn-lg" href="/reserver">Book with the studio</a>
+                        <a t-if="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'" class="btn btn-primary btn-lg" href="/reserver?studio=1">Book with the studio</a>
                     </div>
                 </section>
                 <section class="pt48 pb32">
@@ -656,7 +656,7 @@
                             <li>Ganshur</li>
                         </ul>
                         <p class="mt-4">
-                            <a t-if="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'" class="btn btn-primary btn-lg" href="/reserver">Book with the studio</a>
+                            <a t-if="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'" class="btn btn-primary btn-lg" href="/reserver?studio=1">Book with the studio</a>
                             <a class="btn btn-secondary btn-lg" href="/contactus">Tell us about your project</a>
                         </p>
                     </div>
@@ -915,7 +915,7 @@
                                     <input id="pn_children" type="number" name="children" class="form-control" value="0" min="0" max="5" />
                                 </div>
                                 <div class="col-12 form-check ms-2">
-                                    <input id="pn_studio" type="checkbox" name="studio" value="1" class="form-check-input" />
+                                    <input id="pn_studio" type="checkbox" name="studio" value="1" class="form-check-input" t-att-checked="request.params.get('studio') == '1' or None" />
                                     <label for="pn_studio" class="form-check-label">Add the recording studio (house and studio package).</label>
                                     <a href="/studio-enregistrement-musique-normandie" target="_blank" class="ms-2 small">See the studio</a>
                                 </div>

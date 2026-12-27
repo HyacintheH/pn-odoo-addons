@@ -1,3 +1,4 @@
+import re
 from datetime import timedelta
 
 from odoo import fields
@@ -245,6 +246,18 @@ class TestBookingFlow(HttpCase):
     def test_booking_form_offers_the_studio(self):
         page = self.url_open("/reserver").text
         self.assertIn("pn_studio", page)
+
+    def test_studio_button_ticks_the_studio(self):
+        def ticked(url):
+            page = self.url_open(url).text
+            return "checked" in re.search(r'<input id="pn_studio"[^>]*>', page)[0]
+
+        studio = self.url_open("/studio-enregistrement-musique-normandie").text
+        self.assertEqual(studio.count('href="/reserver?studio=1"'), 2)
+        # Both orders: neither page may be served from the cache of the other.
+        self.assertFalse(ticked("/reserver"))
+        self.assertTrue(ticked("/reserver?studio=1"))
+        self.assertFalse(ticked("/reserver"))
 
     def test_studio_page_shows_the_package(self):
         page = self.url_open("/studio-enregistrement-musique-normandie").text
