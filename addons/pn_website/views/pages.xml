@@ -500,68 +500,86 @@
         </t>
     </template>
     <!-- Recording studio -->
-    <template id="studio" name="Artist residency">
+    <template id="studio" name="Recording studio">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure">
-                <section class="pn-hero pn-page-hero" style="background-image: url('/pn_website/static/src/img/studio-1.webp');">
+                <section class="pn-hero pn-studio-hero" style="background-image: url('/pn_website/static/src/img/studio-overview.webp');">
                     <div class="container">
-                        <h1>Artist residency</h1>
+                        <h1>Recording studio with accommodation in Normandy</h1>
+                        <p class="lead">Live, write and record in the same place.</p>
+                        <a t-if="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'" class="btn btn-primary btn-lg" href="/reserver">Book with the studio</a>
                     </div>
                 </section>
                 <section class="pt48 pb32">
                     <div class="container">
-                        <h2 class="pn-section-title">Plug and play</h2>
-                        <p>The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project.</p>
-                        <p>Concentrate on the music: the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session.</p>
-                        <div class="row pn-gallery pt16 pb16">
-                            <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/studio-2.webp" alt="The studio desk" loading="lazy" />
+                        <p class="lead">In Sées, in the Orne, the whole house and its studio are yours for the length of your project: a self-directed creative residency.</p>
+                        <h2 class="pn-section-title">For which project?</h2>
+                        <ul>
+                            <li>Writing and composing in peace</li>
+                            <li>Demoing an EP or an album</li>
+                            <li>Recording vocals or instruments</li>
+                            <li>Preparing a project together</li>
+                        </ul>
+                    </div>
+                </section>
+                <section class="pt48 pb32 o_cc o_cc2">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 pb16">
+                                <h2 class="pn-section-title">The vocal booth</h2>
+                                <p>
+                                    <strong>A precise sound, without the closed-box feel.</strong>
+                                </p>
+                                <p>Treated with rock wool, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site.</p>
                             </div>
-                            <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/studio-guitar.webp" alt="Guitar and armchair" loading="lazy" />
+                            <div class="col-6 col-lg-3 pb16">
+                                <img class="img-fluid rounded" src="/pn_website/static/src/img/studio-booth.webp" alt="Inside the vocal booth" loading="lazy" />
                             </div>
-                            <div class="col-md-4 pb16">
-                                <img src="/pn_website/static/src/img/studio-corner.webp" alt="The studio lounge corner" loading="lazy" />
+                            <div class="col-6 col-lg-3 pb16">
+                                <img class="img-fluid rounded" src="/pn_website/static/src/img/studio-booth-entrance.webp" alt="The entrance of the vocal booth" loading="lazy" />
                             </div>
                         </div>
                     </div>
                 </section>
-                <section class="pt32 pb48 o_cc o_cc2">
+                <section class="pt48 pb32">
                     <div class="container">
                         <div class="row">
-                            <div class="col-md-6 pb16">
-                                <h3>The workspace</h3>
-                                <p>The studio has a control room and an isolated recording booth.</p>
-                                <h3>Equipment on site</h3>
+                            <div class="col-lg-5 pb16">
+                                <h2 class="pn-section-title">The control room</h2>
                                 <ul>
                                     <li>Yamaha HS7 monitoring speakers</li>
-                                    <li>Recording booth</li>
                                     <li>Large desk</li>
+                                    <li>Computer screen</li>
+                                    <li>Line 6 guitar amplifier</li>
                                     <li>Headphone amplifier</li>
                                     <li>XLR cables</li>
-                                    <li>Computer screen</li>
                                     <li>Power strips and extension leads</li>
                                     <li>Guitar stool</li>
                                     <li>Chairs and armchairs</li>
                                     <li>Music stand</li>
                                 </ul>
                             </div>
-                            <div class="col-md-6 pb16">
-                                <h3>To slip into your suitcase</h3>
-                                <ul>
-                                    <li>Your computer with your usual DAW</li>
-                                    <li>Your sound card or audio interface</li>
-                                    <li>Your microphones and headphones</li>
-                                    <li>Your instruments (there is room for a drum kit)</li>
-                                </ul>
+                            <div class="col-lg-7 pb16">
+                                <img class="img-fluid rounded mb-3" src="/pn_website/static/src/img/studio-desk.webp" alt="The studio desk" loading="lazy" />
+                                <img class="img-fluid rounded" src="/pn_website/static/src/img/studio-lounge.webp" alt="The studio lounge corner" loading="lazy" />
                             </div>
                         </div>
                     </div>
                 </section>
-                <section class="pt32 pb32">
+                <section class="pt48 pb32 o_cc o_cc2">
                     <div class="container">
+                        <h2 class="pn-section-title">Complete autonomy</h2>
+                        <p class="lead">The studio is yours for the whole stay: no hourly rate, no session slot to fit into.</p>
+                        <p>Record a take, listen back, take a break, start again: you run your sessions at your own pace.</p>
+                        <p>Bring your computer and software, audio interface, microphones, headphones and instruments (drums possible until 8 pm).</p>
+                    </div>
+                </section>
+                <section class="pt48 pb32">
+                    <div class="container">
+                        <h2 class="pn-section-title">The house</h2>
+                        <p>115 m² for up to six guests and a baby, with three bedrooms: two with a queen-size double bed and one with two single beds. A fully equipped kitchen, a lounge to listen back to your takes and a large garden.</p>
                         <t t-set="offer" t-value="website.pn_studio_offer()" />
-                        <h2 class="pn-section-title">House and studio package</h2>
+                        <h2 class="pn-section-title mt-5">House and studio package</h2>
                         <p>Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added.</p>
                         <div class="pn-studio-prices pb16">
                             <div style="display:flex;gap:.5rem;">
@@ -589,18 +607,41 @@
                                 </div>
                             </div>
                         </div>
-                        <p t-if="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'">
-                            <a class="btn btn-primary" href="/reserver">Book with the studio</a>
-                        </p>
+                    </div>
+                </section>
+                <section class="pt48 pb32 o_cc o_cc2">
+                    <div class="container">
+                        <h2 class="pn-section-title">Practical questions</h2>
+                        <h3 class="h5">When do we arrive and leave?</h3>
+                        <p>Arrival from 5 pm, departure at 12 noon.</p>
+                        <h3 class="h5">Is the studio heated?</h3>
+                        <p>Yes, the studio is heated.</p>
+                        <h3 class="h5">Is the studio wheelchair accessible?</h3>
+                        <p>No, it is not accessible to people with reduced mobility.</p>
+                        <h3 class="h5">How do we get there?</h3>
+                        <p>Sées is a few minutes from the A28 and the A88.</p>
+                        <h3 class="h5">How do we book?</h3>
+                        <p>Online, with a 30% deposit by card.</p>
                     </div>
                 </section>
                 <section class="pt48 pb48">
                     <div class="container">
-                        <h2 class="pn-section-title">Inspiration needs rest</h2>
-                        <p>Between two vocal takes or a long mixing session, enjoy the comfort of the whole house: a fully equipped kitchen, a lounge to debrief your demos, comfortable bedrooms and a large garden. It is the ideal place for a band, a producer and singer duo, or a solo creative retreat.</p>
-                        <p>Ready to block your studio dates? Contact us to discuss your music project and plan your visit.</p>
-                        <p>
-                            <a class="btn btn-primary" href="/contactus">Contact us to prepare your residency</a>
+                        <h2 class="pn-section-title">They have created here</h2>
+                        <ul>
+                            <li>
+                                <a href="https://www.youtube.com/channel/UC8ZKnuTDX3JLe2Zz2ogRG_Q" target="_blank" rel="noopener">Lena Normane</a>,
+                                <a href="https://www.youtube.com/watch?v=pdPDUNYqNyg" target="_blank" rel="noopener">“Hurt”, filmed in the studio</a>
+                            </li>
+                            <li><a href="https://www.youtube.com/@Kartoon" target="_blank" rel="noopener">Kartoon</a></li>
+                            <li><a href="https://www.youtube.com/@sheuv23" target="_blank" rel="noopener">Sheuv23</a></li>
+                            <li><a href="https://www.youtube.com/@martinGal." target="_blank" rel="noopener">Martin Gal</a></li>
+                            <li><a href="https://www.youtube.com/@K%C3%A9vinBod%C3%A9Officiel" target="_blank" rel="noopener">Kévin Bodé</a></li>
+                            <li>Minox</li>
+                            <li>Ganshur</li>
+                        </ul>
+                        <p class="mt-4">
+                            <a t-if="request.env['ir.config_parameter'].sudo().get_param('pn_website.booking_open') == '1'" class="btn btn-primary btn-lg" href="/reserver">Book with the studio</a>
+                            <a class="btn btn-secondary btn-lg" href="/contactus">Tell us about your project</a>
                         </p>
                     </div>
                 </section>

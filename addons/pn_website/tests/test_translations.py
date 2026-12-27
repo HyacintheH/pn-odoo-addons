@@ -14,6 +14,7 @@ from ..hooks import (
 SAME_EVERYWHERE = re.compile(
     "Pause Normande|Sées|Airbnb|Booking|Abritel|Hetzner|Elfsight|Carrouges|Céneri"
     "|Rabodanges|Mont-Saint-Michel|Yamaha|Creative Commons|Wikimedia|Roche|RustiK"
+    "|Lena Normane|Martin Gal|Kévin Bodé"
     "|My Company|CC BY|English \\(US\\)|Español|Français|Alençon|Haras national|Le Mans"
 )
 

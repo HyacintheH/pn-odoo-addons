@@ -254,36 +254,34 @@ TEXTS = {
     ),
     "/studio-enregistrement-musique-normandie": (
         (
-            "Künstlerresidenz und Tonstudio in der Normandie",
+            "Tonstudio mit Unterkunft in der Normandie",
             (
-                "Ein Haus zum Arbeiten: Gerät anschließen und in einem Raum mit "
-                "kontrollierter Akustik aufnehmen, in Sées, Normandie."
+                "Aufnehmen in Sées, Normandie: Gesangskabine mit Steinwolle, Yamaha-Monitore und das ganze Haus für Ihr Projekt."
             ),
         ),
         (
-            "Artiestenresidentie en studio in Normandië",
+            "Opnamestudio met verblijf in Normandië",
             (
-                "Een huis om te creëren: sluit uw apparatuur aan en neem op in een "
-                "ruimte met gecontroleerde akoestiek, in Sées, Normandië."
+                "Opnemen in Sées, Normandië: zangcabine met steenwol, Yamaha-monitors en het hele huis voor uw project."
             ),
         ),
         (
-            "Residenza d'artista e studio in Normandia",
+            "Studio di registrazione con alloggio in Normandia",
             (
-                "Una casa per creare: collega la tua attrezzatura e registra "
-                "in uno spazio con acustica controllata, a Sées, Normandia."
+                "Registra a Sées, in Normandia: cabina voce in lana di roccia, monitor Yamaha e tutta la casa per il tuo progetto."
             ),
         ),
         (
-            "Residencia de artistas y estudio en Normandía",
+            "Estudio de grabación con alojamiento en Normandía",
             (
-                "Una casa para crear: conecte su equipo y grabe en un "
-                "espacio con acústica controlada, en Sées, Normandía."
+                "Grabe en Sées, Normandía: cabina de voz con lana de roca, monitores Yamaha y toda la casa para su proyecto."
             ),
         ),
         (
-            "诺曼底艺术家驻留与录音棚",
-            "为创作而设的房屋：接上您的设备，在诺曼底塞镇声学处理完善的空间中录音。",
+            "诺曼底带住宿的录音棚",
+            (
+                "在诺曼底塞镇录音：岩棉处理的人声录音间、雅马哈监听音箱，整栋房屋供您的项目使用。"
+            ),
         ),
     ),
     "/reserver": (
