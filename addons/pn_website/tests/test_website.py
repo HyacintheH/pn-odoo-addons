@@ -248,6 +248,29 @@ class TestWebsite(HttpCase):  # pylint: disable=too-many-public-methods
         self.assertIn("Photo credits", body)
         self.assertEqual(body.count("creativecommons.org/licenses/by-sa/"), 4)
 
+    def test_contact_form_goes_to_the_bookings_mailbox(self):
+        page = self.url_open("/contactus").text
+        signature = re.search(
+            r'value="([^"]+)"[^>]*name="website_form_signature"'
+            r'|name="website_form_signature"[^>]*value="([^"]+)"',
+            page,
+        )
+        self.assertTrue(signature)
+        response = self.url_open(
+            "/website/form/mail.mail",
+            data={
+                "name": "Jane Example",
+                "email_from": "jane@example.test",
+                "subject": "A question about the house",
+                "body_html": "Is it free in May?",
+                "email_to": "reservation@pausenormande.fr",
+                "website_form_signature": signature.group(1) or signature.group(2),
+            },
+        )
+        self.assertTrue(response.json().get("id"))
+        mail = self.env["mail.mail"].sudo().browse(response.json()["id"])
+        self.assertEqual(mail.email_to, "reservation@pausenormande.fr")
+
     def test_contact_links_follow_the_company_phone(self):
         website = self.env.ref("website.default_website")
         cases = {
