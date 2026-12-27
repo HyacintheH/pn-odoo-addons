@@ -37,12 +37,6 @@ msgid "Activities"
 msgstr "活动"
 
 #. module: pn_website
-#: model:website.menu,name:pn_website.menu_studio
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Artist residency"
-msgstr "艺术家驻留"
-
-#. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.header_booking_button
 msgid "Book"
 msgstr "预订"
@@ -61,6 +55,7 @@ msgstr "一栋明亮的房屋，距塞镇（Sées）大教堂仅几步之遥，�
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
 msgid "The house"
 msgstr "房屋"
 
@@ -128,16 +123,6 @@ msgstr "在塞镇，可从哥特式大教堂和圣殿开始，然后步行前往
 #: model_terms:ir.ui.view,arch_db:pn_website.activities
 msgid "Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away."
 msgstr "稍远处，诺曼底-缅因地区自然公园提供步行和骑行路线。家庭游客喜欢 RustiK 公园，爱马人士喜欢潘国家种马场。诺曼底瑞士约一小时车程。"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project."
-msgstr "本房屋也接待音乐人：现场配有即插即用的录音棚及设备，让您的住宿专注于您的创作项目。"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Contact us to prepare your residency"
-msgstr "联系我们筹备您的驻留"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
@@ -503,21 +488,6 @@ msgid "Horse lovers should not miss the Haras national du Pin, the 'Versailles o
 msgstr "爱马人士不可错过潘国家种马场，即“马的凡尔赛宫”。"
 
 #. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The studio desk"
-msgstr "录音棚工作台"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Guitar and armchair"
-msgstr "吉他与扶手椅"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The studio lounge corner"
-msgstr "录音棚休息区"
-
-#. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 msgid "Our services"
 msgstr "我们的服务"
@@ -846,121 +816,6 @@ msgstr "以 Oëtre 巨岩为中心的丘陵、峡谷和深谷地区，风景如�
 #: model_terms:ir.ui.view,arch_db:pn_website.activities
 msgid "The Suisse Normande"
 msgstr "诺曼底瑞士"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Plug and play"
-msgstr "即插即用"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Concentrate on the music: the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session."
-msgstr "专注于音乐：声学处理已经完成。只需接上电脑，拿出麦克风和乐器，即可开始录音。"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The workspace"
-msgstr "工作空间"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The studio has a control room and an isolated recording booth."
-msgstr "录音棚设有控制室和隔音录音间。"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Equipment on site"
-msgstr "现场设备"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Yamaha HS7 monitoring speakers"
-msgstr "Yamaha HS7 监听音箱"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Recording booth"
-msgstr "录音间"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Large desk"
-msgstr "大型工作台"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Headphone amplifier"
-msgstr "耳机放大器"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "XLR cables"
-msgstr "XLR 线缆"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Computer screen"
-msgstr "电脑显示器"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Power strips and extension leads"
-msgstr "插线板和延长线"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Guitar stool"
-msgstr "吉他凳"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Chairs and armchairs"
-msgstr "椅子和扶手椅"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Music stand"
-msgstr "谱架"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "To slip into your suitcase"
-msgstr "请随身携带"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Your computer with your usual DAW"
-msgstr "装有您常用 DAW 的电脑"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Your sound card or audio interface"
-msgstr "您的声卡或音频接口"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Your microphones and headphones"
-msgstr "您的麦克风和耳机"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Your instruments (there is room for a drum kit)"
-msgstr "您的乐器（可容纳一套架子鼓）"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Inspiration needs rest"
-msgstr "灵感也需要休息"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Between two vocal takes or a long mixing session, enjoy the comfort of the whole house: a fully equipped kitchen, a lounge to debrief your demos, comfortable bedrooms and a large garden. It is the ideal place for a band, a producer and singer duo, or a solo creative retreat."
-msgstr "在两次人声录制或长时间混音之间，享受整栋房屋的舒适：设备齐全的厨房、可讨论小样的客厅、舒适的卧室和宽敞的花园。非常适合乐队、制作人与歌手组合，或独自进行创作闭关。"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Ready to block your studio dates? Contact us to discuss your music project and plan your visit."
-msgstr "想锁定录音棚日期吗？联系我们讨论您的音乐项目并安排来访。"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
@@ -1453,41 +1308,6 @@ msgid "Chèques-Vacances ANCV accepted"
 msgstr "接受 Chèques-Vacances ANCV"
 
 #. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "House and studio package"
-msgstr "房屋加录音棚套餐"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added."
-msgstr "整栋房屋连同录音棚一起预订。价格包含住宿、清洁、床单和毛巾；旅游税另计。"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "2 nights"
-msgstr "2 晚"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "3 nights"
-msgstr "3 晚"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "7 nights"
-msgstr "7 晚"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Each additional night"
-msgstr "每增加一晚"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Book with the studio"
-msgstr "含录音棚预订"
-
-#. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 msgid "{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
 msgstr "含录音棚 {nights} 晚：{lodging} € + 旅游税 {tourist_tax} € = {total} €。含清洁费、床单和毛巾。今日应付定金：{deposit} €。"
@@ -1596,3 +1416,268 @@ msgstr "住得很舒适。位置、布局和清洁都很好。"
 #: model_terms:ir.ui.view,arch_db:pn_website.about
 msgid "Reviews written in French are shown translated."
 msgstr "法语评价以译文显示。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Recording studio with accommodation in Normandy"
+msgstr "诺曼底带住宿的录音棚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Live, write and record in the same place."
+msgstr "在同一个地方生活、创作和录音。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book with the studio"
+msgstr "含录音棚预订"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "In Sées, in the Orne, the whole house and its studio are yours for the length of your project: a self-directed creative residency."
+msgstr "在奥恩省的塞镇，整栋房屋和录音棚在您的项目期间归您使用：一段自主安排的创作驻留。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "For which project?"
+msgstr "适合哪些项目？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Writing and composing in peace"
+msgstr "安静地写词作曲"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Demoing an EP or an album"
+msgstr "为迷你专辑或专辑录制小样"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Recording vocals or instruments"
+msgstr "录制人声或乐器"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Preparing a project together"
+msgstr "多人合作筹备项目"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The vocal booth"
+msgstr "人声录音间"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "<strong>A precise sound, without the closed-box feel.</strong>"
+msgstr "<strong>声音清晰精准，毫无闷在盒子里的感觉。</strong>"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Treated with rock wool, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site."
+msgstr "录音间以岩棉做声学处理，适合人声、说唱、演唱、配音或单件乐器。坐下即可录音：话筒支架、凳子、台灯和耳机放大器一应俱全。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Inside the vocal booth"
+msgstr "录音间内部"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The entrance of the vocal booth"
+msgstr "录音间入口"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The control room"
+msgstr "控制室"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Yamaha HS7 monitoring speakers"
+msgstr "Yamaha HS7 监听音箱"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Large desk"
+msgstr "大型工作台"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Computer screen"
+msgstr "电脑显示器"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Line 6 guitar amplifier"
+msgstr "Line 6 吉他音箱"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Headphone amplifier"
+msgstr "耳机放大器"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "XLR cables"
+msgstr "XLR 线缆"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Power strips and extension leads"
+msgstr "插线板和延长线"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Guitar stool"
+msgstr "吉他凳"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Chairs and armchairs"
+msgstr "椅子和扶手椅"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Music stand"
+msgstr "谱架"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio desk"
+msgstr "录音棚工作台"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio lounge corner"
+msgstr "录音棚休息区"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Bring your computer and software, audio interface, microphones, headphones and instruments (drums possible until 8 pm)."
+msgstr "请自带电脑和软件、声卡、话筒、耳机和乐器（架子鼓可演奏至晚上8点）。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "115 m² for up to six guests and a baby, with three bedrooms: two with a queen-size double bed and one with two single beds. A fully equipped kitchen, a lounge to listen back to your takes and a large garden."
+msgstr "115平方米，最多可住6人加1名婴儿，共三间卧室：两间配大号双人床，一间配两张单人床。厨房设备齐全，客厅可回听录音，还有一个大花园。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "House and studio package"
+msgstr "房屋加录音棚套餐"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added."
+msgstr "整栋房屋连同录音棚一起预订。价格包含住宿、清洁、床单和毛巾；旅游税另计。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "2 nights"
+msgstr "2 晚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "3 nights"
+msgstr "3 晚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "7 nights"
+msgstr "7 晚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Each additional night"
+msgstr "每增加一晚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Practical questions"
+msgstr "实用问题"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "When do we arrive and leave?"
+msgstr "何时入住和退房？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Arrival from 5 pm, departure at 12 noon."
+msgstr "下午5点起入住，中午12点退房。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "How do we get there?"
+msgstr "如何前往？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Sées is a few minutes from the A28 and the A88."
+msgstr "塞镇距A28和A88高速公路仅几分钟车程。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "How do we book?"
+msgstr "如何预订？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Online, with a 30% deposit by card."
+msgstr "在线预订，刷卡支付30%定金。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "They have created here"
+msgstr "他们曾在这里创作"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "“Hurt”, filmed in the studio"
+msgstr "《Hurt》，摄于本录音棚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Tell us about your project"
+msgstr "和我们聊聊您的项目"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_studio
+msgid "Recording studio"
+msgstr "录音棚"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Is the studio heated?"
+msgstr "录音棚有暖气吗？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Yes, the studio is heated."
+msgstr "有，录音棚配有暖气。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Is the studio wheelchair accessible?"
+msgstr "录音棚可供轮椅出入吗？"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "No, it is not accessible to people with reduced mobility."
+msgstr "不可以，行动不便者无法进入。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Complete autonomy"
+msgstr "完全自主"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Record a take, listen back, take a break, start again: you run your sessions at your own pace."
+msgstr "录一条、回听、休息、再来一遍：按您自己的节奏安排录音。"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio is yours for the whole stay: no hourly rate, no session slot to fit into."
+msgstr "整个住宿期间录音棚都归您使用：不按小时收费，也没有时段限制。"

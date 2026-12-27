@@ -28,6 +28,9 @@
 .pn-page-hero {
     min-height: 40vh;
 }
+.pn-studio-hero {
+    min-height: 60vh;
+}
 .pn-section-title {
     margin-bottom: 1.5rem;
 }

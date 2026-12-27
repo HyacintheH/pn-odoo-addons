@@ -39,12 +39,6 @@ msgid "Activities"
 msgstr "Activités"
 
 #. module: pn_website
-#: model:website.menu,name:pn_website.menu_studio
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Artist residency"
-msgstr "Résidence d'artistes"
-
-#. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.header_booking_button
 msgid "Book"
 msgstr "Réserver"
@@ -63,6 +57,7 @@ msgstr "Une maison lumineuse à deux pas de la cathédrale de Sées, pour quelqu
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
 msgid "The house"
 msgstr "La maison"
 
@@ -130,16 +125,6 @@ msgstr "À Sées, commencez par la cathédrale gothique et la basilique, puis re
 #: model_terms:ir.ui.view,arch_db:pn_website.activities
 msgid "Further afield, the Parc naturel régional Normandie-Maine offers walks and cycling. Families enjoy the Parc RustiK, and horse lovers the Haras national du Pin. The Suisse Normande is about an hour away."
 msgstr "Plus loin, le Parc naturel régional Normandie-Maine propose randonnées et balades à vélo. Les familles apprécient le Parc RustiK et les amoureux des chevaux le Haras national du Pin. La Suisse Normande est à environ une heure."
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The house also welcomes musicians: a plug-and-play recording studio is available on site, with its equipment, for a stay dedicated to your project."
-msgstr "La maison accueille aussi les musiciens : un studio d'enregistrement « plug & play » est disponible sur place, avec son équipement, pour un séjour consacré à votre projet."
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Contact us to prepare your residency"
-msgstr "Contactez-nous pour préparer votre résidence"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
@@ -505,21 +490,6 @@ msgid "Horse lovers should not miss the Haras national du Pin, the 'Versailles o
 msgstr "Les amoureux des chevaux ne manqueront pas le Haras national du Pin, le « Versailles du cheval »."
 
 #. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The studio desk"
-msgstr "Le bureau du studio"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Guitar and armchair"
-msgstr "Guitare et fauteuil"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The studio lounge corner"
-msgstr "Le coin salon du studio"
-
-#. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.homepage
 msgid "Our services"
 msgstr "Nos services"
@@ -848,121 +818,6 @@ msgstr "Une région pittoresque de collines, de gorges et de vallées profondes 
 #: model_terms:ir.ui.view,arch_db:pn_website.activities
 msgid "The Suisse Normande"
 msgstr "La Suisse Normande"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Plug and play"
-msgstr "Plug & play"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Concentrate on the music: the acoustics are already done. Just plug in your computer, take out your microphones and instruments, and start your session."
-msgstr "Concentrez-vous sur la musique, l'acoustique est déjà prête. Vous n'avez qu'à brancher votre ordinateur, sortir vos micros et vos instruments, et lancer votre session."
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The workspace"
-msgstr "L'espace de travail"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "The studio has a control room and an isolated recording booth."
-msgstr "Le studio dispose d'une régie et d'une cabine de prise de son isolée."
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Equipment on site"
-msgstr "Équipement sur place"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Yamaha HS7 monitoring speakers"
-msgstr "Enceintes de monitoring Yamaha HS7"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Recording booth"
-msgstr "Cabine d'enregistrement"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Large desk"
-msgstr "Grand bureau"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Headphone amplifier"
-msgstr "Amplificateur pour casques"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "XLR cables"
-msgstr "Câbles XLR"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Computer screen"
-msgstr "Écran d'ordinateur"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Power strips and extension leads"
-msgstr "Multiprises et rallonges"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Guitar stool"
-msgstr "Tabouret de guitare"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Chairs and armchairs"
-msgstr "Chaises et fauteuils"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Music stand"
-msgstr "Pupitre"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "To slip into your suitcase"
-msgstr "À glisser dans vos valises"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Your computer with your usual DAW"
-msgstr "Votre ordinateur avec votre logiciel habituel (DAW)"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Your sound card or audio interface"
-msgstr "Votre carte son ou interface audio"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Your microphones and headphones"
-msgstr "Vos microphones et casques"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Your instruments (there is room for a drum kit)"
-msgstr "Vos instruments (il y a assez de place pour une batterie)"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Inspiration needs rest"
-msgstr "L'inspiration demande du repos"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Between two vocal takes or a long mixing session, enjoy the comfort of the whole house: a fully equipped kitchen, a lounge to debrief your demos, comfortable bedrooms and a large garden. It is the ideal place for a band, a producer and singer duo, or a solo creative retreat."
-msgstr "Entre deux prises de voix ou une longue session de mixage, profitez de tout le confort de la maison : une cuisine toute équipée, un salon pour débriefer vos maquettes, des chambres confortables et un grand jardin. C'est l'endroit idéal pour un groupe, un duo producteur et chanteur, ou une retraite créative en solo."
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Ready to block your studio dates? Contact us to discuss your music project and plan your visit."
-msgstr "Prêt à bloquer vos dates de studio ? Contactez-nous pour parler de votre projet musical et organiser votre venue."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.faq
@@ -1458,41 +1313,6 @@ msgid "Chèques-Vacances ANCV accepted"
 msgstr "Chèques-Vacances ANCV acceptés"
 
 #. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "House and studio package"
-msgstr "Forfait maison et studio"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added."
-msgstr "Réservez toute la maison avec le studio. Le prix comprend les nuits, le ménage, les draps et les serviettes ; la taxe de séjour s'ajoute."
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "2 nights"
-msgstr "2 nuits"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "3 nights"
-msgstr "3 nuits"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "7 nights"
-msgstr "7 nuits"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Each additional night"
-msgstr "Chaque nuit supplémentaire"
-
-#. module: pn_website
-#: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Book with the studio"
-msgstr "Réserver avec le studio"
-
-#. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.booking
 msgid "{nights} nights with the recording studio: {lodging} EUR + {tourist_tax} EUR tourist tax = {total} EUR. Cleaning, bed linen and towels included. Deposit today: {deposit} EUR."
 msgstr "{nights} nuits avec le studio d'enregistrement : {lodging} € + {tourist_tax} € de taxe de séjour = {total} €. Ménage, draps et serviettes compris. Acompte à régler aujourd'hui : {deposit} €."
@@ -1601,3 +1421,268 @@ msgstr "Séjour agréable. Emplacement, aménagement et propreté."
 #: model_terms:ir.ui.view,arch_db:pn_website.about
 msgid "Reviews written in French are shown translated."
 msgstr "Les avis sont reproduits tels que les voyageurs les ont rédigés."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Recording studio with accommodation in Normandy"
+msgstr "Studio d'enregistrement avec hébergement en Normandie"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Live, write and record in the same place."
+msgstr "Vivez, composez et enregistrez au même endroit."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book with the studio"
+msgstr "Réserver avec le studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "In Sées, in the Orne, the whole house and its studio are yours for the length of your project: a self-directed creative residency."
+msgstr "À Sées, dans l'Orne, la maison entière et son studio sont à vous le temps de votre projet : une résidence de création en autonomie."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "For which project?"
+msgstr "Pour quel projet ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Writing and composing in peace"
+msgstr "Écrire et composer au calme"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Demoing an EP or an album"
+msgstr "Maquetter un EP ou un album"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Recording vocals or instruments"
+msgstr "Enregistrer des voix ou des instruments"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Preparing a project together"
+msgstr "Préparer un projet à plusieurs"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The vocal booth"
+msgstr "La cabine voix"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "<strong>A precise sound, without the closed-box feel.</strong>"
+msgstr "<strong>Un son précis, sans effet « boîte fermée ».</strong>"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Treated with rock wool, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site."
+msgstr "Traitée à la laine de roche, notre cabine est faite pour la voix, le rap, le chant, la voix off ou un instrument seul. Installez-vous et enregistrez : pied de micro, tabouret, lampe et ampli casque sont sur place."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Inside the vocal booth"
+msgstr "L'intérieur de la cabine voix"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The entrance of the vocal booth"
+msgstr "L'entrée de la cabine voix"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The control room"
+msgstr "La régie"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Yamaha HS7 monitoring speakers"
+msgstr "Enceintes de monitoring Yamaha HS7"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Large desk"
+msgstr "Grand bureau"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Computer screen"
+msgstr "Écran d'ordinateur"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Line 6 guitar amplifier"
+msgstr "Ampli guitare Line 6"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Headphone amplifier"
+msgstr "Amplificateur pour casques"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "XLR cables"
+msgstr "Câbles XLR"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Power strips and extension leads"
+msgstr "Multiprises et rallonges"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Guitar stool"
+msgstr "Tabouret de guitare"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Chairs and armchairs"
+msgstr "Chaises et fauteuils"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Music stand"
+msgstr "Pupitre"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio desk"
+msgstr "Le bureau du studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio lounge corner"
+msgstr "Le coin salon du studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Bring your computer and software, audio interface, microphones, headphones and instruments (drums possible until 8 pm)."
+msgstr "Apportez ordinateur et logiciel, interface audio, micros, casques et instruments (batterie possible jusqu'à 20 h)."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "115 m² for up to six guests and a baby, with three bedrooms: two with a queen-size double bed and one with two single beds. A fully equipped kitchen, a lounge to listen back to your takes and a large garden."
+msgstr "115 m² pour six personnes et un bébé au maximum, avec trois chambres : deux avec un grand lit, une avec deux lits simples. Cuisine équipée, salon pour réécouter vos prises et grand jardin."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "House and studio package"
+msgstr "Forfait maison et studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Book the whole house together with the studio. The price includes the nights, the cleaning, the bed linen and the towels; the tourist tax is added."
+msgstr "Réservez toute la maison avec le studio. Le prix comprend les nuits, le ménage, les draps et les serviettes ; la taxe de séjour s'ajoute."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "2 nights"
+msgstr "2 nuits"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "3 nights"
+msgstr "3 nuits"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "7 nights"
+msgstr "7 nuits"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Each additional night"
+msgstr "Chaque nuit supplémentaire"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Practical questions"
+msgstr "Questions pratiques"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "When do we arrive and leave?"
+msgstr "Quand arriver et partir ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Arrival from 5 pm, departure at 12 noon."
+msgstr "Arrivée à partir de 17 h, départ à 12 h."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "How do we get there?"
+msgstr "Comment venir ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Sées is a few minutes from the A28 and the A88."
+msgstr "Sées est à quelques minutes de l'A28 et de l'A88."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "How do we book?"
+msgstr "Comment réserver ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Online, with a 30% deposit by card."
+msgstr "En ligne, avec un acompte de 30 % par carte."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "They have created here"
+msgstr "Ils sont venus créer ici"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "“Hurt”, filmed in the studio"
+msgstr "« Hurt », filmé au studio"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Tell us about your project"
+msgstr "Nous parler de votre projet"
+
+#. module: pn_website
+#: model:website.menu,name:pn_website.menu_studio
+msgid "Recording studio"
+msgstr "Studio d'enregistrement"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Is the studio heated?"
+msgstr "Le studio est-il chauffé ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Yes, the studio is heated."
+msgstr "Oui, le studio est chauffé."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Is the studio wheelchair accessible?"
+msgstr "Le studio est-il accessible en fauteuil roulant ?"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "No, it is not accessible to people with reduced mobility."
+msgstr "Non, il n'est pas accessible aux personnes à mobilité réduite."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Complete autonomy"
+msgstr "En totale autonomie"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "Record a take, listen back, take a break, start again: you run your sessions at your own pace."
+msgstr "Enregistrez une prise, réécoutez, faites une pause, recommencez : vous menez vos séances à votre rythme."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.studio
+msgid "The studio is yours for the whole stay: no hourly rate, no session slot to fit into."
+msgstr "Le studio est à vous pendant tout le séjour : pas de tarif à l'heure, pas de créneau à tenir."

@@ -16,7 +16,7 @@
         <field name="sequence" eval="30" />
     </record>
     <record id="menu_studio" model="website.menu">
-        <field name="name">Artist residency</field>
+        <field name="name">Recording studio</field>
         <field name="url">/studio-enregistrement-musique-normandie</field>
         <field name="parent_id" search="[('parent_id', '=', False), ('website_id', '=', ref('website.default_website'))]" />
         <field name="website_id" ref="website.default_website" />
