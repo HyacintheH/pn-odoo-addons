@@ -256,25 +256,29 @@ TEXTS = {
         (
             "Tonstudio mit Unterkunft in der Normandie",
             (
-                "Aufnehmen in Sées, Normandie: Gesangskabine mit Steinwolle, Yamaha-Monitore und das ganze Haus für Ihr Projekt."
+                "Aufnehmen in Sées, Normandie: Gesangskabine mit Steinwolle, "
+                "Yamaha-Monitore und das ganze Haus für Ihr Projekt."
             ),
         ),
         (
             "Opnamestudio met verblijf in Normandië",
             (
-                "Opnemen in Sées, Normandië: zangcabine met steenwol, Yamaha-monitors en het hele huis voor uw project."
+                "Opnemen in Sées, Normandië: zangcabine met steenwol, Yamaha-monitors "
+                "en het hele huis voor uw project."
             ),
         ),
         (
             "Studio di registrazione con alloggio in Normandia",
             (
-                "Registra a Sées, in Normandia: cabina voce in lana di roccia, monitor Yamaha e tutta la casa per il tuo progetto."
+                "Registra a Sées, in Normandia: cabina voce in lana di roccia, "
+                "monitor Yamaha e tutta la casa per il tuo progetto."
             ),
         ),
         (
             "Estudio de grabación con alojamiento en Normandía",
             (
-                "Grabe en Sées, Normandía: cabina de voz con lana de roca, monitores Yamaha y toda la casa para su proyecto."
+                "Grabe en Sées, Normandía: cabina de voz con lana de roca, monitores "
+                "Yamaha y toda la casa para su proyecto."
             ),
         ),
         (

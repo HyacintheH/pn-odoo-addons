@@ -9,9 +9,9 @@ def migrate(cr, version):
     if menu:
         # The main menu record is protected from updates: rename it here, along
         # with the copy each website holds.
-        env["website.menu"].search(
-            [("url", "=", menu.url)]
-        ).with_context(lang="en_US").name = "Recording studio"
+        env["website.menu"].search([("url", "=", menu.url)]).with_context(
+            lang="en_US"
+        ).name = "Recording studio"
     module = env["ir.module.module"].search([("name", "=", "pn_website")])
     module._update_translations(["fr_FR", *EXTRA_LANGUAGES], overwrite=True)
     set_seo(env)
