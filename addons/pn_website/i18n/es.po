@@ -1434,8 +1434,8 @@ msgstr "Reservar con el estudio"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "In Sées, in the Orne, the whole house and its studio are yours for the length of your project: a self-directed creative residency."
-msgstr "En Sées, en el Orne, toda la casa y su estudio son suyos mientras dure su proyecto: una residencia de creación autogestionada."
+msgid "In Sées, in the Orne, this residential recording studio comes with the whole house: both are yours for the length of your project, for a self-directed creative residency."
+msgstr "En Sées, en el Orne, este estudio de grabación residencial incluye toda la casa: ambos son suyos mientras dure su proyecto, para una residencia de creación autogestionada."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1474,8 +1474,8 @@ msgstr "<strong>Un sonido preciso, sin efecto de «caja cerrada».</strong>"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Treated with rock wool, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site."
-msgstr "Tratada con lana de roca, nuestra cabina está pensada para voz, rap, canto, locución o un instrumento solo. Acomódese y grabe: pie de micro, taburete, lámpara y amplificador de auriculares están disponibles."
+msgid "Acoustically treated, our booth is made for vocals, rap, singing, voice-over or a single instrument. Settle in and record: microphone stand, stool, lamp and headphone amplifier are on site."
+msgstr "Tratada acústicamente, nuestra cabina está pensada para voz, rap, canto, locución o un instrumento solo. Acomódese y grabe: pie de micro, taburete, lámpara y amplificador de auriculares están disponibles."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1614,8 +1614,8 @@ msgstr "¿Cómo llegar?"
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
-msgid "Sées is a few minutes from the A28 and the A88."
-msgstr "Sées está a pocos minutos de las autopistas A28 y A88."
+msgid "Sées is a few minutes from the A28 and the A88. The town also has a railway station, on the line from Caen to Le Mans; from Paris, change once on the way."
+msgstr "Sées está a pocos minutos de las autopistas A28 y A88. La ciudad también tiene estación de tren, en la línea Caen – Le Mans; desde París hay un transbordo."
 
 #. module: pn_website
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
@@ -1681,3 +1681,24 @@ msgstr "Grabe una toma, escúchela, haga una pausa y vuelva a empezar: usted mar
 #: model_terms:ir.ui.view,arch_db:pn_website.studio
 msgid "The studio is yours for the whole stay: no hourly rate, no session slot to fit into."
 msgstr "El estudio es suyo durante toda la estancia: sin tarifa por horas ni franjas que respetar."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "A recording studio in the house"
+msgstr "Un estudio de grabación en la casa"
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Musicians, singers, authors: with the studio package, a vocal booth and a control room are yours too. Live, write and record in the same place, at your own pace."
+msgstr "Músicos, cantantes, autores: con el paquete de estudio, también dispone de una cabina de voz y una sala de control. Viva, componga y grabe en el mismo lugar, a su ritmo."
+
+#. module: pn_website
+#: model_terms:ir.ui.view,arch_db:pn_website.homepage
+msgid "Discover the residential recording studio"
+msgstr "Descubrir el estudio de grabación residencial"
+
+#. module: pn_website
+#. odoo-python
+#: code:addons/pn_website/models/website.py:0
+msgid "Residential recording studio with a whole house in Sées, Normandy."
+msgstr "Estudio de grabación residencial con casa entera en Sées, Normandía."
