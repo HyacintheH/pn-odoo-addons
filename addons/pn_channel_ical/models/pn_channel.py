@@ -15,6 +15,8 @@ ALERT_AFTER_FAILURES = 3
 # An imported feed that suddenly comes back empty is treated as an error when
 # it used to hold at least this many upcoming stays.
 EMPTY_FEED_GUARD = 3
+# Airbnb closes the current night on its own and exports it like a stay.
+AIRBNB_BLOCK_SUMMARY = "Airbnb (Not available)"
 
 
 def _generate_token():
@@ -158,10 +160,27 @@ class PnChannel(models.Model):
                 if changed:
                     event.write(changed)
             else:
-                events.create({**values, "channel_id": self.id, "uid": stay["uid"]})
+                events.create(
+                    {
+                        **values,
+                        "channel_id": self.id,
+                        "uid": stay["uid"],
+                        # Only set on creation: unticking it by hand sticks.
+                        "is_ignored": self._is_same_day_block(stay, today),
+                    }
+                )
         for event in upcoming:
             if event.uid not in seen:
                 event.state = "cancelled"
+
+    @api.model
+    def _is_same_day_block(self, stay, today):
+        """A one-night Airbnb closure that first appears on the day itself."""
+        return (
+            stay["summary"] == AIRBNB_BLOCK_SUMMARY
+            and stay["date_from"] <= today
+            and (stay["date_to"] - stay["date_from"]).days == 1
+        )
 
     def _register_success(self):
         self.write(

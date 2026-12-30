@@ -1,7 +1,8 @@
-from datetime import date
+from datetime import date, timedelta
 from unittest.mock import patch
 
 import requests
+from odoo import fields
 from odoo.addons.pn_channel_ical.models.pn_channel import PnChannel
 from odoo.tests import TransactionCase, tagged
 
@@ -37,6 +38,35 @@ class TestChannelSync(TransactionCase):
         return self.env["pn.channel.event"].create(
             {"channel_id": channel.id, "date_from": date_from, "date_to": date_to}
         )
+
+    def _apply(self, channel, offset, summary, nights=1):
+        today = fields.Date.context_today(channel)
+        date_from = today + timedelta(days=offset)
+        stay = {
+            "uid": f"{offset}-{nights}@example.test",
+            "date_from": date_from,
+            "date_to": date_from + timedelta(days=nights),
+            "summary": summary,
+        }
+        channel._apply_stays([stay], today)
+        return channel.event_ids.filtered(lambda e: e.uid == stay["uid"])
+
+    def test_airbnb_same_day_block_is_ignored(self):
+        event = self._apply(self.airbnb, 0, "Airbnb (Not available)")
+        self.assertTrue(event.is_ignored)
+        event.is_ignored = False
+        self._apply(self.airbnb, 0, "Airbnb (Not available)")
+        self.assertFalse(event.is_ignored)
+
+    def test_other_same_day_stays_are_kept(self):
+        for channel, offset, summary, nights in (
+            (self.airbnb, 0, "Reserved", 1),
+            (self.airbnb, 0, "Airbnb (Not available)", 2),
+            (self.airbnb, 5, "Airbnb (Not available)", 1),
+            (self.booking, 0, "CLOSED - Not available", 1),
+        ):
+            event = self._apply(channel, offset, summary, nights)
+            self.assertFalse(event.is_ignored, (summary, offset, nights))
 
     def test_import_creates_events(self):
         self._sync(self.airbnb, "airbnb.ics")
