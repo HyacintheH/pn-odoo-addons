@@ -1,8 +1,8 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from unittest.mock import patch
 
 import requests
-from odoo import fields
+from odoo.addons.pn_channel_ical.models.ical_parser import LOCAL_TZ
 from odoo.addons.pn_channel_ical.models.pn_channel import PnChannel
 from odoo.tests import TransactionCase, tagged
 
@@ -40,7 +40,7 @@ class TestChannelSync(TransactionCase):
         )
 
     def _apply(self, channel, offset, summary, nights=1):
-        today = fields.Date.context_today(channel)
+        today = datetime.now(LOCAL_TZ).date()
         date_from = today + timedelta(days=offset)
         stay = {
             "uid": f"{offset}-{nights}@example.test",
@@ -57,6 +57,21 @@ class TestChannelSync(TransactionCase):
         event.is_ignored = False
         self._apply(self.airbnb, 0, "Airbnb (Not available)")
         self.assertFalse(event.is_ignored)
+
+    def test_same_day_block_uses_the_french_date(self):
+        # 23:03 UTC on 30 December is already 31 December in France.
+        now = datetime(2098, 12, 31, 0, 3, tzinfo=LOCAL_TZ)
+        stay = {
+            "uid": "night@example.test",
+            "date_from": date(2098, 12, 31),
+            "date_to": date(2099, 1, 1),
+            "summary": "Airbnb (Not available)",
+        }
+        with patch("odoo.addons.pn_channel_ical.models.pn_channel.datetime") as clock:
+            clock.now.return_value = now
+            self.airbnb._apply_stays([stay], date(2098, 12, 30))
+        event = self.airbnb.event_ids.filtered(lambda e: e.uid == stay["uid"])
+        self.assertTrue(event.is_ignored)
 
     def test_other_same_day_stays_are_kept(self):
         for channel, offset, summary, nights in (
