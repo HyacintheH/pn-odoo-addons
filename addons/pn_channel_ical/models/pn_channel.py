@@ -1,11 +1,12 @@
 import logging
 import secrets
+from datetime import datetime
 
 import requests
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from .ical_parser import build_ics, parse_ics
+from .ical_parser import LOCAL_TZ, build_ics, parse_ics
 
 _logger = logging.getLogger(__name__)
 
@@ -166,7 +167,7 @@ class PnChannel(models.Model):
                         "channel_id": self.id,
                         "uid": stay["uid"],
                         # Only set on creation: unticking it by hand sticks.
-                        "is_ignored": self._is_same_day_block(stay, today),
+                        "is_ignored": self._is_same_day_block(stay),
                     }
                 )
         for event in upcoming:
@@ -174,8 +175,11 @@ class PnChannel(models.Model):
                 event.state = "cancelled"
 
     @api.model
-    def _is_same_day_block(self, stay, today):
+    def _is_same_day_block(self, stay):
         """A one-night Airbnb closure that first appears on the day itself."""
+        # The cron user may be on UTC, still on the previous day after
+        # midnight in France: use the date of the property.
+        today = datetime.now(LOCAL_TZ).date()
         return (
             stay["summary"] == AIRBNB_BLOCK_SUMMARY
             and stay["date_from"] <= today
